@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malignant MCA infarction and cerebral edema simulator | Neurountangled</title>
+<meta name="description" content="Watch a large infarct swell inside a real CT scan, see midline shift and herniation develop, follow how the patient changes, and read seven real scans."><!-- search --><link rel="canonical" href="https://neurountangled.com/simulators/malignant-edema/"><meta property="og:type" content="website"><meta property="og:site_name" content="Neurountangled"><meta property="og:title" content="Malignant MCA infarction and cerebral edema simulator"><meta property="og:description" content="Watch a large infarct swell inside a real CT scan, see midline shift and herniation develop, follow how the patient changes, and read seven real scans."><meta property="og:url" content="https://neurountangled.com/simulators/malignant-edema/"><meta property="og:image" content="https://neurountangled.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Malignant MCA infarction and cerebral edema simulator", "description": "Watch a large infarct swell inside a real CT scan, see midline shift and herniation develop, follow how the patient changes, and read seven real scans.", "url": "https://neurountangled.com/simulators/malignant-edema/", "learningResourceType": "Simulation", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Shervin Badihian", "url": "https://orcid.org/0000-0002-9140-3061"}, "isPartOf": {"@type": "WebSite", "name": "Neurountangled", "url": "https://neurountangled.com/"}, "educationalLevel": "Intermediate", "timeRequired": "PT20M", "teaches": ["Find the infarct and the swollen side on CT", "Measure how far the midline has moved", "Recognize swelling that threatens the brain even without midline shift"]}</script><!-- /search -->
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=20261230b">
+<link rel="stylesheet" href="../../assets/fonts.css?v=1"></head><body>
+<script src="../../assets/bar.js?v=5efb5c0d" data-sim="malignant-edema" data-group="Acute stroke and TIA" data-next="stroke-or-mimic" data-next-title="Stroke or mimic?"></script><script src="../../assets/debrief.js?v=66b60859"></script>
+<header><div class="in bar">
+  <h1>Malignant infarction and cerebral edema</h1>
+  <nav class="tabs" role="tablist" aria-label="Parts of the simulator">
+    <button type="button" role="tab" id="t-learn" aria-controls="learn" aria-selected="true">Learn</button>
+    <button type="button" role="tab" id="t-why" aria-controls="why" aria-selected="false" tabindex="-1">Why it swells</button>
+    <button type="button" role="tab" id="t-who" aria-controls="who" aria-selected="false" tabindex="-1">Who swells</button>
+    <button type="button" role="tab" id="t-treatment" aria-controls="treatment" aria-selected="false" tabindex="-1">Treatment</button>
+    <button type="button" role="tab" id="t-practice" aria-controls="practice" aria-selected="false" tabindex="-1">Practice</button>
+  </nav>
+</div></header>
+<main>
+
+<!-- ======================= Learn ======================= -->
+<div id="learn" role="tabpanel" aria-labelledby="t-learn">
+<section class="band in">
+  <p class="lead">Choose an infarct, let the days pass, and watch what moves on the scan and in the patient.</p>
+  <div class="pick">
+    <div class="ctl"><h2>Infarct</h2><div class="seg" id="kind" role="group" aria-label="Infarct"></div></div>
+    <div class="ctl"><h2>Brain</h2><div class="seg" id="brain" role="group" aria-label="Brain"></div></div>
+    <div class="ctl"><h2>Speed</h2><div class="seg" id="pace" role="group" aria-label="Speed of the edema"></div></div>
+  </div>
+  <div class="work">
+    <div class="machine">
+      <div class="vtop">
+        <div class="seg" id="view" role="group" aria-label="Direction of the slices">
+          <button type="button" value="axial" aria-pressed="true">Axial</button><button type="button" value="coronal" aria-pressed="false">Coronal</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="tint"> Color the infarct</label>
+        <span class="tag">Real scan, lesion added</span>
+      </div>
+      <div class="pic" id="pic"><canvas id="ct" role="img" aria-label="CT scan of a brain with an infarct and edema on the patient’s left"></canvas><svg id="over" aria-hidden="true"></svg><p class="wait" id="wait">Loading the scan</p></div>
+      <label class="sl" for="slice">Slice <output id="sliceout"></output><input type="range" id="slice" step="1"></label>
+      <div class="timebar"><button type="button" id="play" class="go">Let it swell</button>
+        <label class="sl grow" for="time">Time since the stroke <output id="timeout"></output><input type="range" id="time" min="0" max="100" step=".5" value="0"><span class="ticks" id="ticks"></span></label></div>
+      <dl class="read" id="read"></dl>
+    </div>
+    <div class="side">
+      <section class="patient" aria-label="The patient">
+        <p class="alarm" id="alarm" aria-live="polite" hidden></p>
+        <div class="phead"><div class="shot"><canvas id="face" width="480" height="480" role="img" aria-label="Face of the patient"></canvas><i aria-hidden="true">R</i><i aria-hidden="true">L</i></div>
+          <div><h2>The patient</h2><p class="lvl" id="lvl"></p><p class="small" id="lvlwhy"></p></div></div>
+        <figure class="eyes"><div class="shot"><canvas id="eyes" width="1000" height="239" role="img"></canvas><i aria-hidden="true">R</i><i aria-hidden="true">L</i></div><figcaption id="eyecap"></figcaption></figure>
+        <dl class="exam" id="exam"></dl>
+      </section>
+      <section><h2>What changes on the scan</h2>
+        <p class="small">Tap one to find it.</p>
+        <ul class="find" id="find"></ul></section>
+    </div>
+  </div>
+</section>
+<section class="band tint"><div class="in">
+  <h2 id="charth">How far the pineal gland moves</h2>
+  <p id="chartp"></p>
+  <div class="chart" id="chart"></div>
+  <p class="small" id="chartn"></p>
+</div></section>
+<section class="band in">
+  <h2>Three comparisons</h2>
+  <div class="exp" id="exp"></div>
+</section>
+<section class="band dark"><div class="in">
+  <h2>When patients get worse</h2>
+  <div class="facts">
+    <div><b>Day 4</b><span>median day of death in 43 of 55 patients with a complete MCA infarct who died of herniation. Midline shift was greatest on days 2 to 4 in them, and on days 3 to 7 in the 12 who survived <a href="#refs">[1]</a></span></div>
+    <div><b>68% by 48 h</b><span>of 53 patients with massive MCA infarction who deteriorated had done so by then, 36% within the first day. A few turned worse on day 6 or later <a href="#refs">[2]</a></span></div>
+    <div><b>Day 3</b><span>is when most of 52 patients with a swollen cerebellar infarct began to get worse. The range was day 1 to 6, and 7 never did. Of the 19 who became comatose, 14 did so within 24 hours of the first sign <a href="#refs">[20]</a></span></div>
+    <div><b>Day 7 to 30</b><span>mass effect was greatest by day 7 and gone by day 30 in a trial that scanned 65 patients repeatedly <a href="#refs">[17]</a></span></div>
+  </div>
+</div></section>
+<section class="band in">
+  <h2>Reading the patient</h2>
+  <div class="two">
+    <div><h3>Cerebral edema</h3>
+      <p>Sleepiness comes first. In 24 patients with an acute mass on one side, mostly hemorrhages, waking followed the sideways shift of the pineal gland: 0 to 3 mm in those who were awake, 2.5 to 4 mm when drowsy, 6 to 8.5 mm when stuporous and 8 to 13 mm in coma. The septum usually moved further. The pineal gland did not move down in any of them, and the cistern beside the midbrain was often wider, not narrower <a href="#refs">[3]</a>. A second study found the same trend, with wide overlap between patients <a href="#refs">[4]</a>.</p>
+      <p>Aphasia hides it. A patient who cannot speak or follow commands may still be fully awake, so watch the eyes: do they open on their own, and do they follow you? Drooping of both lids can come from the hemisphere itself <a href="#refs">[8]</a>.</p>
+      <p>A fixed, large pupil usually comes late: the median was 73 hours in one series, and the other pupil followed about a day later <a href="#refs">[1]</a>. A small difference in size can appear earlier, even in a patient who is awake <a href="#refs">[3]</a>. Extensor posturing was rare, in 4 of 55 patients <a href="#refs">[1]</a>.</p></div>
+    <div><h3>Cerebellar edema</h3>
+      <p>The early exam is dizziness, vomiting, headache and clumsy limbs, often with no weakness. The danger signs come from the brainstem in front of the infarct: sleepiness, loss of gaze toward the infarct, a lost corneal reflex and small pupils <a href="#refs">[8]</a>. How often each appears varies. Among 39 patients with signs of a pressed brainstem, the toes went up on both sides in 19, the eyes were turned to one side in 13 and breathing was irregular in 10. Small pupils were seen in only 3 <a href="#refs">[20]</a>.</p>
+      <p>Two things happen together. The brainstem is pressed directly, and the fourth ventricle closes, so fluid backs up above it.</p>
+      <p>The first scan can mislead: early on, the infarct is hard to see on CT, and in 150 patients its size on the first scan explained little of who later needed surgery. A larger infarct, or one in several territories, did raise the odds. The speed of growth over the first two days was the strongest sign <a href="#refs">[21]</a>.</p></div>
+  </div>
+</section>
+</div>
+
+<!-- ======================= Why ======================= -->
+<div id="why" role="tabpanel" aria-labelledby="t-why" hidden>
+<section class="band in">
+  <h2>From an energy failure to cerebral edema</h2>
+  <p class="lead">Step through what happens around one capillary <a href="#refs">[23]</a>. The steps overlap in time, and not every infarct goes through all of them.</p>
+  <div class="seg" id="stage" role="group" aria-label="Stage"></div>
+  <div class="cellbox"><div class="cell" id="cell"></div><div id="stagetext" aria-live="polite"></div></div>
+</section>
+<section class="band tint"><div class="in">
+  <h2>A closed box</h2>
+  <div class="two">
+    <div><p>The skull does not stretch. Edema is first paid for with fluid: sulci close, ventricles empty, and some venous blood leaves. When that room is used up, each extra milliliter raises the pressure steeply.</p>
+      <label class="sl" for="vol">Added volume <output id="volout"></output><input type="range" id="vol" min="0" max="200" value="40"></label>
+      <p class="big" id="pvtext" aria-live="polite"></p>
+      <p class="small">The curve is schematic. The room in each brain comes from the fluid measured on the two scans in Learn: about 100 mL in the tight brain and 330 mL in the shrunken one, of which part can be displaced. How much can really be displaced also depends on the veins, on how stiff the brain is and on where the edema lies.</p></div>
+    <div class="chart" id="pv"></div>
+  </div>
+</div></section>
+<section class="band in">
+  <h2>Shift comes before pressure</h2>
+  <div class="two">
+    <div><p>The infarct pushes its neighbors first. The midline can move far enough to put a patient to sleep while the measured intracranial pressure is still normal.</p>
+    <p>In 19 patients who became stuporous from a large hemispheric infarct, on average at 59 hours, the pineal gland had moved 6.3 mm and the mean pressure was 13 mmHg. The four with raised pressure averaged 31 years of age, the others 65 <a href="#refs">[6]</a>. In another 19, pressure stayed at 20 mmHg or below in 12, with a mean midline shift of 6.7 mm. Two of them had unequal pupils <a href="#refs">[7]</a>.</p>
+    <p>Pressure does rise later in the worst cases. In another series it was above 30 mmHg in every monitored patient with unequal pupils <a href="#refs">[1]</a>.</p>
+    <p><em>A normal pressure does not mean that nothing is moving.</em></p></div>
+    <div><h3>Where the tissue goes</h3>
+      <ul class="dash"><li><em>Under the falx:</em> the cingulate gyrus and the septum cross the midline. The anterior cerebral artery can be pinched against the falx.</li>
+      <li><em>Sideways at the pineal:</em> the thalamus and upper brainstem are displaced. This goes with sleepiness.</li>
+      <li><em>Over the edge of the tentorium:</em> the uncus presses the midbrain and the third nerve. The posterior cerebral artery can be pinched here.</li>
+      <li><em>Up or down from the cerebellum:</em> through the opening of the tentorium, or the tonsils through the foramen magnum.</li></ul></div>
+  </div>
+</section>
+</div>
+
+<!-- ======================= Who ======================= -->
+<div id="who" role="tabpanel" aria-labelledby="t-who" hidden>
+<section class="band in">
+  <h2>Three things decide it</h2>
+  <div class="three">
+    <div><h3>How much brain is dead</h3><p>Volume is the strongest early sign. On diffusion MRI within 6 hours, in patients with a blocked MCA main stem, a lesion over 82 mL pointed to a malignant course with a specificity of 98%, but caught only 52% of those who went on to it <a href="#refs">[9]</a>.</p></div>
+    <div><h3>How much room there is</h3><p>A young brain fills the skull. A shrunken one has more fluid to give up, though that does not make an older patient safe. In 52 patients with a blocked carotid T or MCA main stem, the lesion on perfusion CT divided by the volume of fluid separated the two courses better than the lesion alone, at a ratio of 0.92 <a href="#refs">[14]</a>.</p></div>
+    <div><h3>Whether blood returned</h3><p>In a pooled analysis of 38 studies, patients whose artery was reopened had about a third of the odds of malignant edema <a href="#refs">[12]</a>. The patients differed in other ways too, so this is an association.</p></div>
+  </div>
+</section>
+<section class="band tint"><div class="in">
+  <h2>Early signs and how well they predict</h2>
+  <table class="stack"><thead><tr><th>Sign</th><th>When</th><th>What the study found</th></tr></thead><tbody id="signs"></tbody></table>
+  <p class="small">Cutoffs come from different groups of patients, with different definitions of a malignant course. A cutoff that is specific misses many patients, and one that is sensitive flags many who do well.</p>
+</div></section>
+<section class="band in">
+  <h2>The EDEMA score</h2>
+  <div class="two">
+    <div><p>Five things known within 24 hours of a stroke in the anterior circulation, each with points. The study looked at adults with an NIHSS of 8 or more whose records listed both a stroke and cerebral edema <a href="#refs">[18]</a>. Try combinations to see which ones weigh the most.</p>
+      <fieldset class="score" id="score"><legend class="vh">Items of the score</legend>
+        <label class="chk"><input type="checkbox" data-k="cistern"> Basal cisterns narrowed <b>3</b></label>
+        <label class="chk"><input type="checkbox" data-k="glucose"> Glucose 150 mg/dL (8.3 mmol/L) or more <b>2</b></label>
+        <label class="chk"><input type="checkbox" data-k="none"> No thrombolysis and no thrombectomy <b>1</b></label>
+        <label class="chk"><input type="checkbox" data-k="first"> No previous stroke <b>1</b></label>
+        <label class="selrow">Midline shift at the septum <select id="shift"><option value="0">None (0)</option><option value="1">Over 0, up to 3 mm (1)</option><option value="2">Over 3, up to 6 mm (2)</option><option value="3">Over 6, up to 9 mm (4)</option><option value="4">Over 9 mm (7)</option></select></label>
+      </fieldset></div>
+    <div><p class="total"><b id="total">0</b> of 14</p>
+      <p id="totaltext" aria-live="polite"></p>
+      <p class="small">The outcome in the study was death with a shift of at least 5 mm, or removal of part of the skull. Whether surgery is done depends on the doctors too, not only on the edema. One third of the 222 patients had the outcome. In a later group of 598 patients, only 20 had it, and 28% of those with 4 points or more on this original version went on to it <a href="#refs">[19]</a>. The score is shown here to teach what matters, not to decide care.</p></div>
+  </div>
+</section>
+<section class="band tint"><div class="in">
+  <h2>Cerebellar infarcts follow other rules</h2>
+  <div class="two">
+    <p>Up to one in five swells dangerously. Age and the starting NIHSS did not predict surgery. A larger infarct on the first CT did, and so did an infarct on both sides or in several territories. That was in 150 patients, all in intensive care. Growth said the most. In the 112 scanned within two days it was about 20 mL a day in those who had surgery and 8 in the others, then came a plateau. In the 67 with two early scans it predicted surgery even after the other factors were counted <a href="#refs">[21]</a>.</p>
+    <p>How dark the infarct is on the first CT may help, when software measures it against the healthy side. The eye alone cannot do this. A water uptake above 14.9% separated the malignant course with an area under the curve of 0.94. In that study 35 of 179 patients had such a course, judged by a score of the later CT, not by who needed surgery <a href="#refs">[22]</a>.</p>
+  </div>
+</div></section>
+</div>
+
+<!-- ======================= Treatment ======================= -->
+<div id="treatment" role="tabpanel" aria-labelledby="t-treatment" hidden>
+<section class="band in">
+  <h2>Treating the edema</h2>
+  <p class="lead">Optional reading, with nothing to score. It describes the 2026 American guideline <a href="#refs">[25]</a> and what the trials found. It does not decide care for one patient.</p>
+  <div class="two">
+    <div><h3>The first days</h3>
+      <ul class="dash">
+        <li><em>Watch closely.</em> In one study, nearly 70% of the worsening came in the first 48 hours, and only 6% on day 6 or later <a href="#refs">[25]</a>.</li>
+        <li><em>Transfer early.</em> The guideline advises early care in a hospital with neurosurgery and neurocritical care when the risk of malignant edema is high <a href="#refs">[25]</a>.</li>
+        <li><em>Talk early.</em> Surgery may have to be decided within hours. The patient, if able, and the family need to hear what it can and cannot give back before that moment <a href="#refs">[25]</a>.</li>
+        <li><em>Support the body.</em> Airway and breathing, blood pressure, fluids, glucose and temperature all need care. For a swollen hemisphere, routine monitoring of intracranial pressure is not indicated <a href="#refs">[8]</a>.</li>
+      </ul></div>
+    <div><h3>Medicines</h3>
+      <ul class="dash">
+        <li><em>Mannitol or hypertonic saline:</em> reasonable as a bridge to surgery when the patient is getting worse. They lowered intracranial pressure in studies without randomization. Which one is better is not known <a href="#refs">[25]</a>.</li>
+        <li><em>Intravenous glibenclamide (glyburide):</em> not recommended. In CHARM, recovery at 90 days was no better in 431 people aged 18 to 70: common odds ratio 1.17, 95% confidence interval 0.80 to 1.71. Deaths were 32% with the drug and 29% with placebo. The trial stopped early, so it could have missed a small effect <a href="#refs">[33]</a>.</li>
+        <li><em>Corticosteroids, barbiturates and hypothermia:</em> the guideline says not to give them for this edema. Benefit is unproven and harm is possible <a href="#refs">[25]</a>.</li>
+      </ul></div>
+  </div>
+</section>
+<section class="band tint"><div class="in">
+  <h2>Decompressive hemicraniectomy</h2>
+  <p class="lead">The surgeon removes a large piece of skull over the infarct and opens and enlarges the dura. The brain can then swell outward instead of across the midline. The infarct itself stays.</p>
+  <div class="pick">
+    <div class="ctl"><h3>Age</h3><div class="seg" id="tage" role="group" aria-label="Age"></div></div>
+    <div class="ctl"><h3>Compare</h3><div class="seg" id="twho" role="group" aria-label="Compare"></div></div>
+    <div class="ctl"><h3>Count as a good result</h3><div class="seg" id="tgood" role="group" aria-label="Count as a good result"></div></div>
+  </div>
+  <div class="trial">
+    <div><div id="tbars"></div><p class="big" id="tsay" aria-live="polite"></p><p class="small" id="tsrc"></p></div>
+    <ul class="tkey" id="tkey"></ul>
+  </div>
+  <details class="nums"><summary>All the numbers</summary><table class="stack"><thead><tr><th>Rankin score at one year</th><th>With surgery</th><th>Without surgery</th></tr></thead><tbody id="ttable"></tbody></table></details>
+</div></section>
+<section class="band in">
+  <h2>The trials one by one</h2>
+  <table class="stack"><thead><tr><th>Trial</th><th>People</th><th>Rankin score</th><th>Survival</th></tr></thead><tbody>
+    <tr><td data-l="Trial"><b>DECIMAL</b>, 2007 <a href="#refs">[27]</a></td><td data-l="People">38, aged 18 to 55</td><td data-l="Rankin score">0 to 3 at 6 months: 25% with surgery, 5.6% without, not significant</td><td data-l="Survival">Deaths 53 points lower with surgery</td></tr>
+    <tr><td data-l="Trial"><b>DESTINY</b>, 2007 <a href="#refs">[28]</a></td><td data-l="People">32, up to age 60</td><td data-l="Rankin score">0 to 3 at 6 months: 47% with surgery, 27% without, P = 0.23</td><td data-l="Survival">Alive at 30 days: 88% with surgery, 47% without</td></tr>
+    <tr><td data-l="Trial"><b>HAMLET</b>, 2009 <a href="#refs">[29]</a></td><td data-l="People">64, up to age 60, treated within 4 days</td><td data-l="Rankin score">0 to 3 at one year: no difference, 95% confidence interval −21 to 21 points</td><td data-l="Survival">Deaths 38 points lower with surgery</td></tr>
+    <tr><td data-l="Trial"><b>DESTINY II</b>, 2014 <a href="#refs">[30]</a></td><td data-l="People">112, aged 61 to 82</td><td data-l="Rankin score">0 to 4 at 6 months: 38% with surgery, 18% without, odds ratio 2.91</td><td data-l="Survival">Deaths at 6 months: 33% with surgery, 70% without</td></tr>
+  </tbody></table>
+  <div class="two gap">
+    <div><h3>All together</h3><p>An analysis of 488 people from seven trials found fewer deaths at one year (29% with surgery, 71% without) and more people with a Rankin score of 0 to 3 (37% and 15%). The effect did not clearly differ by age, sex, aphasia or severity. For people over 60 the trials disagreed, so the benefit there stays uncertain <a href="#refs">[31]</a>.</p></div>
+    <div><h3>Does time matter?</h3><p>The evidence is for surgery within 48 hours. HAMLET also took people up to 96 hours and found no sign that late surgery improves recovery <a href="#refs">[29]</a>. In the analysis of seven trials, only 32 people were randomized after 48 hours, too few to tell <a href="#refs">[31]</a>.</p></div>
+  </div>
+  <p class="small">These trials are also in the <a href="../../trials/">Stroke trials lab</a>.</p>
+</section>
+<section class="band tint"><div class="in">
+  <h2>What the guideline says about surgery</h2>
+  <table class="stack"><thead><tr><th>Who</th><th>Surgery</th><th>Strength</th></tr></thead><tbody>
+    <tr><td data-l="Who">Age 60 or younger, MCA infarct on one side, worse within 48 hours despite medical care</td><td data-l="Surgery">Decompressive craniectomy with enlargement of the dura, to lower deaths and improve recovery</td><td data-l="Strength">Strong (1), evidence A</td></tr>
+    <tr><td data-l="Who">Over 60, otherwise the same</td><td data-l="Surgery">May be considered, to lower deaths</td><td data-l="Strength">Weak (2b), evidence B-R</td></tr>
+    <tr><td data-l="Who">Large hemispheric infarct and falling alertness from the edema</td><td data-l="Surgery">A reasonable trigger for choosing surgery</td><td data-l="Strength">Moderate (2a), evidence B-NR</td></tr>
+    <tr><td data-l="Who">Cerebellar infarct with blocked ventricles</td><td data-l="Surgery">Ventriculostomy. Some also need decompression, then or later</td><td data-l="Strength">Strong (1), evidence C-LD</td></tr>
+    <tr><td data-l="Who">Cerebellar infarct that presses the brainstem and makes the patient worse, or measures 35 mL or more</td><td data-l="Surgery">Suboccipital craniectomy with enlargement of the dura</td><td data-l="Strength">Strong (1), evidence B-NR</td></tr>
+  </tbody></table>
+  <p class="small">From the 2026 guideline <a href="#refs">[25]</a>. Evidence A is the best, from several randomized trials. B-R has some randomized evidence. B-NR and C-LD come from studies without randomization or with important limits. For the cerebellum, all the evidence is of these last two kinds. Draining the ventricles alone carries a risk of upward herniation.</p>
+</div></section>
+<section class="band in">
+  <h2>Living with the result</h2>
+  <div class="two text">
+    <p>Surgery saves lives, and many of those lives include disability. In HAMLET, 16 of 32 people who had surgery were living at home three years later, and 8 of 32 who did not <a href="#refs">[32]</a>. In a review of 16 studies, depression affected 56% of the 114 survivors who were screened. Even so, 77% of the 209 patients or caregivers who were asked were satisfied and would choose the operation again <a href="#refs">[34]</a>.</p>
+    <p>These answers leave people out. In DESTINY II, 25 of 42 survivors could not answer whether they would consent again, because of severe aphasia or other deficits <a href="#refs">[30]</a>. What counts as an acceptable life differs from person to person, so the decision rests on what this patient would want.</p>
+  </div>
+</section>
+</div>
+
+<!-- ======================= Practice ======================= -->
+<div id="practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+<section class="band in">
+  <div class="ptop"><div><h2 id="casetitle"></h2><p class="lead">Scroll the scan, then answer. No history came with these scans.</p></div><div class="dots" id="dots" role="group" aria-label="Cases"></div></div>
+  <div class="work">
+    <div class="machine">
+      <div class="vtop"><button type="button" class="tool" id="ruler" aria-pressed="false">Measure the shift</button><span class="tag">Real scan</span></div>
+      <div class="pic sq" id="ppic"><canvas id="pct" width="330" height="330" role="img" aria-label="CT scan slices"></canvas><svg id="pover" viewBox="0 0 330 330"></svg></div>
+      <label class="sl" for="pslice">Slice <output id="psliceout"></output><input type="range" id="pslice" min="0" max="17" step="1"></label>
+      <p class="say" id="rsay" aria-live="polite"></p>
+    </div>
+    <div class="side" id="qs"></div>
+  </div>
+</section>
+</div>
+
+<section class="band blue"><div class="in" id="about">
+  <h2>About this simulator</h2><!-- goals --><div style="margin:14px 0 24px;max-width:68ch"><p style="margin:0"><b>What you practice here</b></p><ul style="margin:6px 0;padding-left:1.2em;list-style:disc"><li style="margin:4px 0">Find the infarct and the swollen side on CT</li><li style="margin:4px 0">Measure how far the midline has moved</li><li style="margin:4px 0">Recognize swelling that threatens the brain even without midline shift</li></ul><p style="margin:0">Takes about 3 minutes per scan, 20 minutes in all.</p></div><!-- /goals -->
+  <div class="two">
+    <div>
+      <p>This simulator teaches how a large infarct swells, how to recognize it and what it does to the patient. The Treatment tab is optional and is not part of the lessons, the practice scans or their scores. A patient who becomes less alert after a large infarct needs close watching and early care where neurosurgery and intensive care are at hand <a href="#refs">[25]</a>.</p>
+      <h3>What is real and what is modeled</h3>
+      <ul class="dash">
+        <li>The two brains in Learn are real CT scans. The infarct and all the movement are added by a computer model.</li>
+        <li>The model treats the brain as soft tissue in a closed skull, with a stiff falx and tentorium. The infarct gains water, fluid spaces give way, and the rest of the brain is pushed. An atlas of arterial territories sets where the infarct lies.</li>
+        <li>The size and pace of the edema were set by hand so that a whole MCA infarct in the tight brain follows the severe course in the published series. The hold on the tissue around the pineal gland was also set by hand, to match how far the pineal gland and the septum move in patients <a href="#refs">[1]</a> <a href="#refs">[3]</a>. Many large infarcts swell less than this one.</li>
+        <li>The cerebellum has its own course: fast growth for two days, then a plateau <a href="#refs">[21]</a>, with the first signs on day 3 and coma within a day of them <a href="#refs">[20]</a>. Fast and Slow run the same course at twice and half the speed. They change the edema only, not how fast the infarct turns dark. All of these are illustrations, not forecasts.</li>
+        <li>The clock stops when the patient first becomes sleepy, and again at stupor. After stupor the scan shows what the anatomy would do if the person survived. The patient is kept as at the worst point.</li>
+        <li>The infarct is complete from the first hour, and nothing is treated. Bleeding, a second infarct from a pinched artery, and seizures are left out.</li>
+        <li>The scans came without a scale. Millimeters and milliliters assume an average head size, so all of them are approximate.</li>
+        <li>Growth is the change in volume of the infarcted region. It is not a measurement of water. The fluid ratio is all fluid on the infarct side divided by all fluid on the other side.</li>
+        <li>The face is a computer model that shows the signs listed beside it. The person with the shrunken brain is older.</li>
+        <li>The waking level follows the pineal shift for hemispheric infarcts. For the cerebellum it follows how much fluid the posterior fossa has lost and how far the lateral ventricles have widened, with limits set by hand. Real patients vary widely around both.</li>
+        <li>On the real scans in Practice, the questions, the answers and the midline drawn on them were made for this page. They are not part of the dataset.</li>
+      </ul>
+      <p>For education only. Do not use it to care for a patient.</p>
+      <p>This educational resource was developed with AI-assisted content creation and software development. Published clinical images are attributed to their original sources. Simulated annotations are educational representations and are not diagnostic ground truth.</p>
+      <h3>Related simulators</h3>
+      <ul class="dash" id="related">
+        <li><a href="https://neurountangled.com/simulators/penumbra/">Penumbra and collaterals</a>: how the infarct grows before it swells.</li>
+        <li><a href="https://neurountangled.com/simulators/stroke-ct/">Ischemic stroke CT reader</a>: the first scan.</li>
+        <li><a href="https://neurountangled.com/simulators/coma-exam/">Coma and herniation exam</a>: examine the unconscious patient step by step.</li>
+        <li data-later="stroke-unit-emergencies" hidden><a href="https://neurountangled.com/simulators/stroke-unit-emergencies/">Stroke unit emergencies</a>: a cerebellar infarct and cerebellar edema at the bedside.</li>
+      </ul>
+      <h3>Copyright and reuse</h3>
+      <p>© 2026 Shervin Badihian. Open for reuse. The code is under the <a href="LICENSE.txt">MIT license</a>. The text and drawings are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: share and adapt them, with credit.</p>
+      <p>The infarct maps are the exception. They come from the arterial atlas and are under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, so share any changed version under the same license.</p>
+      <h4>Material from other sources</h4>
+      <ul class="dash">
+        <li>All CT scans: Teruelo Diaz R, Beltran Rodriguez I, Vigil Berrocal MA, Villanueva Balsera J. <a href="https://doi.org/10.5281/zenodo.21162781">A multi-class, image-level labeled dataset of baseline non-contrast head CT for stroke triage</a>. Complejo Asistencial Universitario de León, 2026. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Slices chosen, cropped and resized. In Learn, an infarct and edema were added.</li>
+        <li>Territories: <a href="https://github.com/Chin-Fu-Liu/Arterial_Atlas">Digital 3D Brain MRI Arterial Territories Atlas</a>, © 2021 Johns Hopkins University, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Fitted to the two brains and grouped into four infarcts.</li>
+        <li>The patient’s face: a computer model of no real person, drawn for this page. Head: <a href="https://github.com/ICT-VGL/ICT-FaceKit">ICT FaceKit</a>, © 2020 USC Institute for Creative Technologies, MIT license. Skin, hair and brows: <a href="https://www.makehumancommunity.org/">MakeHuman</a>, CC0.</li>
+        <li>Typefaces: <a href="../../assets/fonts/figtree-LICENSE.txt">Figtree</a> and <a href="../../assets/fonts/rounded-LICENSE.txt">Rounded M+ 1c</a>, SIL Open Font License 1.1. Changed: Rounded M+ 1c keeps Latin letters only.</li>
+      </ul>
+      <p class="small" id="lictext">The full text of each license is in the files beside this page.</p>
+    </div>
+    <div>
+      <h3 id="refs">References</h3>
+      <ol class="refs" id="reflist"></ol>
+    </div>
+  </div>
+</div></section>
+</main>
+<script src="brain/data.js?v=20261230b"></script><script src="logic.js?v=20261230b"></script><script src="brain.js?v=20261230b"></script><script src="cases.js?v=20261230b"></script><script src="debriefs.js?v=20261230b"></script><script src="content.js?v=20261230b"></script><script src="treatment.js?v=20261230b"></script><script src="app.js?v=20261230b"></script>
+</body></html>

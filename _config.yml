@@ -1,0 +1,30 @@
+# What the public site leaves out. GitHub Pages reads this file each time main is pushed.
+# The files stay in the repository. See "What the site does not serve" in README.md.
+# A file named here must not be loaded by any page or listed in any offline.json.
+exclude:
+  # how the site is built, checked and run
+  - /tools
+  - /polls
+  - /simulators.json
+  - /contributors.json
+  # how each simulator was made and tested
+  - /simulators/*/build
+  - /simulators/*/tests
+  - /simulators/*/tools
+  - /simulators/stroke-syndromes/source
+  - /simulators/stroke-syndromes/requirements.txt
+  - /simulators/*/package.json
+  - /trials/build
+  - /trials/tests
+  - /trials/package.json
+  # notes for whoever works on the site. Their license credits are also on each page, in the LICENSE files and in THIRD-PARTY.md
+  - /README.md
+  - /simulators/*/README.md
+  # the scripts and notes behind draft pages. The pages themselves are served
+  - /t-*/*.mjs
+  - /t-*/README.md
+# Serve everything else exactly as it is
+optional_front_matter: {enabled: false}
+readme_index: {enabled: false}
+titles_from_headings: {enabled: false}
+relative_links: {enabled: false}

@@ -1,0 +1,36 @@
+Files in clips/ are adapted from videos in open-access articles (PubMed Central). Each stays under the license of its article.
+Changes to all: cropped, machine text next to the picture blacked out, shortened, resized, saved as sheets of WebP frames. No finding was added or altered.
+
+- la-thrombus, la-thrombus-2, mech-ok-mitral
+  Arow Z, Pereg D, Assali A, Neuman Y. Giant left atrial thrombus: a source of systemic emboli. CASE (Phila) 2022;6:201. https://doi.org/10.1016/j.case.2021.12.005 (PMC9271426). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- lv-thrombus, lv-contrast
+  Munoz D, Malik H, Eickenhorst D, et al. Cardiac screening in a young adult male leading to discovery of post-COVID myocarditis with asymptomatic large apical left ventricular thrombus. CASE (Phila) 2021;5:309. https://doi.org/10.1016/j.case.2021.07.008 (PMC8530822). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- laa-clear, bubble-none, lambl, lambl-3d, arch, arch-3d
+  Lipat K, Sodhi H, Kim Y. Comprehensive echocardiographic evaluation of stroke in a young adult. CASE (Phila) 2026. https://doi.org/10.1016/j.case.2026.06.005 (PMC13712475). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- laa-thrombus, nbte-cancer
+  Norisada K, Tanaka H, Onishi T, et al. Nonbacterial thrombotic endocarditis associated with cancer of unknown origin complicated with thrombus in the left auricular appendage: case report. Cardiovasc Ultrasound 2011;9:8. https://doi.org/10.1186/1476-7120-9-8 (PMC3053217). CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+- bubble-pfo
+  Jacky Chen CH, Aluru U, Sakharpe A, Pulijal SV. Tricuspid regurgitation-induced shunt reversal leading to paradoxical embolic stroke. CASE (Phila) 2026;10:119. https://doi.org/10.1016/j.case.2025.10.004 (PMC13007523). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- bubble-lung
+  Eimer MJ, Klein S. Embolic stroke of unknown source in a young patient due to pulmonary arteriovenous malformation masquerading as a patent foramen ovale. CASE (Phila) 2026. https://doi.org/10.1016/j.case.2026.03.006 (PMC13389262). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- transit
+  Rashwan R, Rizk J, Etman I, et al. Thrombus in transit through patent foramen ovale causing splenic infarction. JACC Case Rep 2025;30(18):103924. https://doi.org/10.1016/j.jaccas.2025.103924 (PMC12441429). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- asa, asa-2
+  Cardim N, Toste J, Carvalho V, et al. Playing games with a thrombus: a dangerous match. Paradoxical embolism from a huge central venous cathether thrombus: a case report. Cardiovasc Ultrasound 2010;8:6. https://doi.org/10.1186/1476-7120-8-6 (PMC2850880). CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+- veg-bio
+  Kim JS, Kang MK, Cho AJ, et al. Complicated infective endocarditis: a case series. J Med Case Rep 2017;11:128. https://doi.org/10.1186/s13256-017-1274-7 (PMC5423006). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- nbte, nbte-tte, mech-clot, mech-clot-3d
+  Bravo F, Lougheed C, Tran JS, et al. Nonbacterial thrombotic endocarditis and mechanical valve thrombosis in a patient with antiphospholipid syndrome. CASE (Phila) 2026;10:107. https://doi.org/10.1016/j.case.2025.12.002 (PMC13007521). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- fibro, fibro-2
+  Mandiola J, Castañia F. Papillary fibroelastoma of aortic valve. JACC Case Rep 2024;29(24):102842. https://doi.org/10.1016/j.jaccas.2024.102842 (PMC11733998). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- mech-stuck, mech-freed
+  Munawar G, Gupta V, Laiq Z, Sleik K. Mechanical aortic valve thrombosis. JACC Case Rep 2025;30(19):104006. https://doi.org/10.1016/j.jaccas.2025.104006 (PMC12441437). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- mech-ok, mech-ok-tee
+  Eriksen PG, Damgaard D, Tang M, et al. Recurrent embolic strokes in mechanical aortic valve. JACC Case Rep 2025;30(40):105829. https://doi.org/10.1016/j.jaccas.2025.105829 (PMC12861624). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- bio-clot
+  Kholeif Z, Rashwan R, Aboukhatwa O, et al. A rare case of aortic valve thrombosis 12 years post-bioprosthetic implantation. JACC Case Rep 2025;30(18):103934. https://doi.org/10.1016/j.jaccas.2025.103934 (PMC12441402). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+Files in rhythm/ are adapted from recordings 05, 38 and 118 of the Long-Term AF Database, version 1.0.0, PhysioNet,
+https://doi.org/10.13026/C2QG6Q, Petrutiu S, Sahakian AV, Swiryn S. Europace 2007;9:466-470. Labels by MEDICALgorithmics.
+License: Open Data Commons Attribution License 1.0, https://opendatacommons.org/licenses/by/1-0/
+Changes: first lead only, slow drift removed, cut into 10-second strips every five minutes, stored with 8 bits per sample.

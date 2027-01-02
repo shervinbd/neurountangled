@@ -1,0 +1,22 @@
+Licenses of the images in scans/
+
+deep, lobar, xa, ivh, vka, apl (.webp)
+  Adapted from CQ500 (Chilamkurthy S, et al. Deep learning algorithms for detection
+  of critical findings in head CT scans: a retrospective study. Lancet.
+  2018;392:2388-2396. https://doi.org/10.1016/S0140-6736(18)31645-3).
+  Dataset: http://headctstudy.qure.ai/dataset
+  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+  (https://creativecommons.org/licenses/by-nc-sa/4.0/).
+  These adapted images are under the same license.
+
+cereb (.webp)
+  A hemorrhage created for teaching, added to a normal head CT from the same
+  CQ500 dataset and under the same CC BY-NC-SA 4.0 license.
+  The hematoma in it belongs to no patient.
+
+Changes made to all of them: resliced to 5 mm, cropped to the head, resized,
+converted to WebP, and stored as the Hounsfield number plus 40 so that the
+window can be changed in the browser. The cerebellar hemorrhage was drawn in.
+
+The volumes, the reports and the clinical stories beside each scan are invented
+for teaching and are not measurements or findings of the people scanned.

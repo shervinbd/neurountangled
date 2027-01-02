@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stroke clinical trials simulator: Rankin, NNT, noninferiority | Neurountangled</title>
+<meta name="claude:search" content="Interactive lab for learning how stroke clinical trials work. Run a simulated trial, change its size and who gets in, and watch the result shift. Read modified Rankin charts from four published trials, compare kinds of odds ratio, work out number needed to treat, test noninferiority margins and sit on a monitoring board that decides about stopping early. Browse landmark stroke trials by topic and result. Sixteen practice questions. Olive green header, dots for patients.">
+<meta name="description" content="Run a simulated stroke trial, change its size and who gets in, and practice reading Rankin charts, number needed to treat, noninferiority and early stopping."><!-- search --><link rel="canonical" href="https://neurountangled.com/trials/"><meta property="og:type" content="website"><meta property="og:site_name" content="Neurountangled"><meta property="og:title" content="Stroke clinical trials simulator: Rankin, NNT, noninferiority"><meta property="og:description" content="Run a simulated stroke trial, change its size and who gets in, and practice reading Rankin charts, number needed to treat, noninferiority and early stopping."><meta property="og:url" content="https://neurountangled.com/trials/"><meta property="og:image" content="https://neurountangled.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Stroke clinical trials simulator: Rankin, NNT, noninferiority", "description": "Run a simulated stroke trial, change its size and who gets in, and practice reading Rankin charts, number needed to treat, noninferiority and early stopping.", "url": "https://neurountangled.com/trials/", "learningResourceType": "Simulation", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Shervin Badihian", "url": "https://orcid.org/0000-0002-9140-3061"}, "isPartOf": {"@type": "WebSite", "name": "Neurountangled", "url": "https://neurountangled.com/"}}</script><!-- /search -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20270101names2">
+<link rel="stylesheet" href="../assets/fonts.css?v=20270101names2"></head><body>
+<script src="../assets/bar.js?v=5efb5c0d" data-sim="clinical-trials"></script>
+<header><div class="in"><h1>Stroke trials lab</h1><nav aria-label="Sections"><a href="#landmark" aria-current="page">Landmark trials</a><a href="#run">Run a trial</a><a href="#read">Read the result</a><a href="#margin">Noninferiority</a><a href="#stop">Stopping early</a><a href="#quiz">Practice</a></nav></div></header>
+<main class="in">
+
+<div id="p-landmark" class="page">
+  <div class="top"><h2>Landmark stroke trials</h2><span class="tag">Published results</span></div>
+  <div class="seg" id="lview" role="group" aria-label="View"></div>
+  <div id="glance" class="page" hidden>
+    <div><h2>Landmark trials at a glance</h2><p class="lead">Several trials often ask the same question. Pick a question to see their results side by side.</p></div>
+    <div class="gp"><p class="small" id="gT">Topic</p><div class="seg" id="garea" role="group" aria-labelledby="gT"></div><p class="small" id="gQ">Question</p><div class="seg" id="gpick" role="group" aria-labelledby="gQ"></div></div>
+    <div class="keyed"><svg viewBox="0 0 230 74" aria-hidden="true"><line x1="80" y1="8" x2="80" y2="66" stroke="var(--ink)" stroke-width="1.5"/><line x1="112" y1="24" x2="208" y2="24" stroke="var(--new)" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="24" r="7" fill="var(--new)"/><line x1="50" y1="54" x2="140" y2="54" stroke="var(--new)" stroke-width="4" stroke-linecap="round"/><circle cx="96" cy="54" r="7" fill="var(--new)"/></svg><p><b>How to read a plot.</b> Each row is one trial. The dot is the effect it found, and the line is the 95% confidence interval, the range of true effects that fit the result. The vertical line means no difference. In the top row the interval stays clear of it, so the trial showed a difference. In the lower row it touches, so “no difference” is still possible.</p></div>
+    <div id="gbody"></div>
+    <p class="small">These are selected landmark trials, not a systematic search, so no combined result is calculated here. Where a formal meta-analysis exists, its published result appears on its own.</p>
+  </div>
+  <div id="take" class="page" hidden>
+    <div><h2>Takeaways from the trials</h2><p class="lead">What the trials add up to, one clinical decision at a time. Trial evidence and guideline are shown separately, because they do not always say the same. Press a row for the trials, the guideline and the limits, then a trial name for its results.</p></div>
+    <div id="tpick"></div>
+    <div id="tbody" class="page"></div>
+    <p class="small" id="tsrc"></p>
+    <div id="tnext"></div>
+  </div>
+  <div id="lall" class="page">
+  <p class="lead">Each row is one trial: what it compared, what happened, and whether the tested treatment did better. Press a row for the details and the paper.</p>
+  <details class="how"><summary>New to trials? How to read a row</summary><dl class="kinds">
+    <dt>The two bars</dt><dd>The green bar is the treatment being tested. The gray bar is what it was compared with. Each shows the percentage of its group that had the outcome named in the row.</dd>
+    <dt>Primary outcome</dt><dd>The one result the trial was built to measure, chosen before it started. The label on the right comes from it.</dd>
+    <dt>Rankin 0 to 1</dt><dd>The modified Rankin Scale scores disability from 0 (no symptoms) to 6 (died). “Rankin 0 to 1” means the percentage with no disability that matters in daily life, and “0 to 2” the percentage who live independently.</dd>
+    <dt>OR, RR, HR</dt><dd>Odds ratio, risk ratio and hazard ratio. Each compares the two groups in one number, and 1 means no difference. Whether above 1 is good depends on the outcome: good for recovery, bad for death.</dd>
+    <dt>95% CI</dt><dd>The confidence interval, the range of true effects that fit the result. If it includes 1 for a ratio, or 0 for a difference, the trial has not shown a difference.</dd>
+    <dt>Noninferior</dt><dd>Shown to be not much worse than the standard treatment, by a limit set in advance. <a href="#margin">See how that works</a>.</dd></dl></details>
+  <div class="find">
+    <div class="q"><label for="lq">Search</label><input type="search" id="lq" autocomplete="off" placeholder="DAWN, aspirin, carotid"></div>
+    <div class="q"><label for="lv">Result</label><select id="lv"></select></div>
+    <div class="seg" id="lset" role="group" aria-label="How many trials to show"></div>
+  </div>
+  <div class="seg" id="larea" role="group" aria-label="Topic"></div>
+  <p class="small" id="lcount" role="status"></p>
+  <div id="llist"></div>
+  <details class="how"><summary>Eight questions to ask about any trial</summary><ol class="ask"><li>What were the inclusion and exclusion criteria?</li><li>What was the primary outcome, and was it prespecified?</li><li>What is the absolute risk difference, not only the relative one?</li><li>What were the safety outcomes, and was the trial large enough to detect them?</li><li>How many people have missing outcome data, and how were they counted?</li><li>Did it stop early? If so, why?</li><li>Does the confidence interval include clinically important effects?</li><li>Do other trials of the same question agree?</li></ol><p class="small">The CONSORT 2025 statement lists what the report of a randomized trial has to contain.<span id="cCon"></span></p></details>
+  <details class="how"><summary>What every label means</summary><dl class="kinds">
+    <dt>Better, worse</dt><dd>The primary outcome differed significantly, in favor of the tested treatment or against it.</dd>
+    <dt>No clear difference</dt><dd>The primary outcome did not differ significantly. This is not proof that the treatments are equal.</dd>
+    <dt>Noninferior, not shown</dt><dd>The trial set a margin in advance, and the interval stayed clear of it or did not.</dd>
+    <dt>Mixed</dt><dd>Two primary outcomes, two groups or two planned analyses gave different answers, or the result sits exactly on the line.</dd>
+    <dt>Estimate only</dt><dd>The trial set out to estimate a difference, not to test for superiority or noninferiority. Read its interval instead of a verdict.</dd>
+    <dt>Surrogate outcome</dt><dd>The primary outcome was a scan, a measurement or a recording, such as reperfusion, hematoma growth or detected atrial fibrillation. It does not show by itself that people do better.</dd>
+    <dt>With more harm</dt><dd>The paper reports a clear excess of deaths, major bleeding, symptomatic intracranial hemorrhage or another serious adverse event: the interval or P value excludes no difference, or the authors conclude that the risk was higher. A higher number alone is not enough. If each treatment caused more of a different harm, as in CREST, both are named and there is no label. A trial without this label can still have more harm than it could prove.</dd>
+    <dt>The bars</dt><dd>They show the outcome named beside them. A full bar stands for 100% of the group. Rates per year have no bar, because they are not shares of people. The last line is the comparison group. A lower number is better when the outcome is unfavorable.</dd>
+    <dt>Bars and effect</dt><dd>The bars are the plain percentages. The effect is the paper’s own and is often adjusted, so the two can differ a little. When the bars show something other than the primary outcome, such as one part of the Rankin scale, both are named, and the effect belongs to the primary outcome.</dd>
+    <dt>Design and follow-up</dt><dd>Each trial on the short list has them. If blinding is not mentioned, look it up in the paper. The follow-up is the one behind the results shown.</dd>
+    <dt>No safety line</dt><dd>This means that no safety result is given here. It does not mean that there was no harm.</dd></dl></details>
+  <p class="small">The list holds randomized trials that changed stroke care, or that people still learn from, through 2026. The short list was picked for teaching: trials that opened or closed a question in each topic, or that show a point of method. It is not a ranking. Trials in people without a stroke are included when stroke is part of the primary outcome or when they tested a treatment used to prevent stroke. OR is odds ratio, RR risk ratio, HR hazard ratio and CI confidence interval.</p>
+  </div>
+</div>
+
+<div id="p-run" class="page" hidden>
+  <div class="top"><div><h2>Run a trial of a treatment you invented</h2><p class="lead">You decide how well a new stroke treatment works. Then you run a trial and see whether it finds out.</p></div><span class="tag">Simulated</span></div>
+  <div class="hero">
+    <div class="set">
+      <section class="stp"><h3><i>1</i>How well does the treatment work?</h3><div class="seg" id="effect" role="group" aria-label="How well the treatment works"></div><div id="truth"></div></section>
+      <section class="stp"><h3><i>2</i>How many patients will you enroll?</h3><div class="seg" id="size" role="group" aria-label="Number of patients"></div><p class="small" id="sizeV"></p>
+        <details class="how"><summary>Optional: choose who can enter</summary><div class="seg col" id="entry" role="group" aria-label="Eligibility criteria"></div><p class="small" id="screen"></p></details></section>
+      <div class="acts"><button type="button" class="go" id="go">Run the trial</button></div>
+    </div>
+    <section class="stage stp" id="seen">
+      <h3><i>3</i>What happens in the trial</h3>
+      <div class="arm"><p><b>New treatment</b><span id="gA"></span></p><canvas id="cA" role="img"></canvas></div>
+      <div class="arm"><p><b>Usual care</b><span id="gB"></span></p><canvas id="cB" role="img"></canvas></div>
+      <div class="key"><span><i id="kG"></i>Favorable outcome at 90 days</span><span><i id="kB"></i>Unfavorable outcome</span></div>
+      <div id="say" role="status"></div>
+    </section>
+  </div>
+  <section class="stp" id="again" hidden>
+    <h3><i>4</i>Was that luck? Run the same trial again</h3><p>Every run enrolls different patients, so the result changes even though the treatment does not.</p>
+    <div class="acts"><button type="button" class="go" id="more">Run it once more</button><button type="button" id="many">Run it 1,000 times</button></div>
+    <div class="cols"><div><p class="say" id="tally" role="status"></p><div id="forest"></div><p class="small">Each line is one trial. The dot is its result and the bar is its 95% confidence interval.</p></div>
+    <div id="lots" hidden><p class="say" id="manySay" role="status"></p><div id="share"></div><p id="power"></p><div class="acts" id="next"></div>
+      <details class="how"><summary>See how large the effect looked in all 1,000</summary><div id="hist"></div><p class="small" id="manyNote"></p></details></div></div>
+  </section>
+  <section id="whatif" hidden><h3>What if…</h3><p>Each of these runs the trial 1,000 times for you.</p><div class="four" id="tries"></div></section>
+</div>
+
+<div id="p-read" class="page" hidden>
+  <div class="top"><div><h2>Read a Rankin chart</h2><p class="lead">Most stroke trials score every patient at 90 days, from 0 (no symptoms) to 6 (died). This is the modified Rankin Scale. Here is how to read the chart they publish.</p></div><span class="tag">Published results</span></div>
+  <section class="stp"><h3><i>1</i>Pick a published trial</h3><div class="seg" id="pick" role="group" aria-label="Trial"></div><p id="asked"></p></section>
+  <section class="stp"><h3><i>2</i>Compare the two bars</h3><p class="note">Each bar is one group of patients, divided by score. The best scores are on the left. If a treatment helps, the colors on the left take up more of its bar.</p>
+    <div id="grotta"></div><p class="small">The numbers are percentages of the group. They are rounded, so one bar may not add up to exactly 100.</p><p class="note" id="see"></p></section>
+  <section class="stp"><h3><i>3</i>Draw a line between favorable and unfavorable</h3><p class="note">To get one simple number, a trial chooses a cut-off before it starts. Scores 0 to 2 are a common choice, because these patients live independently. Move the line and see what changes.</p>
+    <div class="seg" id="cut" role="group" aria-label="Count as a favorable outcome"></div>
+    <div class="cols"><div id="people"></div><div><p class="say" id="nntS" role="status"></p><details class="how"><summary>How this number is calculated</summary><p id="nntT"></p></details></div></div></section>
+  <section class="stp"><h3><i>4</i>Could it be chance?</h3><div id="shiftT"></div></section>
+  <section><h2>One odds ratio, or several?</h2><p class="note">Papers often report an odds ratio. The odds are the patients with a favorable outcome divided by the patients without one. The odds ratio divides the odds in one group by the odds in the other, so 1 means no difference.</p><div id="orS"></div>
+    <details class="how"><summary>Going further: three kinds of odds ratio</summary><div class="cols">
+      <section><h3>One for every cut-off</h3><p>Each dot is the odds ratio if a favorable outcome ends there.</p><div id="ors" style="margin-top:12px"></div></section>
+      <section><h2>Three numbers called “odds ratio”</h2><dl class="kinds"><dt>At one cut-off</dt><dd>Compares the odds of, say, 0 to 2. It says nothing about the rest of the scale.</dd><dt>Common</dt><dd>One ratio for the whole scale. It assumes that the treatment shifts every cut-off by about the same odds ratio, which is called proportional odds.</dd><dt>Generalized</dt><dd>Also one ratio for the whole scale, without that assumption. It picks one patient from each group and asks who did better, for every possible pair. ANGEL-ASPECT found that its data did not fit the assumption, so it reported this one.<span id="cAngel"></span></dd></dl><p id="orT" style="margin-top:10px"></p><p class="small" style="margin-top:10px">None of these is the odds ratio for death, and they cannot stand in for one another.</p></section></div></details></section>
+  <div class="cols">
+    <section><h2>Benefit and harm on the same scale</h2><p>A treatment can prevent one problem and cause another, so count both in the same way. POINT compared dual antiplatelet therapy with aspirin alone after a minor ischemic stroke or high-risk TIA. These are the events within 90 days, per 1,000 people.<span id="cPoint"></span></p><div id="point"></div></section>
+    <section><h2>The same relative effect, a different number</h2><span class="tag">Invented numbers</span><p>“25% lower risk” sounds the same for everyone. How many people it helps depends on how high their risk was to begin with. Move the slider.</p><label for="base">Risk of stroke without treatment: <b id="baseV"></b></label><input type="range" id="base" min="1" max="40" value="8"><div id="rel"></div></section>
+  </div>
+</div>
+
+<div id="p-margin" class="page" hidden>
+  <div class="top"><div><h2>How much worse is still acceptable?</h2><p class="lead">A new treatment may be simpler, faster or cheaper than the standard one. Then it does not have to be better. It only has to be not much worse. A trial that tests this is a noninferiority trial.</p></div><span class="tag">Published and invented</span></div>
+  <div class="hero wide"><div class="set">
+      <section class="stp"><h3><i>1</i>How much worse would you accept?</h3><label for="mg" class="vh">Noninferiority margin, in favorable outcomes per 100 patients</label><input type="range" id="mg" min="1" max="20" step="1" value="10"><p id="mgV"></p></section>
+      <section class="stp"><h3><i>2</i>What does your trial find?</h3><p>Standard treatment: <b>50 in 100</b> have a favorable outcome.</p><label for="oa">New, simpler treatment: <b id="oaV"></b></label><input type="range" id="oa" min="30" max="70" value="49">
+        <p>Patients in the trial:</p><div class="seg" id="on" role="group" aria-label="Patients in the trial"></div></section>
+    </div><section class="paper stp"><h3><i>3</i>Is the new treatment noninferior?</h3><div id="ni"></div><p class="say" id="niSay" role="status"></p><p class="small">The dot is the difference your trial found. The bar is its 95% confidence interval, the range of true differences that fit the result. The whole bar has to stay out of the red zone.</p></section></div>
+  <section><h2>Five ways it can end</h2><p class="note">The red zone is a loss larger than the margin. The black line is no difference.</p><div class="five" id="five" style="margin-top:12px"></div></section>
+  <section><h2>What the trials concluded, with the margins they had set</h2><p class="note">DEVT and SKIP asked whether thrombectomy can be done without intravenous thrombolysis first. TASTE compared two thrombolytics, tenecteplase and alteplase.</p><div class="three" id="verdicts" style="margin-top:14px"></div><p class="small" id="niOr" style="margin-top:12px"></p></section>
+  <section><h2>Before you believe “noninferior”</h2><div class="three">
+    <div><h3>Was the margin set before the trial?</h3><p>With a margin chosen after the results are known, almost any trial can look noninferior. A wide margin helps too. DEVT expected 43% favorable outcomes and did not want to go below 33%, so it set 10 points. Its authors call that margin broad.<span id="cDevt"></span></p></div>
+    <div><h3>Do both ways of counting patients agree?</h3><p>An <b>intention-to-treat</b> analysis counts everyone in the group they were assigned to. A <b>per-protocol</b> analysis counts only those who got the treatment as planned. If some patients switch, the first can make the groups look more alike than they are, and the second is no longer a fair random comparison. So look for the same answer in both. SKIP missed its margin both ways.<span id="cSkip"></span> TASTE met it in one analysis and not in the other.<span id="cTaste"></span></p></div>
+    <div><h3>Does the standard treatment really work?</h3><p>“Not much worse than the standard” means little if the standard does nothing for these patients. The trial cannot show this by itself. It has to come from earlier trials, and it has to still be true today. The margin should be small enough to keep a good part of that earlier benefit.</p><p class="small" style="margin-top:8px">Papers call these two points assay sensitivity and the constancy assumption.</p></div>
+  </div></section>
+</div>
+
+<div id="p-stop" class="page" hidden>
+  <div class="top"><div><h2>You are on the data and safety monitoring board</h2><p class="lead">Large trials are checked while they are still running. A small independent board looks at the results so far and decides whether to go on. Today that is you. This trial plans 800 patients and five checks.</p></div><span class="tag">Simulated</span></div>
+  <div class="hero wide"><section class="set stp"><h3 id="bT"></h3>
+      <div id="bSay" role="status"></div><div class="acts pick" id="bAct"></div><div id="bNote"></div>
+    </section><div class="paper"><p class="small">Each dot is one check. The higher it is, the stronger the evidence that the treatment helps. A dot in the green zone is strong enough to stop for benefit. A dot in the red zone is strong enough to stop because the treatment does worse. Early on, the bar is set very high, because small numbers swing a lot.</p><div id="bChart"></div></div></div>
+  <section><h2>Now let a stopping rule decide, 1,000 times</h2><p class="note">Why not simply stop as soon as P is below 0.05? Try both rules on a treatment that does nothing, then on one that works.</p></section>
+  <div class="cols">
+    <section>
+      <fieldset><legend>When may the trial stop?</legend><div class="seg col" id="mRule"></div></fieldset>
+      <fieldset><legend>What does the treatment really do, per 100 patients?</legend><div class="seg" id="mEff"></div></fieldset>
+      <label class="check"><input type="checkbox" id="mFut"><span>Also stop for futility, when success has become unlikely</span></label>
+    </section>
+    <section><h2 id="mH"></h2><div id="mBars"></div><p id="mSay" role="status"></p><p class="small" id="mAdj"></p></section>
+  </div>
+  <section><h2>Seven stroke trials that stopped before their planned size</h2><p class="note">Stopping means that no more patients enter. Those already in the trial are still followed. The green bar shows how much of the planned trial was completed. A trial can also end because of slow recruitment, loss of funding, or a result from another trial, as with TASTE.</p><div id="stopped"></div></section>
+</div>
+
+<div id="p-quiz" class="page" hidden>
+  <div class="top"><div><p class="small" id="qN"></p><h2 id="qT"></h2></div><span class="tag" id="qK"></span></div>
+  <div class="hero quiz"><div id="qBody"></div><aside><p id="score"></p><div class="dots" id="qList" role="group" aria-label="Questions"></div></aside></div>
+</div>
+</main>
+<section class="about"><div class="in"><div class="cols"><div><h2>About this simulator</h2>
+  <p>This lab teaches how trials work and how to read them. Under “Takeaways” it also sums up what the trials mean for common treatment decisions. The other sections do not say which treatment to give.</p>
+  <p><b>Simulated data.</b> The trials under “Run a trial” and “Stopping early” are invented and drawn by chance in your browser. Usual care gives 36% favorable outcomes (Rankin 0 to 2) in the first and 40% in the second. A treatment shifts the whole scale by an odds ratio of 0.7, 1.3, 1.7 or 2.6, only in people who can respond. For simplicity, usual care does equally well whatever the eligibility criteria. In “Stopping early”, the hidden effect is −5, 0, 5 or 10 points, and 0 and 10 come up twice as often. Nonadherence, crossover, missing data, competing risks, several primary outcomes, slow recruitment and adjusted estimates after an early stop are not simulated. The shares who can respond and who pass screening are made-up inputs, not estimates from patients. The stopping boundaries assume five equally spaced analyses. Conditional power counts only the final analysis.</p>
+  <p><b>Published data.</b> Rankin charts are redrawn from the published percentages. Patient counts were worked back from them and match the published totals. For ANGEL-ASPECT the paper prints the counts. The charts show people who had a score, which can be fewer than were randomized. Differences, intervals and shift tests on this page are calculated from those counts without adjustment, so they can differ slightly from a paper’s adjusted results.</p>
+  <p><b>Landmark trials.</b> Numbers and effects are as each paper reports them. “Better” and “worse” describe the primary outcome of that trial, in the people it enrolled. A single trial does not set the standard of care. They do not say what to do for a patient.</p>
+  <p><b>Landmark trials at a glance.</b> These plots are not a meta-analysis. The trials were picked from the landmark list, not found by a systematic search, and their results are not pooled or weighted. Only results with the same measure for the same kind of outcome share a plot, and the others are listed with the reason. Every estimate and interval is the published one. A meta-analysis shown there is the work of its own authors.</p>
+  <p><b>Takeaways.</b> Each statement rests on the trials named beside it. The guideline line gives the strength of the recommendation: strong (class 1), moderate (2a) or weak (2b). The tag on each row shortens that line to a word or two. The guidelines used are linked under each topic. Where trials or expert practice go beyond the guideline, or where the trials disagree, the statement says so and lists the limits. They are for teaching and do not replace local protocols or a decision for one patient.</p>
+  <p><b>Calculations.</b> Intervals for a difference between two proportions are 95% Newcombe intervals. Under “Noninferiority” they are Wald intervals, which match the published limits of DEVT and SKIP. P values come from a z test, from Fisher’s exact test when an expected count is below 5, or from a Wilcoxon rank-sum test across the whole scale. A P value and an interval use different formulas, so near 0.05 they can disagree. The strict stopping rule is the O’Brien–Fleming boundary for five analyses.<span id="cObf"></span> Stopping for futility means that conditional power falls below 20% even if the planned effect is real, the rule IMS III used.<span id="cIms"></span></p>
+  <p>This educational resource was developed with AI-assisted content creation and software development. Simulated data are educational representations and do not come from patients.</p>
+  <p>For education only. Do not use it to care for a patient.</p></div>
+  <div id="copyright"><h2>Copyright and reuse</h2><p>© 2026 Shervin Badihian. Open for reuse. The code is under the <a href="LICENSE.txt">MIT license</a>. The text, cases and drawings are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: share and adapt them, with credit.</p><h3>Material from other sources</h3><ul><li>Trial results: facts taken from the papers listed under References and under each landmark trial. All charts were drawn for this page. No published figure is reproduced.</li><li>Typefaces: <a href="../assets/fonts/figtree-LICENSE.txt">Figtree</a> and <a href="../assets/fonts/rounded-LICENSE.txt">Rounded M+ 1c</a>, SIL Open Font License 1.1. Changed: Rounded M+ 1c keeps Latin letters only.</li></ul>
+  <h2>References</h2><p>Each landmark trial links to its own paper.</p><ol id="refs"></ol></div></div></div></section>
+<script type="module" src="app.js?v=20270101names2"></script></body></html>

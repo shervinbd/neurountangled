@@ -1,0 +1,13 @@
+The angiograms are not covered by the MIT license or by CC BY 4.0 for the text.
+
+runs/     AmTICIS dataset, https://doi.org/10.5281/zenodo.17790966
+          Xu W, et al. Med Image Anal 2025;102:103508. https://doi.org/10.1016/j.media.2025.103508
+          License: CC BY-NC-ND 4.0, https://creativecommons.org/licenses/by-nc-nd/4.0/
+          Whole frames converted to WebP and placed on one sheet per run. Long runs keep 12 frames.
+          No crop, no contrast change, nothing drawn into the pictures.
+
+plates/, dias/   DIAS dataset, https://doi.org/10.5281/zenodo.11637181
+          Liu W, et al. Med Image Anal 2024;97:103247. https://doi.org/10.1016/j.media.2024.103247
+          License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+          Converted to WebP. plates/ holds single frames. In dias/, r1 is unchanged, and so are b1a, a1a and p1a.
+          CHANGED: b1, b2, b2a, a1, m1, m1a and p1. Vessels were erased by computer to simulate a clot. See build/make_simulated.py.

@@ -1,0 +1,25 @@
+{
+"size": 5292283,
+"files": {
+"app.js": "7fb78702d5f8",
+"body.json": "6f4fcaa21573",
+"body3d.js": "8c3d9a8ee3c3",
+"cases.js": "0ebb193e15fc",
+"face.json": "f023279a6cb0",
+"face3d.js": "09c29d6f9fd0",
+"ict-facekit-license.txt": "b20a78d8fc51",
+"index.html": "68291efcbc8f",
+"license-content.txt": "d557539df68e",
+"license.txt": "b688df5dbf87",
+"logic.js": "57be74b9248d",
+"onset.js": "5eb2174c9be7",
+"skin.jpg": "4d66917ca9c5",
+"skinbump.jpg": "d287a9bfb7c3",
+"stage.js": "f837cee9be1a",
+"style.css": "3e8ef0bb3d78",
+"three.min.js": "9274bbcec8d9",
+"voice-at.js": "8eca65a8a5bd",
+"voice.js": "23dd8fd26fd1",
+"voice.mp3": "419459939f13"
+}
+}

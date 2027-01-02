@@ -1,0 +1,11 @@
+The files in cases/ named a- to u- are adapted from the ISLES'24 dataset (https://doi.org/10.5281/zenodo.17652035)
+and are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+Changes: scans resliced, lined up and converted to images; contrast curves, head movement and volumes measured;
+maps of patient b (b-cut) and patient u calculated again after the end of the scan was removed.
+
+Please cite Riedel EO, et al. arXiv:2408.11142 and de la Rosa E, et al. arXiv:2408.10966.
+
+The files fig1.webp, fig3.webp and fig5.webp are figures from the supplement to Vagal A, et al. Neurology 2019
+(https://doi.org/10.1212/WNL.0000000000008481), shared on Dryad (https://doi.org/10.5061/dryad.b9q0dg4) under CC0 1.0.

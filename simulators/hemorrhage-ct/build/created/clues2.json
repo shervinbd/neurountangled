@@ -1,0 +1,216 @@
+{
+ "htn": {
+  "marks": {
+   "ct": [
+    [
+     18,
+     280,
+     209,
+     "Putamen"
+    ],
+    [
+     18,
+     273,
+     300,
+     "Blood in the ventricle"
+    ]
+   ]
+  },
+  "ml": 28.9,
+  "edema": 17.5
+ },
+ "caa": {
+  "marks": {
+   "ct": [
+    [
+     28,
+     120,
+     233,
+     "Finger-like projections"
+    ],
+    [
+     32,
+     131,
+     224,
+     "Blood in the sulci"
+    ]
+   ]
+  },
+  "ml": 20.1,
+  "edema": 22.3
+ },
+ "avm": {
+  "marks": {
+   "ct": [
+    [
+     24,
+     322,
+     322,
+     "Dense vessels beside the clot"
+    ]
+   ],
+   "cta": [
+    [
+     24,
+     318,
+     318,
+     "Nidus"
+    ],
+    [
+     20,
+     333,
+     264,
+     "Large feeding artery"
+    ]
+   ],
+   "ctv": [
+    [
+     30,
+     293,
+     298,
+     "Large draining vein"
+    ]
+   ]
+  },
+  "ml": 14.7,
+  "edema": 23.2
+ },
+ "an": {
+  "marks": {
+   "ct": [
+    [
+     15,
+     129,
+     191,
+     "Blood in the sylvian fissure"
+    ],
+    [
+     12,
+     207,
+     189,
+     "Blood in the basal cisterns"
+    ]
+   ],
+   "cta": [
+    [
+     17,
+     137,
+     162,
+     "Aneurysm"
+    ]
+   ]
+  },
+  "ml": 21.8,
+  "edema": 0.0
+ },
+ "cvt": {
+  "marks": {
+   "ct": [
+    [
+     31,
+     215,
+     349,
+     "Dense sinus"
+    ],
+    [
+     30,
+     276,
+     256,
+     "Patchy bleed and swelling"
+    ]
+   ],
+   "ctv": [
+    [
+     31,
+     215,
+     349,
+     "No contrast in the sinus"
+    ],
+    [
+     7,
+     97,
+     315,
+     "Transverse sinus also blocked"
+    ]
+   ]
+  },
+  "ml": 6.4,
+  "edema": 37.1
+ },
+ "met": {
+  "marks": {
+   "ct": [
+    [
+     26,
+     284,
+     180,
+     "Wide swelling around a small bleed"
+    ],
+    [
+     20,
+     147,
+     331,
+     "Second lesion"
+    ]
+   ],
+   "ctv": [
+    [
+     24,
+     267,
+     156,
+     "Enhancing nodule"
+    ],
+    [
+     20,
+     147,
+     331,
+     "Enhancing rim"
+    ]
+   ]
+  },
+  "ml": 7.2,
+  "edema": 58.7
+ },
+ "cav": {
+  "marks": {
+   "ct": [
+    [
+     25,
+     140,
+     233,
+     "Small patchy bleed with calcium"
+    ]
+   ],
+   "ctv": [
+    [
+     27,
+     164,
+     240,
+     "Developmental venous anomaly"
+    ]
+   ]
+  },
+  "ml": 2.0,
+  "edema": 0.0
+ },
+ "oac": {
+  "marks": {
+   "ct": [
+    [
+     26,
+     296,
+     260,
+     "Fluid level"
+    ],
+    [
+     24,
+     309,
+     196,
+     "Second fluid level"
+    ]
+   ]
+  },
+  "ml": 46.8,
+  "edema": 55.0
+ }
+}

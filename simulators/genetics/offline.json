@@ -1,0 +1,23 @@
+{
+"size": 3010920,
+"files": {
+"LICENSE": "f5b745ef9808",
+"app.js": "2de4e36ec9f3",
+"data.js": "61d1e120df2a",
+"index.html": "8715b2469f80",
+"lesions.js": "45924b43c345",
+"licenses/Figtree-OFL.txt": "140d37233e7f",
+"mri/adc.js": "5f12af678040",
+"mri/dist.js": "0909fe1733a6",
+"mri/dwi.js": "d9558cf3b520",
+"mri/flair.js": "ac21011add20",
+"mri/swi.js": "7c1c77f4eb85",
+"mri/t1.js": "e5c05933031d",
+"mri/t1c.js": "71b139a8efa1",
+"mri/t2.js": "21239bea21ff",
+"mri/tis.js": "a460c2ce1c80",
+"scan.js": "face6fadce18",
+"style.css": "da8c180dd4c9",
+"wall.js": "ab1b9da27870"
+}
+}

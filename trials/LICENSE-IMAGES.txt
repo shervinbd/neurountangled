@@ -1,0 +1,5 @@
+trials/elan.webp: twenty brain slices with painted infarcts, made by build/elan.mjs.
+MRI: OpenNeuro ds000221 (CC0).
+The infarcts are cut to artery territories adapted from: Digital 3D Brain MRI Arterial Territories Atlas, (c) 2021 Johns Hopkins University. Liu CF, Hsu J, Xu X, et al. Sci Data 2023;10:74, https://doi.org/10.1038/s41597-022-01923-0
+License of the images: Creative Commons Attribution-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-sa/4.0/
+The stroke sizes follow table 2 and figure 1 of the ELAN trial protocol (Fischer U, et al. Eur Stroke J 2022;7:487-495). The images were drawn anew, and nothing was copied from that figure.

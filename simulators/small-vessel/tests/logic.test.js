@@ -1,0 +1,24 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import * as L from '../logic.js'; import * as D from '../data.js'; import { SCANS } from '../scans.js';
+const at = f => new URL('../' + f, import.meta.url), views = [...D.LEARN.flatMap(l => l.view || []), ...D.PAIRS.flatMap(p => p.view), ...D.YEARS.flatMap(y => y.view || []), ...D.CASES.map(c => c.view)];
+const inside = (s, z) => z >= SCANS[s].z0 && z < SCANS[s].z0 + SCANS[s].n;
+test('every sheet a view asks for exists', () => { for (const v of views) for (const q of v.seq) { assert.ok(SCANS[v.scan].seq.includes(q), v.scan + q); assert.ok(fs.existsSync(at(`scans/${v.scan}-${q}.webp`))); } });
+test('every slice, mark and target lies inside its scan', () => {
+  for (const v of views) { assert.ok(inside(v.scan, v.z), v.scan); for (const [z, x, y] of v.marks || []) assert.ok(inside(v.scan, z) && x > 0 && x < 384 && y > 0 && y < 456, v.scan + z); }
+  for (const l of D.LEARN) for (const [s] of l.grade || []) assert.ok(inside(s, l.z));
+  for (const c of D.CASES) { assert.ok(inside(c.view.scan, c.best)); for (const [a, b] of [...c.hit, ...(c.decoy || []), ...(c.doubt || [])]) assert.ok(a <= b && inside(c.view.scan, a) && inside(c.view.scan, b), c.id); }
+});
+test('every source is listed, used and has a DOI', () => { const used = [...D.LEARN, ...D.PAIRS, ...D.YEARS, ...D.MEAN, ...D.CASES].flatMap(x => x.ref || []); for (const r of used) assert.ok(D.SRC[r], r); for (const [k, s] of Object.entries(D.SRC)) { assert.match(s[1], /^10\./); assert.ok(used.includes(k), 'unused ' + k); } });
+test('a perfect reader gets full marks in every case', () => { for (const c of D.CASES) { const h = c.hit[0], res = { find: { pts: L.gradeFind(c, h && [h[2], h[3], h[0]]) }, name: { pts: L.gradeName(c, c.name) }, q: { pts: 1 } }; if (c.faz) res.faz = { pts: L.gradeFaz(c, { pv: c.faz.pv[0], deep: c.faz.deep[0] }) }; assert.equal(L.total(c, res), L.maxOf(c), c.id); } });
+test('a wrong tap or a wrong "nothing here" scores zero', () => { for (const c of D.CASES) { assert.equal(L.gradeFind(c, [5, 5, c.best]), 0); assert.equal(L.gradeFind(c, null), c.hit.length ? 0 : 2); } });
+test('the frontal horn tips in the clean case are decoys', () => { const c = D.CASES.find(c => !c.hit.length); assert.ok(L.decoyAt(c, 225, 175, 20)); assert.ok(!L.decoyAt(c, 100, 300, 20)); });
+test('wrong names have an explanation, and the right one has none', () => { for (const c of D.CASES) { assert.ok(!c.trap[c.name]); for (const k of Object.keys(c.trap)) assert.ok(D.NAMES.some(n => n[0] === k)); } });
+test('risk conversion', () => { assert.equal(L.raise(0, 3), 0); assert.ok(Math.abs(L.raise(.1, 1) - .1) < 1e-12); assert.ok(Math.abs(L.raise(.1, 2) - .19) < 1e-9); assert.ok(L.raise(.3, 3.8) < 1); });
+test('hazard ratios lie inside their intervals', () => { for (const m of Object.values(D.RISK)) for (const k of Object.keys(D.OUT)) { const [h, a, b] = m[k]; assert.ok(a < h && h < b); } });
+test('total score', () => { assert.deepEqual(L.svd({}), { yes: 0, na: 0, left: 4, full: false }); assert.deepEqual(L.svd({ lac: 'yes', wmh: 'yes', cmb: 'yes', pvs: 'yes' }), { yes: 4, na: 0, left: 0, full: true }); assert.ok(L.svd({ lac: 'no', wmh: 'no', cmb: 'no', pvs: 'no' }).full); });
+test('no full score without a blood-sensitive scan', () => { const r = L.svd({ lac: 'yes', wmh: 'yes', cmb: 'na', pvs: 'no' }); assert.equal(r.full, false); assert.equal(r.yes, 2); assert.equal(r.na, 1); });
+test('the two white matter grades are scored apart', () => { const c = { faz: { pv: [1], deep: [0, 1] } }; assert.equal(L.gradeFaz(c, { pv: 1, deep: 0 }), 2); assert.equal(L.gradeFaz(c, { pv: 0, deep: 0 }), 1); assert.equal(L.gradeFaz(c, { pv: 3, deep: 3 }), 0); for (const [, , pv, , t] of D.LEARN.find(l => l.grade).grade) assert.equal(pv[0] === 0, /^No caps/.test(t)); });
+test('"cannot tell" counts only where the hole is truly unclear', () => { for (const c of D.CASES) assert.equal(L.gradeName(c, 'unsure'), c.id === 'c7' ? 2 : 0, c.id); });
+test('an uncertain spot never earns full marks, and has its own feedback', () => { const l = D.CASES.filter(c => c.doubt); assert.deepEqual(l.map(c => c.id), ['c2', 'c6']); for (const c of l) { assert.ok(c.doubtText); for (const [a, , x, y] of c.doubt) assert.equal(L.gradeFind(c, [x, y, a]), 1); for (const [a, , x, y] of c.hit) assert.equal(L.gradeFind(c, [x, y, a]), 2); } });
+test('no volumes are given for single people', () => { for (const y of D.YEARS) assert.ok(!y.ml); });
+test('no treatment advice and no wording about review status', () => { const t = JSON.stringify([D.LEARN, D.PAIRS, D.YEARS, D.MEAN, D.CASES, D.WORDS]) + fs.readFileSync(at('index.html'), 'utf8'); assert.doesNotMatch(t, /aspirin|statin|antiplatelet|anticoag|should take|not reviewed|abstract only|unreviewed|provisional|blood scan/i); });

@@ -1,0 +1,10 @@
+/* Checks assets/debrief.js: every simulator it names exists under the same title, and every case that a debrief sends people to can be opened. */
+import { readFileSync } from 'node:fs'; import vm from 'node:vm';
+const R = new URL('../', import.meta.url), read = f => readFileSync(new URL(f, R), 'utf8'), bad = [];
+const window = {}; vm.runInNewContext(read('assets/debrief.js'), { window, URL, document: { currentScript: { src: 'http://x/assets/debrief.js' } } });
+const { SKILLS, SIMS } = window.Neurountangled.practice, title = Object.fromEntries(JSON.parse(read('simulators.json')).simulators.map(s => [s.slug, s.title])), cases = JSON.parse(read('teach/cases.json'));
+for (const [s, [t]] of Object.entries(SIMS)) if (title[s] !== t) bad.push(`${s} is called "${title[s]}"`);
+const go = t => { const [s, c] = t.split('/'); if (!SIMS[s]) bad.push(`${t}: not in SIMS`); else if (c && !cases[s]?.cases?.some(x => x[0] === c)) bad.push(`${t}: no such case`); };
+Object.values(SKILLS).forEach(([, L]) => L.forEach(go));
+for (const f of ['vascular-territories/debriefs.js', 'hemorrhage-ct/debriefs.js', 'stroke-cause/debriefs.js', 'stroke-mri/debriefs.js', 'stroke-ct/debriefs.js', 'ct-perfusion/debriefs.js', 'small-vessel/debriefs.js', 'caa/debriefs.js', 'beyond-stenosis/debriefs.js', 'arterial-dissection/debriefs.js', 'malignant-edema/debriefs.js', 'dual-energy-ct/debriefs.js', 'intracranial-atherosclerosis/debriefs.js', 'carotid-occlusion/debriefs.js', 'aphasia/debriefs.js', 'spinal-cord/debriefs.js', 'endocarditis/debriefs.js']) { globalThis.window = {}; const m = await import(new URL(`simulators/${f}`, R)); for (const [k, d] of Object.entries(m.DEBRIEFS || globalThis.window.DEBRIEFS)) { for (const s of d.s || []) if (s && !SKILLS[s]) bad.push(`${f}: ${k} names an unknown skill, ${s}`); if (!d.most && !k.startsWith('sim-')) bad.push(`${f}: ${k} has no text`); [d.to || []].flat().flatMap(t => typeof t === 'string' ? t : Object.values(t).flat()).forEach(go); } }
+if (bad.length) { console.error(bad.join('\n')); process.exit(1); }

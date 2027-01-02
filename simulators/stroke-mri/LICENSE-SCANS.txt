@@ -1,0 +1,16 @@
+Files in scans/ are adapted from the Stroke Outcome Optimization Project (SOOP), Rorden C, Absher J, Newman-Norlund R,
+OpenNeuro ds004889, https://doi.org/10.18112/openneuro.ds004889.v1.1.2, released under CC0 1.0 (public domain).
+Changes: FLAIR aligned to DWI, brightness scaled, resliced and saved as images. The lesions in scans c, f and h
+were added by computer and are not findings of those patients. Scan m is the teaching brain: T2 calculated from DWI and ADC,
+GRE (T2*) made from that T2, and all infarcts, bleeds, microbleeds and artery territories in it made by computer.
+
+Files in real/ are published figures under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/),
+converted to WebP and otherwise unchanged:
+pres.webp: BMC Pregnancy Childbirth 2021;21:669, Figure 1, https://doi.org/10.1186/s12884-021-04145-1
+hypo.webp: BMC Med Imaging 2019;19:11, Figure 1, https://doi.org/10.1186/s12880-019-0310-z
+seizure, ich, cvt, melas, tumor, ms, hsv and csah.webp: "MRI of arterial stroke mimics: a pictorial review",
+Insights Imaging 2018;9:815-831, Figures 4, 2, 3, 6, 8, 9, 11 and 14, https://doi.org/10.1007/s13244-018-0637-y
+thin.webp: Felfeli P, et al. Brain Behav 2017;7:e00666, Figure 1, https://doi.org/10.1002/brb3.666
+
+dneg.webp is under Creative Commons Attribution 2.0 (https://creativecommons.org/licenses/by/2.0/), converted to WebP and
+otherwise unchanged: Rathakrishnan R, Sharma VK, Chan BP. Cases J 2008;1:65, Figure 1, https://doi.org/10.1186/1757-1626-1-65

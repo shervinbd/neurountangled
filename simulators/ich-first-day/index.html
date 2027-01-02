@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intracerebral hemorrhage (ICH) management simulator | Neurountangled</title>
+<meta name="description" content="Manage the first 24 hours after a brain hemorrhage. Reverse anticoagulants, control blood pressure and decide about surgery in seven simulated patients."><!-- search --><link rel="canonical" href="https://neurountangled.com/simulators/ich-first-day/"><meta property="og:type" content="website"><meta property="og:site_name" content="Neurountangled"><meta property="og:title" content="Intracerebral hemorrhage (ICH) management simulator"><meta property="og:description" content="Manage the first 24 hours after a brain hemorrhage. Reverse anticoagulants, control blood pressure and decide about surgery in seven simulated patients."><meta property="og:url" content="https://neurountangled.com/simulators/ich-first-day/"><meta property="og:image" content="https://neurountangled.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Intracerebral hemorrhage (ICH) management simulator", "description": "Manage the first 24 hours after a brain hemorrhage. Reverse anticoagulants, control blood pressure and decide about surgery in seven simulated patients.", "url": "https://neurountangled.com/simulators/ich-first-day/", "learningResourceType": "Simulation", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Shervin Badihian", "url": "https://orcid.org/0000-0002-9140-3061"}, "isPartOf": {"@type": "WebSite", "name": "Neurountangled", "url": "https://neurountangled.com/"}, "educationalLevel": "Intermediate", "timeRequired": "PT70M", "teaches": ["Choose the right drug and dose to reverse a blood thinner", "Set a blood pressure goal and reach it in time", "Decide who needs surgery or a drain, and who does not"]}</script><!-- /search -->
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20270101gia">
+<link rel="stylesheet" href="../../assets/fonts.css?v=1"></head><body>
+<script src="../../assets/bar.js?v=5efb5c0d" data-sim="ich-first-day" data-group="Bleeding and veins" data-next="caa" data-next-title="Cerebral amyloid angiopathy" data-sound data-rounds="off"></script><script src="../../assets/label.js?v=1"></script>
+<header><div class="in"><h1>The first day after a brain hemorrhage</h1><button type="button" id="quit" hidden>Leave this patient</button></div></header>
+<main class="in">
+<div class="work">
+<div class="left">
+  <section class="mon" id="mon" aria-label="Monitor">
+    <div class="clock"><div><span id="ck">0 min</span><small>since arrival</small></div><div class="when"><b id="tod"></b><small id="door"></small></div><button type="button" id="voice" hidden>Voice on</button></div>
+    <canvas id="ecg" height="120" role="img" aria-label="ECG trace"></canvas>
+    <dl>
+      <div class="hr"><dt>Heart rate</dt><dd id="hr">–</dd></div>
+      <div class="bp"><dt>Blood pressure</dt><dd id="bp">–</dd></div>
+      <div class="ox"><dt>SpO₂</dt><dd id="ox">–</dd></div>
+      <div class="rr"><dt>Breaths</dt><dd id="rr">–</dd></div>
+      <div class="tp"><dt>Temp °C</dt><dd id="tmp">–</dd></div>
+    </dl>
+    <p id="now" aria-live="polite" hidden></p>
+    <div class="speed" id="speed" role="group" aria-label="Clock" hidden><button type="button" data-v="0">Pause</button><button type="button" data-v="8">Slow</button><button type="button" data-v="4">Normal</button><button type="button" data-v="1">Fast</button><button type="button" id="skip">Skip ahead</button></div>
+  </section>
+  <section class="viewer" id="viewer" aria-label="Scan viewer" hidden>
+    <div class="screen"><canvas id="scan" width="400" height="400" tabindex="0" role="img" aria-label="CT slice. Arrow keys change the slice."></canvas><b class="r">R</b><b class="l">L</b><span id="lvl"></span><p id="wait" role="status" hidden></p></div>
+    <label class="row" for="z"><span>Slice</span><button type="button" id="dn" aria-label="Lower slice">−</button><input type="range" id="z" min="0" max="27" value="14"><button type="button" id="upb" aria-label="Higher slice">+</button></label>
+    <div class="win" id="win" role="group" aria-label="Window"></div>
+  </section>
+</div>
+<div class="right">
+  <section id="panel"></section>
+  <section id="ask" aria-live="polite" hidden></section>
+  <section id="acts" hidden></section>
+  <section id="busy" aria-label="In progress" hidden></section>
+  <section id="logbox" hidden><h2>What has happened</h2><ol id="log"></ol></section>
+</div>
+</div>
+</main>
+<section class="blue"><div class="in"><h2>About this simulator</h2><!-- goals --><div style="margin:14px 0 24px;max-width:68ch"><p style="margin:0"><b>What you practice here</b></p><ul style="margin:6px 0;padding-left:1.2em;list-style:disc"><li style="margin:4px 0">Choose the right drug and dose to reverse a blood thinner</li><li style="margin:4px 0">Set a blood pressure goal and reach it in time</li><li style="margin:4px 0">Decide who needs surgery or a drain, and who does not</li></ul><p style="margin:0">Takes about 10 minutes per patient, 70 minutes in all.</p></div><!-- /goals --><div class="two"><div>
+<p>The patients and their stories are invented. The scans are real CT scans of other people, shared without names in an open research dataset, except the cerebellar hemorrhage, which was created by adding a hematoma to a normal scan. No scan belongs to the patient whose story is told beside it, so the volumes and the written reports are set for teaching and are not measurements of the person on the screen.</p>
+<p><b>The clock.</b> It starts when the patient arrives in the emergency department, which is where the Code ICH targets are counted from, and it runs to 24 hours. One minute of the day takes about 0.7 seconds at normal speed. Task times, the half hour before an operating room is free and the six-minute radiology report are typical values set for teaching. Your hospital will differ.</p>
+<p><b>The model.</b> The blood pressure follows a simple curve toward whatever goal you set, not a model of one patient. The hematoma grows fastest in the first hour, faster still when the systolic is high or an anticoagulant has not been reversed, and in this model it stops growing by six hours. Real hemorrhages can grow later. It can also grow when you do everything right. In <a href="https://doi.org/10.1161/01.STR.28.1.1">a 1997 study</a> of 103 patients first scanned within 3 hours of onset, 26% had grown on a second CT one hour later, and another 12% grew between that scan and the next day. Growth can go on for longer. In <a href="https://doi.org/10.1161/SVIN.123.001165">640 patients in surgical trials</a>, most with large hemorrhages, 68% of the hematomas had stopped growing within 12 hours of the first CT and 91% within 24 hours.</p>
+<p><b>When things go wrong.</b> You can overrule the team. Harm then follows on a fixed schedule set for teaching. In real life the same mistakes raise the risk but do not always cause harm, and harm also follows good care.</p>
+<p><b>Voices.</b> Everything spoken is also written on the page. Turn the voices and the alarm off with the button on the monitor.</p>
+<p><b>Answers.</b> They follow the 2026 American Heart Association and American Stroke Association guideline for spontaneous intracerebral hemorrhage. Where the guideline calls something uncertain, the feedback at the end of a case says so rather than pretending there is an answer. Andexanet alfa is treated as unavailable because it was withdrawn from the United States market in December 2025. Local protocols and the drug labels come first.</p>
+<p><b>The pressure.</b> The band of 130 to 140 belongs to a systolic between 140 and 220, and the benefit is largest in a smaller clot, a lower NIHSS and an early arrival. Above 220 the guideline accepts a slower approach to the same band, or a first fall of less than 30 percent. One patient here starts there, and the page marks the second way. The band is a place to stop, not a target to race to: 130 is where treatment stops, and a large drop costs you the step at the end even when the number was reached. The 85 mm Hg fall that triggers harm here is a teaching threshold, not a real cut-off.</p>
+<p><b>The drain and what goes down it.</b> An external ventricular drain for a large intraventricular hemorrhage with a falling level of consciousness is class 1 and urgent, and a drain on its own scores full marks. Alteplase down it is a separate, conditional decision: class 2a to reduce mortality, class 2b for function, after an angiogram has excluded a lesion underneath, after a scan shows the hematoma has stopped growing, and after the family have been told. CLEAR III lowered mortality and did not meet its primary functional endpoint; the suggestion of benefit within 48 hours comes from pooled and exploratory analyses.</p>
+<p><b>Goals of care.</b> A do-not-resuscitate order covers resuscitation and nothing else. Withholding an operation or an airway on the back of one, without the patient or the family asking for it, is a class 3 harm, and the simulator scores it that way. Postponing <i>new</i> limits for at least 48 hours is for patients with no preexisting directive; a directive written before today is followed, not postponed.</p>
+<p><b>The angiogram.</b> Every patient here gets a CT angiogram of the head, and the feedback at the end marks it as the right call in all seven. That is a practice preference, not a class 1 recommendation. The guideline says CT angiography can be useful in any spontaneous hemorrhage (class 2a), and recommends it (class 1) when the site, the age or the blood pressure history makes a vessel lesion more likely. The spot sign on it predicts growth.</p>
+<p><b>What it leaves out.</b> The day ends at 24 hours. When to restart a blood thinner or an antiplatelet drug, whether to close the left atrial appendage instead, and how to prevent another hemorrhage are decided later and are not covered here.</p>
+<p>This educational resource was developed with AI-assisted content creation and software development. Published clinical images are attributed to their original sources. Simulated annotations are educational representations and are not diagnostic ground truth.</p>
+<p>For education only. Do not use it to care for a patient.</p></div>
+<div><h3>Copyright and reuse</h3>
+<p>© 2026 Shervin Badihian. Open for reuse. The code is under the <a href="LICENSE.txt">MIT license</a>. The text and cases are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: share and adapt them, with credit.</p>
+<p>The scans do not allow commercial use, and changed versions of them must carry the same license.</p>
+<h3>Material from other sources</h3><ul>
+<li>Six head CT scans, and the normal scan the cerebellar hemorrhage was drawn on. From CQ500 (<a href="https://doi.org/10.1016/S0140-6736(18)31645-3">Chilamkurthy et al., 2018</a>, <a href="http://headctstudy.qure.ai/dataset">dataset</a>), under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Changed here: resliced to 5 mm, cropped to the head, resized, converted to WebP, and stored as the Hounsfield number plus 40 so the window can be changed in the browser. A cerebellar hematoma was drawn into one of them. These changed versions carry the same license. The full list is in <a href="LICENSE-SCANS.txt">LICENSE-SCANS.txt</a>.</li>
+<li>Typefaces: <a href="../../assets/fonts/figtree-LICENSE.txt">Figtree</a> and <a href="../../assets/fonts/rounded-LICENSE.txt">Rounded M+ 1c</a>, SIL Open Font License 1.1. Changed: Rounded M+ 1c keeps Latin letters only.</li>
+</ul>
+<h3>References</h3><ul id="src"></ul></div></div></div></section>
+<script type="module" src="app.js?v=20270101gia"></script></body></html>

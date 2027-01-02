@@ -1,0 +1,15 @@
+Files in scans/, except echo-*.webp, are adapted from the Stroke Outcome Optimization Project (SOOP), Rorden C, Absher J, Newman-Norlund R,
+OpenNeuro ds004889, version 1.1.2, https://doi.org/10.18112/openneuro.ds004889.v1.1.2, released under CC0 1.0 (public domain).
+Changes: FLAIR aligned to DWI, brightness scaled, resliced to about 6 mm and saved as WebP images. The lesion outlines come from the dataset.
+No lesion was added or altered.
+
+The five heart ultrasound clips, scans/echo-*.webp, come from published case reports and are not covered by CC0:
+  Normal pumping: Murayama Y, Kamoi Y, Yamamoto H, et al. BMC Cardiovasc Disord 2020. https://doi.org/10.1186/s12872-020-01718-4. CC BY 4.0
+  Still tip: Wang F, Darby J. Front Neurol 2021. https://doi.org/10.3389/fneur.2021.727754. CC BY 4.0
+  Clot in the left ventricle: Zhu C, Zhou L, Gao H, et al. Front Cardiovasc Med 2022. https://doi.org/10.3389/fcvm.2022.1019945. CC BY 4.0
+  Vegetation: Jassal DS, Aminbakhsh A, Fang T, et al. Cardiovasc Ultrasound 2007. https://doi.org/10.1186/1476-7120-5-20. CC BY 2.0
+  PFO: Cronin M, McAdam B. Front Cardiovasc Med 2024. https://doi.org/10.3389/fcvm.2023.1309929. CC BY 4.0
+Changes: cropped, machine text and background removed, turned to gray where needed, shortened or slowed, resized.
+Licenses: https://creativecommons.org/licenses/by/4.0/ and https://creativecommons.org/licenses/by/2.0/
+
+The drawings of ECGs, arteries, neck MRI and heart ultrasound are made by the code in draw.js and are not patient tests.

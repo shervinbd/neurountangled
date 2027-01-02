@@ -1,0 +1,28 @@
+{
+"size": 1222171,
+"files": {
+"LICENSE-CONTENT.txt": "d557539df68e",
+"LICENSE-SCANS.txt": "392da08996ab",
+"LICENSE.txt": "b688df5dbf87",
+"app.js": "223720fe591d",
+"cases.js": "a69990927d24",
+"index.html": "310591970004",
+"logic.js": "8900ef3fb952",
+"scans/afbig.webp": "c5623e0e945c",
+"scans/afmid.webp": "12d98ad1e57c",
+"scans/afsmall.webp": "3b8aed9005ca",
+"scans/aps.webp": "aa5b9ae47db3",
+"scans/carotid.webp": "d480157563e2",
+"scans/carotid2.webp": "dc8f3a8f7521",
+"scans/doac.webp": "0d0c09b9ac13",
+"scans/esus.webp": "a9bf63b9f489",
+"scans/lacune.webp": "cdf4f36f0221",
+"scans/lobar.jpg": "96cb06f8c8f5",
+"scans/mca.webp": "e7cf637a98b8",
+"scans/pfo.webp": "2757dc88397b",
+"scans/pfo2.webp": "05432051fd02",
+"scans/plaque.webp": "22ee0318dd0f",
+"scans/wrongside.webp": "94e5523e5164",
+"style.css": "c63caca82ce7"
+}
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cerebral venous sinus thrombosis (CVT) simulator | Neurountangled</title>
+<meta name="description" content="Block a vein or sinus in a 3D model, follow the swelling and bleeding on CT, read nine scans and work through ten published patients with CVT."><!-- search --><link rel="canonical" href="https://neurountangled.com/simulators/venous-thrombosis/"><meta property="og:type" content="website"><meta property="og:site_name" content="Neurountangled"><meta property="og:title" content="Cerebral venous sinus thrombosis (CVT) simulator"><meta property="og:description" content="Block a vein or sinus in a 3D model, follow the swelling and bleeding on CT, read nine scans and work through ten published patients with CVT."><meta property="og:url" content="https://neurountangled.com/simulators/venous-thrombosis/"><meta property="og:image" content="https://neurountangled.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cerebral venous sinus thrombosis (CVT) simulator", "description": "Block a vein or sinus in a 3D model, follow the swelling and bleeding on CT, read nine scans and work through ten published patients with CVT.", "url": "https://neurountangled.com/simulators/venous-thrombosis/", "learningResourceType": "Simulation", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Shervin Badihian", "url": "https://orcid.org/0000-0002-9140-3061"}, "isPartOf": {"@type": "WebSite", "name": "Neurountangled", "url": "https://neurountangled.com/"}, "educationalLevel": "Intermediate", "timeRequired": "PT40M", "teaches": ["Find the signs of a clotted vein or sinus on CT and MRI", "Link the swelling and bleeding to the vein that is blocked", "Choose the next scan or test when the first one is not enough"]}</script><!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=20261231side">
+<link rel="stylesheet" href="../../assets/fonts.css?v=1">
+<script type="module" src="js/app.js?v=20261231side"></script>
+</head>
+<body>
+<script src="../../assets/bar.js?v=5efb5c0d" data-sim="venous-thrombosis" data-group="Bleeding and veins" data-next="dural-fistula" data-next-title="Dural arteriovenous fistula"></script><script src="../../assets/label.js?v=1"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+  <h1><a class="brand" href="#explore">Cerebral venous thrombosis</a></h1>
+  <nav aria-label="Sections"><a href="#explore">Explore</a><a href="#learn">Learn</a><a href="#read">Read scans</a><a href="#cases">Practice</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+
+<section id="p-explore">
+  <div class="field"><div class="in hero">
+    <div class="stage3"><div id="veins" data-img="sim"></div><button type="button" class="btn onfield" id="lbl" aria-pressed="true">Labels</button></div>
+    <div class="ctl">
+      <h2 class="t1">Block a vein and follow the brain behind it</h2>
+      <div id="sites" role="group" aria-label="Where is the clot?"></div>
+      <div id="stages" class="seg wide" role="group" aria-label="Stage"></div>
+      <p id="stext" aria-live="polite"></p>
+      <ul class="key" id="key"><li><i style="background:#8fc4ff"></i>Open vein</li><li><i style="background:#4b7fe0"></i>Under pressure</li><li><i style="background:#ff5533"></i>Clot</li><li><i style="background:#ffe1a3"></i>Swelling</li><li><i style="background:#b3122e"></i>Bleeding</li></ul>
+    </div>
+  </div></div>
+  <div class="in">
+    <div class="sec"><h2>The same patient's CT</h2><p class="sub" id="ctnote"></p><div id="xview"></div>
+      <div class="row"><button type="button" class="btn" id="jumpc">Go to the clot</button><button type="button" class="btn" id="jumpb">Go to the infarct</button><label class="chk"><input type="checkbox" id="xmark"> Color the clot</label></div></div>
+    <div class="sec"><h2 id="sname"></h2><p id="drains" class="lead"></p>
+      <div class="three"><div><h3>At the bedside</h3><ul id="bed"></ul></div><div><h3>On the scan</h3><ul id="scan"></ul></div><div><h3>What can fool you</h3><p id="trap"></p></div></div></div>
+    <div class="sec"><h2>Real patients with this clot</h2><div class="figs" id="figs"></div></div>
+  </div>
+</section>
+
+<section id="p-read" hidden><div class="in">
+  <div class="sec first"><h2 class="t1">Is there a clot, and where?</h2>
+    <p class="lead">Nine real head CTs. In some, a clot or a bleed was added by computer. In others, nothing was changed. Scroll all of the scan, plain and with contrast, before you answer.</p>
+    <div id="rlist" class="nums" role="group" aria-label="Scans"></div></div>
+  <div id="rview"></div>
+  <div class="answer" id="rans"><p id="rask">Found it? Press on the clot to move the crosshair there, then answer.</p>
+    <p class="sub">The CT is real. Any clot, swelling or bleed you see may have been drawn on it by computer. The letters R and L mark the patient's right and left.</p>
+    <div class="row"><button type="button" class="btn main" data-a="here">Clot at my crosshair</button><button type="button" class="btn main" data-a="none">No clot</button><button type="button" class="btn main" data-a="unsure">This scan cannot tell</button></div></div>
+  <div class="result" id="rres" hidden aria-live="polite"><h2 id="rhead" tabindex="-1"></h2><p id="rwhere"></p><ul id="rwhy"></ul><div class="row"><button type="button" class="btn" id="rgo">Show me</button><button type="button" class="btn" id="rtog" aria-pressed="false">Scan without the clot</button><button type="button" class="btn main" id="rnext">Next scan</button></div></div>
+</div></section>
+
+<section id="p-cases" hidden><div class="in">
+  <div class="sec first" id="chead"><h2 class="t1">Ten published patients</h2><p class="lead">Each one is a real case report with its own images. You decide at each step, then see what happened.</p></div>
+  <div id="clist" class="clist"></div><div id="cbox" hidden></div>
+</div></section>
+
+<section id="p-learn" hidden><div class="in doc">
+  <div class="sec first"><h2 class="t1">What to know about venous thrombosis</h2></div>
+  <div class="split"><div>
+    <h2>The names</h2>
+    <p><b>Cerebral venous thrombosis (CVT)</b> covers any clot in the veins or sinuses of the brain. <b>Cerebral venous sinus thrombosis (CVST)</b> means the clot is in a dural sinus. A <b>venous infarct</b> is the brain injury that can follow. Clot can be present without an infarct.</p>
+    <h2>Think of it when you see</h2>
+    <ul><li>A new headache that grows over days, with papilledema, a sixth nerve palsy or a seizure.</li><li>A stroke or bleed that does not match an artery, or a bleed in the outer temporal lobe or near the midline at the top.</li><li>Swelling of both thalami, or of one.</li><li>A focal seizure in a young adult, even without headache.</li><li>A new, lasting headache and nothing else, even with a normal plain CT.</li><li>Pregnancy or the weeks after birth, estrogen, cancer, infection of the ear, sinuses or face, inflammatory bowel disease, severe iron deficiency, or a known clotting disorder.</li></ul>
+    <p>It causes 0.5 to 3% of strokes. In one emergency department study, 39% of patients had been seen at least once before the diagnosis was made. <a href="#r1">1</a> <a href="#r4">4</a></p>
+  </div><figure class="fig" data-fig="dsa"></figure></div>
+
+  <h2>What cannot wait</h2>
+  <p>Judge urgency on its own, before you are sure of the diagnosis. Image the brain and veins at once, and call for senior help, when a patient who may have a venous clot has any of these.</p>
+  <ul><li>Falling alertness, or a new or growing focal deficit.</li><li>Repeated seizures.</li><li>Falling vision, or badly swollen discs, even if the patient otherwise looks well.</li><li>Fever with bulging eyes, eyes that do not move, or an infected ear or sinus.</li><li>A bleed or large swelling already seen on plain CT.</li></ul>
+
+  <h2>Venous or arterial infarct?</h2>
+  <div class="tw"><table><thead><tr><th scope="col"></th><th scope="col">Venous</th><th scope="col">Arterial</th></tr></thead><tbody>
+    <tr><th scope="row">Onset</th><td>Hours to weeks, sometimes sudden</td><td>Sudden</td></tr>
+    <tr><th scope="row">Shape</th><td>Crosses arterial borders. Next to a sinus, or in both thalami</td><td>Fits one arterial territory</td></tr>
+    <tr><th scope="row">Edema</th><td>Early and large, mostly in white matter</td><td>Grows over the first days</td></tr>
+    <tr><th scope="row">Bleeding</th><td>Common, up to 40%. Patchy, inside the swelling or close to the cortex</td><td>Less common, often later or after reperfusion</td></tr>
+    <tr><th scope="row">Diffusion MRI</th><td>Mixed. Bright ADC (fluid) and dark ADC (dying cells) lie side by side</td><td>Dark ADC in the first days <a href="#r5">5</a></td></tr>
+    <tr><th scope="row">Recovery</th><td>Often good, because much of the lesion is fluid</td><td>The core rarely recovers</td></tr>
+    <tr><th scope="row">Seizures</th><td>20 to 40%</td><td>Much less often</td></tr></tbody></table></div>
+
+  <h3>A brain bleed: venous or not?</h3>
+  <p>Suspect a vein when headache came days before the bleed, when the bleed is patchy, close to the cortex or next to a sinus, when there is more edema than expected in the first hours, or when there is blood in a single sulcus. Suspect it more in a young patient without high blood pressure. A venogram settles most cases. <a href="#r1">1</a> <a href="#r2">2</a></p>
+  <p>Suspect it less when the bleed is deep, in the basal ganglia or thalamus, in a patient with long-standing high blood pressure and signs of small vessel disease on the scan. Scan 9 in Read scans shows a deep bleed. A bleed in a lobe can also come from amyloid in the small arteries. The place of the bleed is a clue, not proof, and swelling or bleeding in the thalamus can come from a deep vein clot.</p>
+  <p>Every patient with a brain bleed gets a CT angiogram of the head. The 2026 AHA guideline asks you to consider a CT venogram as well for a bleed in a lobe before age 70, a deep or posterior fossa bleed before age 45, and a deep or posterior fossa bleed at 45 to 70 without a history of high blood pressure. At any age, add a venogram whenever the story or the place of the bleed suggests a venous clot. On the plain CT, look for a dense sinus or cortical vein along the path that drains the bleed. <a href="#r11">11</a></p>
+
+  <h2>Which test</h2>
+  <div class="tw"><table><thead><tr><th scope="col">Test</th><th scope="col">What it gives</th><th scope="col">Where it fails</th></tr></thead><tbody>
+    <tr><th scope="row">Plain CT</th><td>Dense sinus or cord, edema, blood. Sensitivity about 79%, specificity about 90%</td><td>A normal plain CT does not rule it out. A dense sinus does not prove it: blood density rises with the hematocrit</td></tr>
+    <tr><th scope="row">CT venogram</th><td>Fast. Filling defects and empty delta</td><td>Can miss a cortical vein. A scan taken too early looks like a clot</td></tr>
+    <tr><th scope="row">MRI with MR venogram</th><td>Preferred when it can be done soon. Shows the clot and the brain. Sensitivity about 82%, specificity about 92%</td><td>Without contrast, slow flow and small sinuses can look like clot</td></tr>
+    <tr><th scope="row">SWI or T2*</th><td>Best for cortical veins. Clot is dark and wider than the vein</td><td>Normal veins, slow flow and old blood are dark too, and clot can look wider than it is. Compare sides and confirm on other sequences</td></tr>
+    <tr><th scope="row">Catheter angiogram</th><td>For cases that stay unclear</td><td>Invasive</td></tr></tbody></table></div>
+  <p>A sinus that does not fill is not proof of clot, and a scan without a visible clot is not proof that there is none. When the story and the scan disagree, use the other method, CT venogram or MRI with MR venogram, and ask a neuroradiologist.</p>
+  <p>D-dimer can be normal, above all with a small clot, headache alone or symptoms for more than a week. A normal result does not end the search when suspicion is high. <a href="#r1">1</a> <a href="#r2">2</a> <a href="#r7">7</a> <a href="#r9">9</a></p>
+  <h3>Lumbar puncture</h3>
+  <p>Papilledema, a focal deficit or falling alertness needs brain and vein imaging first. Do not do a lumbar puncture when there is a large lesion, mass effect or a risk of herniation. In a stable patient it can measure the pressure, lying on the side, and look for infection. Among 624 patients with venous thrombosis, the 224 who had one did no worse than the rest. The authors warn that this does not apply to large lesions or a risk of herniation. Idiopathic intracranial hypertension is a diagnosis to make only after the veins have been shown to be open. <a href="#r8">8</a></p>
+  <p>A puncture can bleed into the spinal canal, so ask first about blood thinners, past or family bleeding, and liver, kidney or blood disease. Platelets and clotting tests are for patients with one of these, not a routine for everyone. Platelets below 40 × 10⁹/L, an INR of 1.5 or more, or a long APTT is a reason to talk to hematology and to delay or avoid the puncture. Normal standard clotting tests do not rule out an effect from a direct oral anticoagulant. Low-dose aspirin alone is not a reason to wait. Pausing a blood thinner has its own clot risk, so in a patient with a venous clot ask whether the puncture is really needed. <a href="#r12">12</a></p>
+  <h3>Following sight</h3>
+  <p>Raised pressure can take sight while everything else looks stable. In each eye, record visual acuity, color vision, visual fields and the grade of disc swelling, with the date, so that a change can be seen. Repeat them often while the discs are swollen. In one study of 293 patients, 16% of those with raised pressure at diagnosis still had impaired vision at 6 months, against 4% of the rest. Swollen discs at the start raised the risk. <a href="#r13">13</a></p>
+
+  <h2>Mimics and variants</h2>
+  <div class="figs two"><figure class="fig" data-fig="hypo"></figure><figure class="fig" data-fig="gran"></figure></div>
+
+  <h2>Special situations</h2>
+  <dl><dt>Pregnancy and after birth</dt><dd>About 80% of pregnancy-related cases are found after the birth, and the first 6 weeks carry the highest risk. A headache after birth that keeps growing, feels different or comes with a deficit needs imaging of the veins.</dd>
+    <dd>Do not hold back imaging because of pregnancy. CT with contrast and MRI without contrast are both acceptable. Keep gadolinium for a scan that is essential and cannot wait. None of these scans is a reason to stop breastfeeding. <a href="#r10">10</a></dd>
+    <dt>Combined contraceptive pill</dt><dd>In pooled studies it raised the risk of a venous clot in the brain about 7.6 times. Ask about it, and about patches and rings. <a href="#r7">7</a></dd>
+    <dt>Antiphospholipid antibodies</dt><dd>A positive result has to be repeated at least 12 weeks later before it counts as antiphospholipid syndrome. Anticoagulants can disturb the lupus anticoagulant test.</dd>
+    <dt>Other venous clotting disorders</dt><dd>A clotting disorder is found in 34 to 40% of patients. The inherited ones are factor V Leiden, the prothrombin G20210A variant, and a lack of antithrombin, protein C or protein S. JAK2 mutations and myeloproliferative disorders are acquired causes. <a href="#r1">1</a> <a href="#r6">6</a> <a href="#r7">7</a></dd>
+    <dd>Testing everyone is not advised. Consider it in a young patient, a clot without a clear trigger, a repeat clot or a family history of venous clots, when the result would change treatment. <a href="#r7">7</a></dd>
+    <dd>Do not measure antithrombin, protein C and protein S in the acute phase, because the clot, anticoagulants and pregnancy can change them. Test when deciding whether to go on with treatment. <a href="#r6">6</a></dd><dd>For antithrombin, wait more than 4 weeks after the acute illness. Some direct oral anticoagulants can hide a deficiency, because they make the result look normal. Tell the laboratory which one the patient takes. <a href="#r16">16</a></dd>
+    <dt>Septic cavernous sinus thrombosis</dt><dd>An emergency: fever, painful bulging eyes and eye movements that fail, often spreading to the other side. Image with contrast at once, and look for the source in the sphenoid sinus, face, teeth and ears.</dd>
+    <dt>Children</dt><dd>Infection of the ear, mastoid or sinuses is a common trigger. Vomiting, headache or a change in behavior can be the first sign, and a young child may not report failing sight. MRI with a venogram avoids radiation. The figures on this page come from adults. <a href="#r14">14</a></dd>
+    <dt>New symptoms later</dt><dd>New headache, visual symptoms or pulsatile tinnitus needs new imaging for another clot, raised pressure or a dural fistula. <a href="#r6">6</a></dd></dl>
+
+  <h2>How people do</h2>
+  <p>In the ISCVT study of 624 patients, 79% recovered fully or almost fully and 8% died. Worse outcome went with coma, bleeding on the first scan, a deep vein clot, infection of the brain, cancer, male sex and age over 37. <a href="#r3">3</a></p>
+  <p>An open vein and a recovered patient are two different results, so record both. In pooled studies the vein had reopened, fully or partly, in about 85% at follow-up, and those patients more often did well. This is a link, not proof that reopening is the cause, and the sickest patients were often not scanned again. <a href="#r15">15</a></p>
+  <p>This page is about adults. One case is a child, chosen because it shows how raised pressure threatens sight.</p>
+</div></section>
+</main>
+
+<section class="about"><div class="in">
+  <h2>About this simulator</h2><!-- goals --><div style="margin:14px 0 24px;max-width:68ch"><p style="margin:0"><b>What you practice here</b></p><ul style="margin:6px 0;padding-left:1.2em;list-style:disc"><li style="margin:4px 0">Find the signs of a clotted vein or sinus on CT and MRI</li><li style="margin:4px 0">Link the swelling and bleeding to the vein that is blocked</li><li style="margin:4px 0">Choose the next scan or test when the first one is not enough</li></ul><p style="margin:0">Takes about 1 minute per scan and 3 per case, 40 minutes in all.</p></div><!-- /goals -->
+  <div class="split3"><div><h3>What is real and what is computed</h3>
+    <p>The nine contrast CTs and the sinus outlines are real patients from the open TopBrain dataset. They are patients with stroke-related disorders, and none is described as having a venous clot. The cortical veins, including the veins of Trolard and Labbé, were traced for this page by a computer method from one of those scans.</p>
+    <p>The clots, swelling and bleeding in the scrollable scans and the 3D model were added by computer. The plain CT was also computed, by removing contrast from the vessels. Added infarcts and bleeds do not push the brain or squeeze the ventricles, so real ones look worse.</p>
+    <p>The images in Practice and under "Real patients with this clot" are from published reports. In Read scans, the marked clot is where the computer placed it. The bleed in scan 9 was also added by computer.</p></div>
+  <div><h3>AI disclosure and limits</h3>
+    <p>This educational resource was developed with AI-assisted content creation and software development. Published clinical images are attributed to their original sources. Simulated annotations are educational representations and are not diagnostic ground truth.</p>
+    <p>This page teaches diagnosis and scan reading. It gives no treatment advice.</p>
+    <p>For education only. Do not use it to care for a patient.</p></div></div>
+  <h2>Copyright and reuse</h2>
+  <p>© 2026 Shervin Badihian. Open for reuse. The code is under the <a href="LICENSE.txt">MIT license</a>. The text and questions are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: share and adapt them, with credit.</p>
+  <p>The CT scans, the overlays and the 3D veins are free for non-commercial use with credit. Commercial use needs permission from University Hospital Zurich.</p>
+  <h3>Material from other sources</h3>
+  <ul class="refs">
+    <li>CT scans and sinus outlines: Yang K, et al, TopBrain, <a href="https://zenodo.org/records/25041249">zenodo.org/records/25041249</a>. License: <a href="https://opendata.swiss/en/terms-of-use">open use, source required, commercial use only with permission</a>. Resampled and cropped. The plain CT was computed. Clots, swelling and bleeding were added, and the 3D veins were made from one scan.</li>
+    <li>Scan images in Explore and Learn: <a href="https://doi.org/10.3390/life12081215">Sadik et al., 2022</a>. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Converted to WebP, not cropped.</li>
+    <li>Scan images in Explore: <a href="https://doi.org/10.1590/0100-3984.2021.0019">Oliveira et al., 2022</a>. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Converted to WebP, not cropped.</li>
+    <li>Images in Explore and in the case “Ear pain and lost words”: <a href="https://doi.org/10.7759/cureus.38241">Ota et al., 2023</a>. License: <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Converted to WebP, not cropped.</li>
+    <li>Cavernous sinus image in Explore: <a href="https://doi.org/10.7759/cureus.66181">Khaladkar et al., 2024</a>. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Converted to WebP, not cropped.</li>
+    <li>Images in the case “Headache, then a jerking arm”: <a href="https://doi.org/10.7759/cureus.29561">Farzin et al., 2022</a>. License: <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Converted to WebP, not cropped.</li>
+    <li>Images in the case “A sudden weak arm, taken for a stroke”: <a href="https://doi.org/10.3389/fimmu.2022.882032">Shen et al., 2022</a>. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped into separate panels.</li>
+    <li>Images in the case “Drowsy after influenza”: <a href="https://doi.org/10.1186/s13256-017-1444-7">Taniguchi et al., 2017</a>. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. One figure cropped into separate panels, the other converted to WebP, not cropped.</li>
+    <li>Images in the case “One swollen thalamus”: <a href="https://doi.org/10.7759/cureus.36988">Oshima et al., 2023</a>. License: <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. One figure cropped into separate panels, the other converted to WebP, not cropped.</li>
+    <li>Images in Explore and in the case “A parietal mass in pregnancy”: <a href="https://doi.org/10.7759/cureus.102169">Al‎zahr‎ani et al., 2026</a>. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Converted to WebP, not cropped.</li>
+    <li>Images in the case “A month of headache with a normal CT”: <a href="https://doi.org/10.3390/neurolint13010011">Razmeh et al., 2021</a>. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Converted to WebP, not cropped.</li>
+    <li>Images in the case “She cannot repeat words”: <a href="https://doi.org/10.3390/life16060960">Munteanu et al., 2026</a>. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Converted to WebP, not cropped.</li>
+    <li>Images in Explore and in the case “Fever and two swollen eyes”: <a href="https://doi.org/10.7759/cureus.69800">Clydesdale et al., 2024</a>. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. One figure cropped, the other converted to WebP, not cropped.</li>
+    <li>Images in the case “Ear infection, then failing sight”: <a href="https://doi.org/10.3389/fopht.2026.1736235">AlMuhanna et al., 2026</a>. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped into separate panels.</li>
+    <li>3D drawing software: <a href="https://threejs.org">three.js</a>. License: <a href="https://github.com/mrdoob/three.js/blob/dev/LICENSE">MIT</a>. Not changed.</li>
+    <li>Typefaces: <a href="../../assets/fonts/figtree-LICENSE.txt">Figtree</a> and <a href="../../assets/fonts/rounded-LICENSE.txt">Rounded M+ 1c</a>, SIL Open Font License 1.1. Changed: Rounded M+ 1c keeps Latin letters only.</li>
+  </ul>
+  <h2>References</h2><ol class="refs" id="refs"></ol>
+</div></section>
+</body></html>

@@ -1,0 +1,9 @@
+The pictures and answers in this folder are made by tools/group-bake.py from files of the simulators. Each keeps the license of its source.
+
+pics/ct-*, pics/cta-*, pics/ivh-c13   ISLES'24, https://doi.org/10.5281/zenodo.17652035, CC BY-NC-SA 4.0. One slice, cropped and converted.
+pics/dsa-*                            AmTICIS, https://doi.org/10.5281/zenodo.17790966, CC BY-NC-ND 4.0. Whole frames, not changed. The page draws marks over them, and does not change the files.
+pics/blood-c1                         PHE-SICH-CT-IDS, https://doi.org/10.6084/m9.figshare.23957937.v4, CC BY 4.0. One slice, cropped and converted.
+pics/mra-*                            Lausanne TOF-MRA, https://doi.org/10.18112/openneuro.ds003949.v1.0.0, CC0.
+pics/brain, pics/side                 A head MRI from OpenNeuro ds000221, CC0.
+place.json                            Uses the Digital 3D Brain MRI Arterial Territories Atlas, (c) 2021 Johns Hopkins University, CC BY-SA 4.0. Changed: grouped, sampled on a grid. This file is CC BY-SA 4.0.
+scans.json                            Outlines and texts from the simulators, with the license of the scan.

@@ -1,0 +1,15 @@
+{
+ "slug": "dural-fistula",
+ "title": "Dural arteriovenous fistula",
+ "group": "cause",
+ "summary": "Narrow the veins around a dural fistula in 3D and see how a whoosh in the ear becomes a brain bleed.",
+ "inside": "8 lessons, 20 practice cases",
+ "picture": "3D model of the brain's veins with blood from a fistula running backward",
+ "search": "A teaching simulator for dural arteriovenous fistulas. Narrow or close the sinuses and veins around a fistula at six sites in a 3D model and watch cortical venous reflux and venous hypertension develop. Learn the Borden and Cognard types, dural versus pial malformations, pulsatile tinnitus, progressive decline and spinal dural fistulas, then name eight models and work through twelve published patients.",
+ "page_title": "Dural arteriovenous fistula: why the way out matters",
+ "page_description": "Narrow or close the veins around a dural arteriovenous fistula in 3D and see which symptoms follow. Name the Borden and Cognard type, then work through twelve published patients.",
+ "track": { "total": 20, "of": "cases" },
+ "level": "Intermediate",
+ "minutes": 50,
+ "preview": { "frames": 12, "drag": "turn the veins" }
+}

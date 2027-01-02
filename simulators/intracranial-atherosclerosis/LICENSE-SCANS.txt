@@ -1,0 +1,44 @@
+Images in real/ were cropped from figures in open-access papers, turned to grayscale and saved as WebP. build/real.py lists each crop.
+Nothing was drawn on them for this site. Arrows and letters are those of the authors.
+
+Miyaji Y, et al. J Med Case Rep 2014;8:395
+  https://doi.org/10.1186/1752-1947-8-395
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Yu J, et al. BMC Neurol 2017;17:8
+  https://doi.org/10.1186/s12883-016-0785-y
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Xia C, et al. BMC Neurol 2017;17:216
+  https://doi.org/10.1186/s12883-017-0999-7
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Jang HW, et al. Magn Reson Med Sci 2016;15:355–64
+  https://doi.org/10.2463/mrms.mp.2015-0103
+  CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+Sun LL, et al. BMC Neurol 2018;18:51
+  https://doi.org/10.1186/s12883-018-1054-z
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Li S, et al. Front Neurol 2023;14:1179730
+  https://doi.org/10.3389/fneur.2023.1179730
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Tian X, et al. Front Neurosci 2023;17:1160018
+  https://doi.org/10.3389/fnins.2023.1160018
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Shi Z, et al. Eur Radiol 2018;28:3912–21
+  https://doi.org/10.1007/s00330-018-5395-1
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Takayama N, et al. Front Stroke 2025;4:1610666
+  https://doi.org/10.3389/fstro.2025.1610666
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Li F, et al. Aging (Albany NY) 2023;15:7844–52
+  https://doi.org/10.18632/aging.204950
+  CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+Li J, et al. Front Neurol 2021;11:599459
+  https://doi.org/10.3389/fneur.2020.599459
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+real/border-dwi.webp: one slice from the Stroke Outcome Optimization Project, OpenNeuro ds004889, version 1.1.2,
+  https://doi.org/10.18112/openneuro.ds004889.v1.1.2, CC0 1.0. Enlarged.
+
+Images in scans/, and the brain surfaces and cut faces in brain/, were made from the T1 scan of one healthy person in OpenNeuro ds000221,
+  https://doi.org/10.18112/openneuro.ds000221.v1.0.0, CC0 1.0. Changed to look like DWI by build/slices.py,
+  and into 3D surfaces and colored cut faces by build/brain.py. brain/arteries.json was drawn for this site, CC BY 4.0.
+  The infarcts in the simulator are added by flat.js and are not patient findings.

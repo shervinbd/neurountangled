@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vision loss simulator: CRAO, optic neuritis and field cuts | Neurountangled</title>
+<meta name="description" content="Tell retinal stroke from its look-alikes. See the patient’s view, visual fields, pupils and retina in 23 conditions, from CRAO and BRAO to optic neuritis."><!-- search --><link rel="canonical" href="https://neurountangled.com/simulators/vision-loss/"><meta property="og:type" content="website"><meta property="og:site_name" content="Neurountangled"><meta property="og:title" content="Vision loss simulator: CRAO, optic neuritis and field cuts"><meta property="og:description" content="Tell retinal stroke from its look-alikes. See the patient’s view, visual fields, pupils and retina in 23 conditions, from CRAO and BRAO to optic neuritis."><meta property="og:url" content="https://neurountangled.com/simulators/vision-loss/"><meta property="og:image" content="https://neurountangled.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Vision loss simulator: CRAO, optic neuritis and field cuts", "description": "Tell retinal stroke from its look-alikes. See the patient’s view, visual fields, pupils and retina in 23 conditions, from CRAO and BRAO to optic neuritis.", "url": "https://neurountangled.com/simulators/vision-loss/", "learningResourceType": "Simulation", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Shervin Badihian", "url": "https://orcid.org/0000-0002-9140-3061"}, "isPartOf": {"@type": "WebSite", "name": "Neurountangled", "url": "https://neurountangled.com/"}, "educationalLevel": "Intermediate", "timeRequired": "PT90M", "teaches": ["Use the visual fields, pupils and retina to find where the problem is", "Name the most likely cause of sudden or slow vision loss", "Decide how fast the patient must be seen"]}</script><!-- /search -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css?v=20261231side">
+<link rel="stylesheet" href="../../assets/fonts.css?v=1">
+</head>
+<body>
+<script src="../../assets/bar.js?v=5efb5c0d" data-sim="vision-loss" data-group="Exam and localization" data-next="coma-exam" data-next-title="Coma and herniation exam"></script><script src="../../assets/label.js?v=1"></script>
+<header class="top"><div class="in">
+  <h1>Vision loss</h1>
+  <nav aria-label="Sections"><a href="#disease" id="tab-explore">By disease</a><a href="#deficits" id="tab-deficits">By deficit</a><a href="#compare" id="tab-compare">Compare</a></nav>
+</div></header>
+<main class="in">
+  <section id="s-deficits">
+    <div id="home"><h2>What is missing?</h2><div id="bedside" class="stack"></div><div id="cards"></div></div>
+    <div id="deficit" tabindex="-1" hidden></div>
+    <div id="patient" hidden></div>
+    <div id="practice" class="stack" hidden></div>
+  </section>
+  <section id="s-explore" hidden>
+    <p class="lead">Choose a disease, or answer what you know to shorten the list.</p>
+    <div id="filters"></div>
+    <div class="split"><div id="list" role="group" aria-label="Conditions"></div><div id="detail" tabindex="-1"></div></div>
+  </section>
+  <section id="s-compare" hidden>
+    <label class="full"><span class="lab">Commonly confused</span><select id="pair"></select></label>
+    <div class="two"><label><span class="lab">First</span><select id="cmp-a"></select></label><label><span class="lab">Second</span><select id="cmp-b"></select></label></div>
+    <p id="tell" class="lead"></p>
+    <div class="row"><button class="btn main" id="cmp-play" type="button">Play both</button></div>
+    <div id="cmp"></div>
+  </section>
+</main>
+<footer class="in">
+  <details id="about"><summary>About this simulator</summary><!-- goals --><div style="margin:14px 0 24px;max-width:68ch"><p style="margin:0"><b>What you practice here</b></p><ul style="margin:6px 0;padding-left:1.2em;list-style:disc"><li style="margin:4px 0">Use the visual fields, pupils and retina to find where the problem is</li><li style="margin:4px 0">Name the most likely cause of sudden or slow vision loss</li><li style="margin:4px 0">Decide how fast the patient must be seen</li></ul><p style="margin:0">Takes about 3 minutes per case, 90 minutes in all.</p></div><!-- /goals -->
+    <p>This educational resource was developed with AI-assisted content creation and software development. Published clinical images are attributed to their original sources. Simulated annotations are educational representations and are not diagnostic ground truth.</p>
+    <p>This page is about finding the cause. Apart from a few safety lines, it does not cover treatment or drug doses.</p>
+    <p>The patients are invented. The photographs are of real people who have nothing to do with these stories, and some were chosen for a more specific diagnosis than their dataset label. For example, the arteritic AION photograph is labeled only as anterior ischemic optic neuropathy, and a photograph alone cannot prove either type. Whether a patient with field loss sees black, gray, blur or nothing at all varies. In a <a href="https://doi.org/10.1016/j.ophtha.2012.11.043">study of 50 people with glaucoma</a>, none chose the picture with black patches. The visual fields, the pupils, the patient's view and the pictures of what happens inside are drawn from simple models, not measured. Blood flow and pressure in the retina come from a small network of vessels with typical resistances. Time is not to scale.</p>
+  </details>
+  <details id="credits"><summary>Copyright and reuse</summary>
+    <p>© 2026 Shervin Badihian. Open for reuse. The code is under the <a href="license.txt">MIT license</a>. The text, cases and drawings are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: share and adapt them, with credit.</p>
+    <h3>Material from other sources</h3>
+    <ul>
+      <li>Retina photographs: Pachade S, et al. Retinal fundus multi-disease image dataset (RFMiD): a dataset for multi-disease detection research. Data (Basel). 2021;6:14. <a href="https://doi.org/10.3390/data6020014">doi:10.3390/data6020014</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped and resized. One photograph is used twice, the second time mirrored. The label and changes of each picture are listed below it.</li>
+      <li>Retinal detachment photograph: Lumi X, et al. J Med Case Rep. 2021;15:249. <a href="https://doi.org/10.1186/s13256-021-02855-w">doi:10.1186/s13256-021-02855-w</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped and resized, with the scan lines removed.</li>
+      <li>Brain MRI: a healthy volunteer from the MPI-Leipzig Mind-Brain-Body dataset, <a href="https://openneuro.org/datasets/ds000221">OpenNeuro ds000221</a>. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. All lesions were added by computer.</li>
+      <li>Café in the patient's view: "Comfy Cafe", <a href="https://polyhaven.com/">Poly Haven</a>. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Cropped. The person at the table is computer-drawn with ICT FaceKit.</li>
+      <li>Face model: <a href="https://github.com/ICT-VGL/ICT-FaceKit">ICT FaceKit</a>, © 2020 USC Institute for Creative Technologies. <a href="ict-facekit-license.txt">MIT license</a>. Shaped, colored and animated for this page.</li>
+      <li>3D drawing: <a href="https://threejs.org/">three.js</a>, © 2010-2021 three.js authors. <a href="https://github.com/mrdoob/three.js/blob/r128/LICENSE">MIT license</a>. Not changed.</li>
+      <li>Typefaces: <a href="../../assets/fonts/figtree-LICENSE.txt">Figtree</a> and <a href="../../assets/fonts/rounded-LICENSE.txt">Rounded M+ 1c</a>, SIL Open Font License 1.1. Changed: Rounded M+ 1c keeps Latin letters only.</li>
+    </ul>
+  </details>
+  <details id="refs"><summary>References</summary><ol id="reflist"></ol></details>
+  <p class="small">For education only. Do not use it to care for a patient. Treatment is mentioned only where it cannot wait.</p>
+</footer>
+<script type="module" src="app.js?v=20261231side"></script>
+</body>
+</html>

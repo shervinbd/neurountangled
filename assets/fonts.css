@@ -1,0 +1,4 @@
+/* The site's two typefaces, served from this site. Loaded after a simulator's own styles, so that page titles match the home page. */
+@font-face{font-family:Rounded;src:url(fonts/rounded-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+h1{font-family:Rounded,Figtree,system-ui,sans-serif;font-weight:800;letter-spacing:-.01em}

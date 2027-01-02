@@ -1,0 +1,17 @@
+{
+"size": 252910,
+"files": {
+"LICENSE-CONTENT.txt": "d557539df68e",
+"LICENSE-SCANS.txt": "a4014395cbf3",
+"LICENSE.txt": "b688df5dbf87",
+"app.js": "d0546234a0e6",
+"cases.js": "8c57cb7a01ff",
+"img/ages.webp": "673616edd7e2",
+"img/bleed.webp": "73c5308b981f",
+"img/dark.webp": "3f4bdfa2c145",
+"img/normal.webp": "3fdb3da21cc6",
+"index.html": "8efe01e20a93",
+"logic.js": "8bef0dbd129c",
+"style.css": "c341d9a31a9f"
+}
+}

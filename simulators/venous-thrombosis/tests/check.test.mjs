@@ -1,0 +1,20 @@
+// Run with: node --test tests/check.test.mjs
+import test from 'node:test'; import assert from 'node:assert'; import fs from 'node:fs';
+import { voxel, LUT, HU, grain, Volume } from '../js/volume.js'; import { CASES } from '../js/cases.js'; import { READS, grade } from '../js/reads.js'; import { SITES } from '../js/sites.js'; import { SRC, REFS } from '../js/refs.js';
+const root = new URL('..', import.meta.url).pathname, scans = JSON.parse(fs.readFileSync(root + 'scans/scans.json')), I = { base: 40, sinus: 200, sp: .75, sd: 10 };
+test('HU code matches the packing knots', () => { assert.equal(LUT[10], -20); assert.equal(LUT[150], 120); assert.equal(LUT[255], 1500); assert.ok(LUT.every((v, i) => !i || v > LUT[i - 1])); });
+test('an open vein is left as scanned', () => { assert.equal(voxel(180, 'contrast', 0, 1, 0, 0, 5, I), 180); assert.equal(voxel(35, 'plain', 3, 0, 0, 0, 5, I), 35); });
+test('clot is dense on plain CT and dark with contrast', () => { assert.equal(voxel(50, 'plain', 1, 1, 0, 0, 0, I), HU.clotPlain); assert.equal(voxel(200, 'contrast', 1, 1, 0, 0, 0, I), HU.clotContrast); });
+test('the wall of a clotted sinus still enhances', () => { assert.ok(voxel(200, 'contrast', 1, 1, 1, 0, 0, I) > 140); });
+test('swelling appears at stage 2 and blood at stage 3', () => { assert.equal(voxel(34, 'plain', 1, 0, 1, 1, 0, I), 34); assert.equal(voxel(34, 'plain', 2, 0, 1, 1, 0, I), 23); assert.equal(voxel(34, 'plain', 3, 0, 1, 1, 0, I), HU.bloodPlain); });
+test('grain has unit spread', () => { const g = grain(); const v = g.reduce((a, b) => a + b * b, 0) / g.length; assert.ok(Math.abs(v - 1) < 1e-3); });
+test('all planes read the same voxel', () => { const v = new Volume({ w: 5, h: 6, n: 7, sp: 1, sd: 0 }); const b = new Uint8Array(210); b[2 + 3 * 5 + 4 * 30] = 200; v.base.contrast = [b]; const f = (p, a, q, k) => { const s = v.slice(p, k, 'contrast', null, 0); return s.d[a + q * s.W]; }; for (const [p, a, q, k] of [['axial', 2, 3, 4], ['coronal', 2, 2, 3], ['sagittal', 3, 2, 2]]) { assert.equal(f(p, a, q, k), LUT[200], p); assert.deepEqual(v.at(p, a, q, k), [2, 3, 4]); } });
+test('distance to the clot', () => { const v = new Volume({ w: 20, h: 20, n: 20, sp: .75, sd: 0 }), o = new Uint8Array(8000); o[10 + 10 * 20 + 10 * 400] = 255; v.over.x = [o]; assert.equal(v.near('x', [10, 10, 10]), 0); assert.equal(v.near('x', [14, 10, 10]), 3); assert.equal(v.near('x', [0, 0, 0]), Infinity); });
+test('marking an answer', () => { const c = READS[0], n = READS.find(r => r.answer === 'none'), u = READS.find(r => r.answer === 'unsure'); assert.equal(grade(c, 'here', 2), 'right'); assert.equal(grade(c, 'here', 20), 'place'); assert.equal(grade(c, 'none'), 'missed'); assert.equal(grade(n, 'here'), 'false'); assert.equal(grade(n, 'none'), 'right'); assert.equal(grade(n, 'unsure'), 'clear'); assert.equal(grade(u, 'unsure'), 'right'); assert.equal(grade(u, 'none'), 'early'); assert.equal(grade(u, 'here'), 'early'); });
+test('every file and source exists', () => {
+  const img = (f, s) => { assert.ok(fs.existsSync(`${root}img/${f}.webp`), f); assert.ok(SRC[s], s); };
+  for (const s of SITES) { for (const [f, , k] of s.fig) img(f, k); if (!s.only) assert.ok(scans.find(x => x.id === '012').sites[s.id], s.id); }
+  for (const c of CASES) for (const s of [...c.steps, { fig: c.endfig }]) for (const [f] of s.fig || []) img(f, c.src);
+  for (const r of READS) { const i = scans.find(x => x.id === r.id); assert.ok(i); if (r.site) assert.ok(i.sites[r.site]); else if (r.layer) assert.ok(fs.existsSync(`${root}scans/${r.id}-${r.layer}.webp`)); if (!r.site) assert.ok(r.look.every((v, k) => v < [i.w, i.h, i.n][k])); for (const e of ['.jpg', 'p.jpg', ...(r.site ? [`-${r.site}.webp`] : [])]) assert.ok(fs.existsSync(`${root}scans/${r.id}${e}`)); }
+});
+test('each question has one right answer and feedback for all', () => { for (const c of CASES) for (const s of c.steps) { assert.equal(s.opts.filter(o => o[2]).length, 1, s.ask); assert.ok(s.opts.length > 1 && s.opts.every(o => o[1])); } assert.ok(REFS.every(r => /^10\./.test(r[1]))); });

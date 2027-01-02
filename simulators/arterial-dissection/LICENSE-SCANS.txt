@@ -1,0 +1,21 @@
+Scans and pictures in this simulator
+
+scans/
+Neck CT angiogram: TotalSegmentator dataset, version 2.0.1, subject s0527 (https://doi.org/10.5281/zenodo.10047292), CC BY 4.0. Cropped, resampled and converted to WebP. The carotid arteries were removed and redrawn, and the remaining arteries brightened. Please cite Wasserthal J, et al. Radiol Artif Intell 2023, 10.1148/ryai.230024.
+
+real/
+All CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) unless noted. Panels cut out, some resized, converted to WebP. Marks are the authors’ own.
+- Morishita M, et al. Radiol Case Rep 2023;18:1686 (https://doi.org/10.1016/j.radcr.2023.01.099)
+- Mohasin Y, et al. Front Neurol 2025;16:1566861 (https://doi.org/10.3389/fneur.2025.1566861)
+- Wu Q, et al. Medicine 2022;101:e31444 (https://doi.org/10.1097/MD.0000000000031444)
+- Kishi Y. BMC Neurol 2019;19:124 (https://doi.org/10.1186/s12883-019-1352-0)
+- Pawlukowska W, et al. Brain Sci 2023;13:603 (https://doi.org/10.3390/brainsci13040603). The T1 pictures were brightened.
+- Sano K, et al. Clin Case Rep 2022;10:e6257 (https://doi.org/10.1002/ccr3.6257). White gaps between panels were filled.
+- Yokosaki M, et al. Cureus 2025;17:e85410 (https://doi.org/10.7759/cureus.85410)
+- Zhu X, et al. Front Aging Neurosci 2022;14:785661 (https://doi.org/10.3389/fnagi.2022.785661)
+- Almohammad M, et al. Neuroradiology 2022;64:1135 (https://doi.org/10.1007/s00234-021-02842-4)
+- Liang S, et al. Front Neurosci 2023;17:1104212 (https://doi.org/10.3389/fnins.2023.1104212)
+- Yamaguchi Y, et al. Cureus 2024;16:e72237 (https://doi.org/10.7759/cureus.72237)
+- Kim JH, et al. Diagnostics 2021;11:1024 (https://doi.org/10.3390/diagnostics11061024)
+- Zhang FL, et al. Medicine 2017;96:e6980 (https://doi.org/10.1097/MD.0000000000006980)
+- emboli, lowflow, branch: Stroke Outcome Optimization Project, OpenNeuro ds004889, version 1.1.2 (https://doi.org/10.18112/openneuro.ds004889.v1.1.2), CC0. Single slices, converted to WebP. These patients had strokes from other causes.

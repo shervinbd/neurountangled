@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ischemic penumbra and collaterals simulator | Neurountangled</title>
+<meta name="description" content="See how collaterals, blood pressure and time change the ischemic core and penumbra after a large vessel occlusion, with flow maps and infarct growth."><!-- search --><link rel="canonical" href="https://neurountangled.com/simulators/penumbra/"><meta property="og:type" content="website"><meta property="og:site_name" content="Neurountangled"><meta property="og:title" content="Ischemic penumbra and collaterals simulator"><meta property="og:description" content="See how collaterals, blood pressure and time change the ischemic core and penumbra after a large vessel occlusion, with flow maps and infarct growth."><meta property="og:url" content="https://neurountangled.com/simulators/penumbra/"><meta property="og:image" content="https://neurountangled.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Ischemic penumbra and collaterals simulator", "description": "See how collaterals, blood pressure and time change the ischemic core and penumbra after a large vessel occlusion, with flow maps and infarct growth.", "url": "https://neurountangled.com/simulators/penumbra/", "learningResourceType": "Simulation", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Shervin Badihian", "url": "https://orcid.org/0000-0002-9140-3061"}, "isPartOf": {"@type": "WebSite", "name": "Neurountangled", "url": "https://neurountangled.com/"}, "educationalLevel": "Beginner", "timeRequired": "PT10M", "teaches": ["See how collaterals and blood pressure decide how long brain tissue survives", "Explain why deep brain tissue is lost before the cortex", "Compare fast and slow growth of the infarct core"]}</script><!-- /search -->
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=20261230rev14">
+<link rel="stylesheet" href="../../assets/fonts.css?v=1"></head><body>
+<script src="../../assets/bar.js?v=5efb5c0d" data-sim="penumbra" data-group="Arteries and blood flow" data-next="doppler" data-next-title="Carotid and transcranial Doppler"></script><script src="../../assets/label.js?v=1"></script>
+<header><div class="in">
+  <h1>Penumbra and collaterals</h1>
+  <p class="sub">Block an artery, set the collaterals and the blood pressure, and watch how much brain is saved.</p>
+</div></header>
+
+<main>
+<section class="band work in">
+  <div class="viewer">
+    <div class="machine">
+      <div class="vtop">
+        <div class="seg" id="view" role="group" aria-label="What to show">
+          <button type="button" value="tissue" aria-pressed="true">Tissue</button>
+          <button type="button" value="mask">Core and penumbra</button>
+          <button type="button" value="cbf">CBF</button>
+          <button type="button" value="tmax">Tmax</button>
+        </div>
+        <p class="clock"><b id="tclock">0:00</b><span> since the artery closed</span></p>
+      </div>
+      <div class="pic" data-img="added"><canvas id="slice" aria-label="Axial T1 MRI slice of a brain, with the modeled infarct core and the tissue still at risk drawn on it"></canvas>
+        <p class="cap" id="vcap"></p></div>
+      <div class="keys">
+        <button type="button" id="play" class="go">Start the clock</button>
+        <button type="button" id="skip">+15 min</button>
+        <button type="button" id="speed">Speed ×1</button>
+        <button type="button" id="open" class="go2">Reperfuse now</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <dl class="read">
+        <div><dt>Infarct now</dt><dd id="r-core">0</dd><dd class="u">mL</dd></div>
+        <div><dt>Still at risk</dt><dd id="r-risk">0</dd><dd class="u">mL</dd></div>
+        <div><dt>Growing at</dt><dd id="r-igr">0</dd><dd class="u">mL/h</dd></div>
+        <div><dt>rCBF under 30%</dt><dd id="r-rcbf">0</dd><dd class="u">mL</dd></div>
+        <div><dt>Model mismatch</dt><dd id="r-mm">–</dd><dd class="u">ratio</dd></div>
+        <div><dt>HIR, modeled</dt><dd id="r-hir">–</dd><dd class="u">&nbsp;</dd></div>
+      </dl>
+      <p class="say" id="say"></p>
+      <p class="cap">Volumes are illustrative. Every number here is an output of the model on this page, not an imaging measurement or a prediction for a patient. Volumes are shown to the nearest milliliter, which is more precision than the model has: the tolerance spread alone moves the last several milliliters. The occlusions are all anterior circulation, and nothing here applies to a basilar or posterior cerebral occlusion.</p>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="ctl">
+      <h2>The occlusion</h2>
+      <div class="seg col" id="site" role="group" aria-label="Blocked artery"></div>
+      <p class="small" id="sitenote"></p>
+    </div>
+    <div class="ctl">
+      <h2>Collaterals</h2>
+      <div class="seg" id="coll" role="group" aria-label="Collateral grade"></div>
+      <p class="small" id="collnote"></p>
+    </div>
+    <div class="ctl">
+      <h2>Size of the MCA territory</h2>
+      <label class="sl" for="terr">Whole territory <output id="terrout">240 mL</output>
+        <input type="range" id="terr" min="160" max="320" step="10" value="240"></label>
+      <p class="small">Territories differ widely between people <a href="#refs">[21]</a>. The picture stays the same and every volume scales with it. The range is illustrative.</p>
+    </div>
+    <div class="ctl">
+      <h2>Blood pressure</h2>
+      <label class="sl" for="map">Mean arterial pressure <output id="mapout">95 mmHg</output>
+        <input type="range" id="map" min="55" max="130" step="1" value="95"></label>
+      <p class="small">Systolic about <span id="sbp">122</span> mmHg if the pulse pressure is 40, or <span id="sbp2">142</span> if it is 70, as in many older people with stiff arteries.</p>
+      <label class="chk"><input type="checkbox" id="htn"> Long-standing hypertension</label>
+      <p class="small" id="htnnote">Shifts the autoregulation range of the healthy brain upward, so the same fall in pressure costs more.</p>
+    </div>
+    <div class="ctl">
+      <h2>If you reperfuse now</h2>
+      <p class="big" id="saved"></p>
+      <p class="small" id="deficit"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band tint"><div class="in">
+  <h2>Two different cores</h2>
+  <div class="two">
+    <div><p>The simulator shows two numbers that are often both called the core, and they are not the same thing. <em>Infarct now</em> is tissue the model counts as dead, because the injury it has taken at the flow it has had adds up to one. <em>rCBF under 30%</em> is the volume below the flow threshold that CT perfusion software uses to estimate core on a single scan.</p>
+    <p>Reset the clock and watch them at time zero: nothing has died yet, but the rCBF volume is already large. That gap is the ghost infarct core, the reason an early scan can overcall dead tissue, and the reason a core volume from software is an estimate rather than a measurement <a href="#refs">[19]</a>.</p></div>
+    <div><p>The same caution applies to everything else on the readout. The amber area is tissue under the model's flow threshold, not a clinical penumbra; the mismatch here is the model's own ratio and is not the DEFUSE 3 imaging criterion. That trial asked for a core under 70 mL, a ratio of 1.8 or more and a mismatch of at least 15 mL, all measured by perfusion software <a href="#refs">[17]</a>; the hypoperfusion intensity ratio is computed from a delay map that the model derives from flow rather than from a contrast bolus.</p>
+    <p>None of these numbers is a verdict on tissue. A volume under rCBF 30% is not tissue proven dead, a Tmax over 6 seconds is not proven penumbra, and a mismatch ratio on this page is not a reason to treat or not treat anyone: those decisions rest on trial eligibility, not on a threshold map.</p>
+    <p class="small">Real thresholds also depend on the software: rCBF under 30% for core and Tmax over 6 seconds for critically hypoperfused tissue are the common conventions, validated for particular packages, not histological facts <a href="#refs">[2]</a>.</p></div>
+  </div>
+</div></section>
+
+<section class="band in">
+  <h2>Why pressure matters beyond the clot</h2>
+  <div class="two">
+    <div>
+      <p>Healthy brain holds its flow steady across a wide range of pressures, because its arterioles widen and narrow to compensate. Beyond an occlusion that reserve is already spent: the small vessels are maximally dilated, so flow follows the pressure driving it through the collaterals. The ischemic curve below is a straight line from the critical closing pressure, and the dot is your present setting.</p>
+      <p class="small">In long-standing hypertension the healthy curve shifts to the right, so the brain tolerates a high pressure better and a fall worse <a href="#refs">[9]</a>. The ischemic line is drawn for the cortical collateral bed only; the perforator supply in the engine is handled separately, and neither is a resistance network.</p>
+      <div class="chart" id="auto"></div>
+    </div>
+    <div>
+      <p>Flow decides how long tissue lasts. In awake monkeys, flow under about 23 mL/100 g/min paralyzed the limb but recovered; under 10 to 12 for two to three hours, or under 17 to 18 when the artery never reopened, left infarction <a href="#refs">[1]</a>. The curve below is the one this page uses: it is that relation drawn as a time, not a measurement in people.</p>
+      <div class="chart" id="dose"></div>
+      <p class="small">Tissue above roughly a third of normal flow is held here to survive the whole window. In patients the thresholds also soften the longer reperfusion takes <a href="#refs">[2]</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="in">
+  <h2>How fast the infarct grows</h2>
+  <p>Each line is a full run at a fixed pressure of 95 mmHg, with this occlusion and that collateral grade. The thick line is your run, pressure changes included. The volumes are illustrative. Absent and poor collaterals are extreme fast progressors, not typical patients; exceptional is a slow progressor.</p>
+  <div class="chart wide" id="growth"></div>
+  <div class="facts">
+    <div><b>5.4 mL/h</b><span>average growth rate across large vessel occlusion, with wide spread by occlusion site, collaterals and subtype <a href="#refs">[3]</a></span></div>
+    <div><b>5.1 mL/h</b><span>median in 137 M1 occlusions reperfused completely; the slower half reached mRS 0–2 in 72% against 39% of the faster half <a href="#refs">[4]</a></span></div>
+    <div><b>OR 0.33</b><span>odds of good collaterals in fast progressors against slow, pooled over 8 studies and 2718 patients <a href="#refs">[5]</a></span></div>
+    <div><b>4 against 30 mL/h</b><span>mean growth from onset to the first scan in 38 patients given neither thrombolysis nor thrombectomy: cores that began under 50 mL against cores over 100 mL. Growth then slowed in both <a href="#refs">[22]</a></span></div>
+    <div><b>55%</b><span>of patients with an anterior large vessel occlusion imaged 6 to 24 hours after onset still had a core of 30 mL or less <a href="#refs">[23]</a></span></div>
+    <div><b>1.9 million</b><span>neurons lost each minute in a typical untreated large vessel stroke, about 21 million for every mL <a href="#refs">[6]</a></span></div>
+  </div>
+  </div>
+</section>
+
+<section class="band in">
+  <h2>Four experiments</h2>
+  <p class="lead">Each one sets the simulator up and runs it. Watch the slice while it runs.</p>
+  <div class="exp" id="exp"></div>
+</section>
+
+<section class="band tint"><div class="in">
+  <h2>What the trials say about the pressure</h2>
+  <div class="two">
+    <div>
+      <h3>Before the artery opens</h3>
+      <p>What the model shows is physiology: while the artery is shut, collateral flow follows the pressure driving it. What you do about it is a separate decision with its own rules, and the simulator is not a guide to it.</p>
+      <p>The observational evidence is that falls in pressure hurt. In 390 thrombectomy patients, every 10 mmHg drop from the admission mean arterial pressure to the lowest value before recanalization was associated with a larger final infarct and worse outcome <a href="#refs">[7]</a>. Sedation lowers pressure and travels with the sickest procedures, so this is an association, not a license to push the pressure up.</p>
+      <p>Raising it on purpose has been tried in patients who could not be revascularized: in 153 patients with a noncardioembolic stroke, who were either ineligible for it or getting worse in the hospital, phenylephrine was used to raise the systolic to as much as 200 mmHg. It averaged about 180. More of them improved early and were independent at 90 days, rated Class III evidence <a href="#refs">[8]</a>. They were not chosen for a large vessel occlusion, so the trial does not test what this model shows. Induced hypertension is not established care.</p>
+      <h3>What the guideline says</h3>
+      <p>These rows are recommendations from the 2026 AHA/ASA guideline <a href="#refs">[18]</a>, with their class. The pressure slider and the volumes above are this page's model. They do not set a target.</p>
+      <table class="stack"><thead><tr><th>Situation</th><th>Guideline</th></tr></thead><tbody>
+        <tr><td data-l="Situation">Before intravenous thrombolysis</td><td data-l="Guideline">Below 185/110 mmHg (Class 1)</td></tr>
+        <tr><td data-l="Situation">Before thrombectomy, no thrombolysis given</td><td data-l="Guideline">At or below 185/110 mmHg is reasonable (Class 2a)</td></tr>
+        <tr><td data-l="Situation">At least the first 24 hours after thrombolysis</td><td data-l="Guideline">Below 180/105 mmHg (Class 1)</td></tr>
+        <tr><td data-l="Situation">During thrombectomy and for 24 hours after</td><td data-l="Guideline">At or below 180/105 mmHg is reasonable (Class 2a)</td></tr>
+        <tr><td data-l="Situation">First 72 hours after successful thrombectomy of an anterior large vessel occlusion</td><td data-l="Guideline">Do not aim for a systolic below 140 mmHg (Class 3, harm)</td></tr>
+        <tr><td data-l="Situation">Neither treatment, 220/120 mmHg or higher</td><td data-l="Guideline">Benefit of lowering it in the first 48 to 72 hours is uncertain (Class 2b)</td></tr>
+        <tr><td data-l="Situation">Neither treatment, below 220/120 mmHg</td><td data-l="Guideline">Lowering it in the first 48 to 72 hours does not prevent death or dependency (Class 3, no benefit)</td></tr>
+      </tbody></table>
+      <p class="small">The last three rows assume that nothing else calls for treatment. Aortic dissection, acute heart failure, an acute coronary event, preeclampsia or eclampsia, and a symptomatic hemorrhage after thrombolysis all do, whatever the collaterals are doing. Low pressure and hypovolemia should be corrected (Class 1). There is no universal floor either: a systolic that sits below 140 on its own after a successful thrombectomy is not in itself a reason to raise it, and the recommendation is against actively driving the pressure down to that range. Lying flat is not a substitute for flow: in 11,093 patients a flat position for 24 hours changed nothing <a href="#refs">[12]</a>. Waiting for thrombectomy may be different. In ZODIAC, 92 patients with a blocked large artery lay flat or with the head at 30° until the procedure. The trial stopped early. Worsening by 2 or more NIHSS points was far more common at 30° (hazard ratio 34, 95% CI 5 to 254), so the size of the effect is very uncertain <a href="#refs">[24]</a>.</p>
+    </div>
+    <div>
+      <h3>After it opens, do not chase a low number</h3>
+      <p>Four randomized trials have compared an intensive target of under 140 mmHg systolic with a standard one after successful thrombectomy. Pooled over 1,559 patients, the intensive target made functional independence <em>less</em> likely <a href="#refs">[10]</a>, and OPTIMAL-BP was stopped early for that reason <a href="#refs">[11]</a>.</p>
+      <table class="stack"><thead><tr><th>Outcome after thrombectomy</th><th>Intensive vs standard</th></tr></thead><tbody>
+        <tr><td data-l="Outcome">Functional independence (mRS 0–2)</td><td data-l="Intensive vs standard">OR 0.68 (0.51–0.91)</td></tr>
+        <tr><td data-l="Outcome">Walking unaided (mRS 0–3)</td><td data-l="Intensive vs standard">OR 0.65 (0.53–0.81)</td></tr>
+        <tr><td data-l="Outcome">Severe disability or death (mRS 5–6)</td><td data-l="Intensive vs standard">OR 1.34 (1.07–1.69)</td></tr>
+        <tr><td data-l="Outcome">Symptomatic hemorrhage</td><td data-l="Intensive vs standard">No clear difference</td></tr>
+      </tbody></table>
+      <p class="small">Pooled from four trials, 1,559 patients <a href="#refs">[10]</a>. None of this covers the patient who still has a clot, who is the one this simulator is about.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band in">
+  <h2>Reading collaterals on the scans</h2>
+  <div class="three">
+    <div><h3>CT angiography</h3><p>Compare the filling of the branches beyond the clot with the same branches on the other side. The regional leptomeningeal score grades pial and lenticulostriate arteries in the six MCA ASPECTS regions, the anterior cerebral artery region and the basal ganglia as 0 absent, 1 less or 2 equal or more than the other side, and the pial arteries in the Sylvian sulcus as 0, 2 or 4, for a total out of 20: good 17 to 20, medium 11 to 16, poor 0 to 10 <a href="#refs">[13]</a>. A single-phase scan catches one moment and can make slow collaterals look absent; multiphase or a late acquisition separates slow from none <a href="#refs">[20]</a>. Other scales, such as Tan and Miteff, grade differently and do not convert.</p></div>
+    <div><h3>CT perfusion</h3><p>The hypoperfusion intensity ratio is the Tmax over 10 second volume divided by the Tmax over 6 second volume. Under 0.4 it predicted good catheter angiographic collaterals with an odds ratio of 4.3 in 98 M1 occlusions, with a sensitivity of 0.79 and specificity of 0.56 <a href="#refs">[14]</a>. The simulator computes it the same way from its own delay map, so you can watch it move with the collateral grade.</p></div>
+    <div><h3>Plain CT</h3><p>ASPECTS decay estimates growth without contrast. Two studies measured it in different ways, so their numbers cannot be compared. With one scan, it is the points missing from 10, divided by the hours since onset. In a thrombectomy trial this did not predict the outcome, while the hypoperfusion intensity ratio did <a href="#refs">[15]</a>. With two scans, it is the points lost between them, divided by the hours between them. In 309 patients transferred for thrombectomy the median was 0.42 points an hour, and those who lost points faster had about 3.4 times the odds of a poor outcome <a href="#refs">[16]</a>.</p></div>
+  </div>
+  <p class="small">The <a href="../stroke-ct/">ischemic stroke CT reader</a> has the same four maps from real patients, with the numbers at any point you tap.</p>
+</section>
+
+<section class="band blue"><div class="in">
+  <h2>About this simulator</h2><!-- goals --><div style="margin:14px 0 24px;max-width:68ch"><p style="margin:0"><b>What you practice here</b></p><ul style="margin:6px 0;padding-left:1.2em;list-style:disc"><li style="margin:4px 0">See how collaterals and blood pressure decide how long brain tissue survives</li><li style="margin:4px 0">Explain why deep brain tissue is lost before the cortex</li><li style="margin:4px 0">Compare fast and slow growth of the infarct core</li></ul><p style="margin:0">Takes 2 to 3 minutes per experiment, 10 minutes in all.</p></div><!-- /goals -->
+  <div class="two">
+    <div>
+      <p>The brain is real: one axial T1 MRI slice of a healthy volunteer, at the level of the basal ganglia. Everything drawn on it, and every number on this page, is computed from one model. Nobody in the picture had a stroke.</p>
+      <h3>What the model does</h3>
+      <p>Every point of the slice belongs to an arterial territory, taken from a published atlas of arterial territories fitted to this brain, and to a tissue: gray and white matter are told apart by their brightness on the scan, and the deep nuclei, the capsule, the thalamus and the insula by where they lie. Blocking an artery cuts its territory off. Collateral blood then starts in surface cortex that still fills, runs along the cortex and the sulci as pial arteries do, and turns inward last, where every millimeter costs more; flow falls as that path grows. That is why the insula and the deep white matter, the farthest points from the neighboring territories, go first. Flow in that bed is pressure-passive, so it follows the mean arterial pressure above a critical closing pressure of 25 mmHg. Perforator territories, such as the one supplying the lentiform nucleus and the internal capsule, are end arteries with no pial collaterals, and keep only a trickle from their edges, which is why the deep gray dies whatever the collaterals do. The exceptional setting is the one exception: it assumes that the clot leaves some perforators open. Damage accumulates at one divided by the time to infarction at the flow of the moment, and tissue is counted as infarcted when that sum reaches one.</p>
+      <h3>What is simplified</h3>
+      <ul class="dash">
+        <li>The rCBF volume is counted against each tissue's own normal flow in this model. Clinical software normalizes to the mirror region in the other hemisphere, and a white matter reference is not the same as a contralateral one, so the numbers are not comparable.</li>
+        <li>The scan is of a healthy brain and never changes. A real infarct swells, changes signal over hours and days, and looks different on each sequence; here the model is simply painted over a normal T1 image.</li>
+        <li>The tissue map is made from brightness and position, not drawn by an anatomist, so its edges are approximate. The territories are an atlas average: in any one person the borders sit somewhere else.</li>
+        <li>One slice stands for a whole territory, scaled so that the whole middle cerebral artery territory is 240 mL unless you change it. Real infarcts are not uniform through the brain, and the volumes are schematic.</li>
+        <li>There are no vascular variants. A communicating artery, a fetal posterior cerebral artery or a patent anterior communicating artery changes what an occlusion cuts off; a clot beyond the lenticulostriate ostia spares some perforators; and the internal capsule also draws on the anterior choroidal artery.</li>
+        <li>Flow falls with the length of the path from surface cortex that still fills. That is a stand-in for a branching network with its own resistances, pressures and metabolic demand, not a model of one.</li>
+        <li>The collateral grades are hand-set numbers. They sit roughly where the named leptomeningeal score would, but they are not calibrated to it or to any other scale.</li>
+        <li>Tmax here is derived from the residual flow. A real Tmax is the time to maximum of a deconvolved residue function, which separates delay from flow; this one cannot.</li>
+        <li>The systolic figures add two thirds of the pulse pressure to the mean. Pulse pressure differs between people and changes with the pressure itself, so take them as a guide.</li>
+        <li>The neuron count is Saver's population estimate applied to a volume, a way of feeling the size of a number, not a count of anybody's neurons.</li>
+        <li>The time-to-flow curve is a smooth fit to animal thresholds. Tissue tolerance varies with temperature, glucose, fever and collateral history, and none of that is here.</li>
+        <li>Collateral beds in people keep some reserve, so the pressure effect shown here is at the strong end of what is plausible.</li>
+        <li>Tmax is derived from the residual flow, not from a bolus. The hypoperfusion intensity ratio behaves as it does in patients, but its exact value is a model output.</li>
+        <li>Reperfusion here is instant and complete. Opening the artery is not the same as reperfusing the tissue: no-reflow, distal emboli, hemorrhage into the infarct and swelling all stand between recanalization and recovery, and none of them is modeled.</li>
+        <li>Tissue tolerance is probabilistic. The model gives every pixel a smooth tolerance and a fixed threshold above which it survives the whole window; real tissue sometimes fails sooner, and sometimes holds out longer.</li>
+        <li>The deficits named are the usual ones for the structures inside the infarct, not a prediction for any patient. A small infarct in the internal capsule can disable where a larger one elsewhere does not.</li>
+      </ul>
+      <p>For education only. Do not use it to care for a patient.</p>
+      <p>This educational resource was developed with AI-assisted content creation and software development. Simulated annotations are educational representations and are not diagnostic ground truth.</p>
+      <h3>Copyright and reuse</h3>
+      <p>© 2026 Shervin Badihian. Open for reuse. The code is under the <a href="LICENSE.txt">MIT license</a>. The text, the model and the drawings are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: share and adapt them, with credit.</p>
+      <p>The territory map is the exception. It is under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, so share any changed version under the same license.</p>
+      <h4>Material from other sources</h4>
+      <ul class="dash">
+        <li>Brain MRI: one healthy volunteer from the <a href="https://doi.org/10.18112/openneuro.ds000221.v1.0.0">MPI-Leipzig Mind-Brain-Body dataset, OpenNeuro ds000221</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. One T1 slice, cropped and mirrored for display; the infarct, the flow and the delay drawn on it are computed.</li>
+        <li>Territories: <a href="https://github.com/Chin-Fu-Liu/Arterial_Atlas">Digital 3D Brain MRI Arterial Territories Atlas</a>, © 2021 Johns Hopkins University, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Moved onto this brain, one slice taken, and grouped into five territories.</li>
+        <li>Typefaces: <a href="../../assets/fonts/figtree-LICENSE.txt">Figtree</a> and <a href="../../assets/fonts/rounded-LICENSE.txt">Rounded M+ 1c</a>, SIL Open Font License 1.1. Changed: Rounded M+ 1c keeps Latin letters only.</li>
+      </ul>
+      <p class="small" id="lictext">The full text of each license is in the files beside this page.</p>
+    </div>
+    <div>
+      <h3 id="refs">References</h3>
+      <ol class="refs">
+        <li>Jones TH, et al. Thresholds of focal cerebral ischemia in awake monkeys. J Neurosurg. 1981;54:773-782. <a href="https://doi.org/10.3171/jns.1981.54.6.0773">doi:10.3171/jns.1981.54.6.0773</a></li>
+        <li>d'Esterre CD, et al. Time-dependent computed tomographic perfusion thresholds for patients with acute ischemic stroke. Stroke. 2015;46:3390-3397. <a href="https://doi.org/10.1161/STROKEAHA.115.009250">doi:10.1161/STROKEAHA.115.009250</a></li>
+        <li>Pensato U, et al. Cerebral infarct growth: pathophysiology, pragmatic assessment, and clinical implications. Stroke. 2025;56:219-229. <a href="https://doi.org/10.1161/STROKEAHA.124.049013">doi:10.1161/STROKEAHA.124.049013</a></li>
+        <li>Mohammaden MH, et al. Characterizing fast and slow progressors in anterior circulation large vessel occlusion strokes. Interv Neuroradiol. 2023;29:379-385. <a href="https://doi.org/10.1177/15910199221083100">doi:10.1177/15910199221083100</a></li>
+        <li>Zha M, et al. Characteristics and outcomes of fast progressors receiving endovascular treatment for acute large vessel occlusion: a systematic review and meta-analysis. Cerebrovasc Dis. 2025;55:220-231. <a href="https://doi.org/10.1159/000547117">doi:10.1159/000547117</a></li>
+        <li>Saver JL. Time is brain, quantified. Stroke. 2006;37:263-266. <a href="https://doi.org/10.1161/01.STR.0000196957.55928.ab">doi:10.1161/01.STR.0000196957.55928.ab</a></li>
+        <li>Petersen NH, et al. Decreases in blood pressure during thrombectomy are associated with larger infarct volumes and worse functional outcome. Stroke. 2019;50:1797-1804. <a href="https://doi.org/10.1161/STROKEAHA.118.024286">doi:10.1161/STROKEAHA.118.024286</a></li>
+        <li>Bang OY, et al. Therapeutic-induced hypertension in patients with noncardioembolic acute stroke. Neurology. 2019;93:e1955-e1963. <a href="https://doi.org/10.1212/WNL.0000000000008520">doi:10.1212/WNL.0000000000008520</a></li>
+        <li>Strandgaard S, et al. Autoregulation of brain circulation in severe arterial hypertension. BMJ. 1973;1:507-510. <a href="https://doi.org/10.1136/bmj.1.5852.507">doi:10.1136/bmj.1.5852.507</a></li>
+        <li>Park H, et al. Standard versus intensive blood pressure control in acute ischemic stroke patients successfully treated with endovascular thrombectomy: a systemic review and meta-analysis of randomized controlled trials. J Stroke. 2024;26:54-63. <a href="https://doi.org/10.5853/jos.2023.04119">doi:10.5853/jos.2023.04119</a></li>
+        <li>Nam HS, et al. Intensive vs conventional blood pressure lowering after endovascular thrombectomy in acute ischemic stroke: the OPTIMAL-BP randomized clinical trial. JAMA. 2023;330:832-842. <a href="https://doi.org/10.1001/jama.2023.14590">doi:10.1001/jama.2023.14590</a></li>
+        <li>Anderson CS, et al. Cluster-randomized, crossover trial of head positioning in acute stroke (HeadPoST). N Engl J Med. 2017;376:2437-2447. <a href="https://doi.org/10.1056/NEJMoa1615715">doi:10.1056/NEJMoa1615715</a></li>
+        <li>Menon BK, et al. Regional leptomeningeal score on CT angiography predicts clinical and imaging outcomes in patients with acute anterior circulation occlusions. AJNR Am J Neuroradiol. 2011;32:1640-1645. <a href="https://doi.org/10.3174/ajnr.A2564">doi:10.3174/ajnr.A2564</a></li>
+        <li>Guenego A, et al. Hypoperfusion intensity ratio correlates with angiographic collaterals in acute ischaemic stroke with M1 occlusion. Eur J Neurol. 2020;27:864-870. <a href="https://doi.org/10.1111/ene.14181">doi:10.1111/ene.14181</a></li>
+        <li>Pensato U, et al. Comparison of noncontrast computed tomography, multiphase computed tomography angiography, and computed tomography perfusion to assess infarct growth rate in acute stroke. Stroke. 2025;56:657-666. <a href="https://doi.org/10.1161/STROKEAHA.124.047680">doi:10.1161/STROKEAHA.124.047680</a></li>
+        <li>Xu X, et al. Infarct growth in patients with emergent large vessel occlusion stroke transferred for endovascular thrombectomy. Neurol Ther. 2025;14:303-317. <a href="https://doi.org/10.1007/s40120-024-00689-4">doi:10.1007/s40120-024-00689-4</a></li>
+        <li>Albers GW, et al. Thrombectomy for stroke at 6 to 16 hours with selection by perfusion imaging (DEFUSE 3). N Engl J Med. 2018;378:708-718. <a href="https://doi.org/10.1056/NEJMoa1713973">doi:10.1056/NEJMoa1713973</a></li>
+        <li>Prabhakaran S, et al. 2026 guideline for the early management of patients with acute ischemic stroke: a guideline from the American Heart Association/American Stroke Association. Stroke. 2026;57:e316-e436. <a href="https://doi.org/10.1161/STR.0000000000000513">doi:10.1161/STR.0000000000000513</a></li>
+        <li>Ballout AA, et al. Ghost infarct core: a systematic review of the frequency, magnitude, and variables of CT perfusion overestimation. J Neuroimaging. 2023;33:716-724. <a href="https://doi.org/10.1111/jon.13127">doi:10.1111/jon.13127</a></li>
+        <li>Reid M, et al. Accuracy and reliability of multiphase CTA perfusion for identifying ischemic core. Clin Neuroradiol. 2019;29:543-552. <a href="https://doi.org/10.1007/s00062-018-0717-x">doi:10.1007/s00062-018-0717-x</a></li>
+        <li>van der Zwan A, et al. A quantitative investigation of the variability of the major cerebral arterial territories. Stroke. 1993;24:1951-1959. <a href="https://doi.org/10.1161/01.str.24.12.1951">doi:10.1161/01.str.24.12.1951</a></li>
+        <li>González RG, et al. Identifying severe stroke patients likely to benefit from thrombectomy despite delays of up to a day. Sci Rep. 2020;10:4008. <a href="https://doi.org/10.1038/s41598-020-60933-3">doi:10.1038/s41598-020-60933-3</a></li>
+        <li>Rocha M, et al. Prevalence and temporal distribution of fast and slow progressors of infarct growth in large vessel occlusion stroke. Stroke. 2019;50:2238-2240. <a href="https://doi.org/10.1161/STROKEAHA.118.024035">doi:10.1161/STROKEAHA.118.024035</a></li>
+        <li>Alexandrov AW, et al. Optimal head-of-bed positioning before thrombectomy in large vessel occlusion stroke: a randomized clinical trial (ZODIAC). JAMA Neurol. 2025;82:905-914. <a href="https://doi.org/10.1001/jamaneurol.2025.2253">doi:10.1001/jamaneurol.2025.2253</a></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+</main>
+<script src="slice.js?v=20261230rev14"></script>
+<script src="model.js?v=20261230rev14"></script>
+<script src="app.js?v=20261230rev14"></script>
+</body></html>

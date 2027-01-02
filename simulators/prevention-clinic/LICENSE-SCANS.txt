@@ -1,0 +1,7 @@
+The .webp files in scans/ are adapted from the Stroke Outcome Optimization Project (SOOP), Rorden C, et al.,
+OpenNeuro ds004889 (https://doi.org/10.18112/openneuro.ds004889.v1.1.2), released under CC0.
+Changes: diffusion images resliced, windowed, tiled and compressed.
+
+scans/lobar.jpg is from Weidauer S, Hattingen E. Biomedicines. 2025;13:603 (https://doi.org/10.3390/biomedicines13030603),
+Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+Changes: resized.

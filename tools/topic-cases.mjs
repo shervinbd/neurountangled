@@ -1,0 +1,33 @@
+/* Which simulator cases each approved topic question follows. A case that went badly brings its question into the daily review.
+   { simulator: { question: 'case case' } }. Case ids are those of teach/cases.json. A case with no question that teaches the same point is left out.
+   Only questions that the daily review asks (levels S and R). tools/questions.mjs checks every name and writes the cases as m in teach/questions.json */
+export default {
+'stroke-syndromes': { 1: 'broca mca-left', 2: 'wernicke gerstmann', 3: 'aca', 4: 'pure-motor', 6: 'wallenberg', 8: 'locked-in', 9: 'alexia pca', 10: 'sca', 12: 'acha' },
+'vision-loss': { 1: 'k gc', 2: 'b s q', 4: 'c', 5: 'g', 6: 's q dn', 7: 'd', 9: 'n', 13: 'v b', 15: 'i z' },
+'coma-exam': { 1: 'rose nils', 2: 'omar lena', 4: 'jin', 5: 'sam', 6: 'theo nils', 7: 'ada', 10: 'omar lena', 11: 'rose', 13: 'ada' },
+'penumbra': { 1: '0', 2: '3', 3: '2', 6: '1', 9: '0', 11: '0', 12: '0' },
+'beyond-stenosis': { 1: 'pit', 2: 'wrong-side', 3: 'same-number normal-angio young', 4: 'deep-dot real-bright', 6: 'normal-angio', 7: 'same-number young', 8: 'real-late real-ring' },
+'carotid-occlusion': { 1: 'scan-5 patient-5', 2: 'patient-13', 4: 'patient-5 patient-9', 5: 'patient-11', 8: 'scan-3 patient-9 patient-16', 9: 'patient-5', 10: 'scan-1 scan-5' },
+'intracranial-atherosclerosis': { 1: 'scan-dorsal scan-lateral', 2: 'place-lateral place-paramedian', 7: 'scan-young', 8: 'scan-white', 10: 'scan-dorsal place-paramedian', 11: 'scan-cerebellum', 12: 'scan-again place-emboli' },
+'arterial-dissection': { 1: 'swollen-tongue', 2: 'gray-crescent white-artery', 3: 'after-golf both-vertebrals', 5: 'two-answers vanished', 8: 'late-filling stays-shut', 10: 'better-but-bigger vanished', 12: 'stays-shut' },
+'stroke-ct': { 1: 'j o', 2: 'l', 3: 'p', 4: 'l', 5: 'k m n h', 6: 'o p' },
+'hemorrhage-ct': { 1: 'sim-oac', 2: 'c10 sim-htn', 4: 'c5', 5: 'c1 c2 c3 c4 c6 c7 c8 c9', 6: 'c12', 7: 'sim-oac', 11: 'sim-met', 12: 'c13 sim-htn' },
+'stroke-mri': { 1: 'a', 2: 'a', 3: 'b d i j', 4: 'e', 8: 'o', 11: 'c' },
+'small-vessel': { 1: 'c7 c3', 2: 'c2 c6', 7: 'c1', 8: 'c2 c6', 9: 'c8', 10: 'c4', 12: 'c5' },
+'ct-perfusion': { 1: 'n', 2: 'l', 3: 'm r', 4: 't', 7: 'o q', 8: 'e u', 10: 'k', 11: 'r' },
+'stroke-or-mimic': { 1: 'aura', 2: 'onset', 3: 'todd', 4: 'functional', 5: 'parietal', 6: 'rmca', 7: 'hypo dmstroke', 9: 'pca' },
+'dual-energy-ct': { 1: 'grk3 liu1', 2: 'grk2 svi', 3: 'mixed hidden zao3', 4: 'plain iv', 5: 'sulci sul', 6: 'zao4', 11: 'sed liu2', 12: 'calc cal1 cal2 cal3' },
+'thrombectomy': { 1: 'find-a find-b find-c find-d find-e find-f find-g find-h find-i find-j find-k find-l find-m find-n find-o find-p find-q find-r find-s find-t find-u find-v find-w find-x find-y find-z find-aa find-ab find-ac',
+  2: 'grade-172 grade-26 grade-102 grade-27 grade-18 grade-235 grade-223 grade-165 grade-114 grade-154', 4: 'grade-116 grade-225 grade-183 grade-280 grade-157 grade-304 grade-358 grade-237 grade-109 grade-113' },
+'tia': { 1: 'shade', 2: 'stutter', 4: 'words spot numb', 5: 'creep', 6: 'loop', 7: 'words spot', 8: 'early', 10: 'numb shake' },
+'thrombolysis': { 1: 'early to180', 2: 'early to90', 5: 'checklist', 6: 'wake to9', 8: 'checklist' },
+'ich-first-day': { 1: 'deep', 2: 'deep', 3: 'xa', 4: 'apl', 5: 'deep', 6: 'xa', 8: 'lobar vka' },
+'prevention-clinic': { 1: 'plaque mca', 2: 'plaque mca', 4: 'plaque', 7: 'lacune', 8: 'afsmall', 9: 'carotid', 10: 'pfo' },
+'subarachnoid-hemorrhage': { 1: 'c1 c5', 3: 'c5', 4: 'c1', 5: 'c2', 8: 'c4' },
+'stroke-cause': { 1: 'lacune', 2: 'af', 3: 'carotid', 4: 'esus', 5: 'esus', 6: 'two', 7: 'monitor', 8: 'pfo', 9: 'cancer' },
+'heart-brain': { 1: 'rhythm-1', 2: 'left-ventricle', 3: 'valve-3', 4: 'left-atrium', 6: 'left-ventricle', 8: 'rhythm-1', 9: 'left-ventricle' },
+'endocarditis': { 1: 'bifurcation', 2: 'camper', 3: 'fast-track', 4: 'sulcus', 5: 'fast-track', 6: 'twice', 7: 'sulcus', 8: 'monoplegia' },
+'aphasia': { 1: 'c3', 2: 'c2', 4: 'c10', 5: 'c6', 6: 'c4', 7: 'c9', 8: 'c11' },
+'stroke-disparities': { 1: 'path-late', 2: 'fix-interpreters', 3: 'gaps-door', 4: 'gaps-after', 5: 'fix-telestroke', 6: 'path-ahead', 7: 'fix-barbershops' },
+'code-stroke': { 1: 'wake', 2: 'pressure', 3: 'walk', 4: 'doac', 6: 'core branch', 8: 'mild', 10: 'stay sugar', 11: 'tongue' },
+};

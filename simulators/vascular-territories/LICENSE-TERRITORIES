@@ -1,0 +1,6 @@
+The territory map in mri/tree.json (the parts "vol" and "fn") is adapted from:
+Digital 3D Brain MRI Arterial Territories Atlas, (c) 2021 Johns Hopkins University. Liu CF, Hsu J, Xu X, et al.
+Sci Data 2023;10:74, https://doi.org/10.1038/s41597-022-01923-0, https://github.com/Chin-Fu-Liu/Arterial_Atlas
+License: Creative Commons Attribution-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-sa/4.0/
+Changes: warped to another brain (OpenNeuro ds000221, CC0), divided among smaller arteries, and changed in the pons, midbrain and medulla.
+This adapted map is shared under the same license, CC BY-SA 4.0.

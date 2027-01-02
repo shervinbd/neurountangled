@@ -1,0 +1,439 @@
+{
+ "of": "77ac2189",
+ "parts": {
+  "sudden-weakness/exam": [
+   {
+    "q": "Aphasia, gaze to the left, right face, arm and leg weak. If this is a blockage, which vessel?",
+    "o": [
+     "Left lenticulostriate branch",
+     "Left anterior cerebral artery",
+     "Left MCA trunk (M1)",
+     "Left side of the pons"
+    ],
+    "a": 2,
+    "whyb": "",
+    "why": ""
+   }
+  ],
+  "sudden-weakness/deep": [
+   {
+    "q": "Right face, arm and leg equally weak, slurred speech. Names, repeats and reads. Fields full, sensation normal. Where?",
+    "o": [
+     "Left MCA, superior division",
+     "Left internal capsule",
+     "Left anterior cerebral artery",
+     "Right internal capsule"
+    ],
+    "a": 1,
+    "whyb": "Pure motor stroke.",
+    "why": "Dense weakness of face, arm and leg without a cortical sign: a small deep infarct. The base of the left pons could do the same."
+   }
+  ],
+  "sudden-weakness/clock": [
+   {
+    "q": "Well at 11 pm. Found weak at 7 am. It is now 8 am. How long has it been?",
+    "o": [
+     "1 hour",
+     "5 hours",
+     "9 hours",
+     "Unknown, so it cannot be used"
+    ],
+    "a": 2,
+    "whyb": "Last known well.",
+    "why": "Count from 11 pm. Imaging can still find people to treat this late, so call anyway."
+   }
+  ],
+  "sudden-weakness/fluent": [
+   {
+    "q": "Fluent speech without meaning, does not follow commands, misses the right side of vision, no weakness. Where?",
+    "o": [
+     "Left MCA, superior division",
+     "Left MCA, inferior division",
+     "Left posterior cerebral artery",
+     "Nowhere: this is delirium"
+    ],
+    "a": 1,
+    "whyb": "Wernicke aphasia.",
+    "why": "Temporal and parietal cortex, with the visual fibers beneath it. The motor strip belongs to the other division."
+   }
+  ],
+  "sudden-weakness/field": [
+   {
+    "q": "The left half of what she sees is gone, in both eyes. No weakness. Where is the problem?",
+    "o": [
+     "Left eye",
+     "Right middle cerebral artery",
+     "Right posterior cerebral artery",
+     "Brainstem"
+    ],
+    "a": 2,
+    "whyb": "Behind both eyes.",
+    "why": "Losing the same half in both eyes means the brain, not the eye."
+   }
+  ],
+  "sudden-weakness/stem": [
+   {
+    "q": "Vertigo, hoarse, chokes on water, falls to the left. Pain lost on the left face and right body. Normal strength and hearing. Where?",
+    "o": [
+     "Left lateral pons",
+     "Left medial medulla",
+     "Left lateral medulla",
+     "Right thalamus"
+    ],
+    "a": 2,
+    "whyb": "Crossed signs: brainstem.",
+    "why": "Hoarse voice and choking put it in the medulla. The lateral pons would take hearing and the face. The medial medulla would take strength."
+   }
+  ],
+  "sudden-weakness/again": [
+   {
+    "q": "Daniel again: aphasia, gaze to the left, right face, arm and leg weak. If this is a blockage, which vessel?",
+    "o": [
+     "Left lenticulostriate branch",
+     "Left anterior cerebral artery",
+     "Left MCA trunk (M1)",
+     "Left side of the pons"
+    ],
+    "a": 2,
+    "whyb": "Cortex and dense weakness.",
+    "why": "Aphasia and gaze point to cortex. From the left pons, the eyes would turn right."
+   }
+  ],
+  "sudden-weakness/why": [
+   {
+    "q": "Left M1 occlusion. Left carotid plaque of 30%, large left atrium, 14 minutes of atrial fibrillation. What is the cause?",
+    "o": [
+     "Large artery atherosclerosis",
+     "Cardioembolism",
+     "Small vessel disease",
+     "Undetermined"
+    ],
+    "a": 1,
+    "whyb": "Atrial fibrillation.",
+    "why": "So he needs an anticoagulant for the long term, not an antiplatelet."
+   }
+  ],
+  "sudden-weakness/dx": [
+   {
+    "q": "Sudden left hemisphere syndrome, glucose 134, no shaking seen. What can you not exclude at the bedside?",
+    "o": [
+     "Hypoglycemia",
+     "Intracerebral hemorrhage",
+     "Bell palsy",
+     "A right hemisphere stroke"
+    ],
+    "a": 1,
+    "whyb": "Bleeding or blockage?",
+    "why": "No sign at the bedside separates them. That takes a scan."
+   }
+  ],
+  "sudden-weakness/final": [
+   {
+    "q": "Eyes to the right, left face and arm weak, neglects the left, unaware of it. Which vessel?",
+    "o": [
+     "Right MCA, inferior division",
+     "Right lenticulostriate branch",
+     "Right posterior cerebral artery",
+     "Right MCA trunk (M1)"
+    ],
+    "a": 3,
+    "whyb": "Neglect, gaze and dense weakness.",
+    "why": "Cortex and motor fibers together, on the right."
+   }
+  ],
+  "lead-a-code-stroke/alert": [
+   {
+    "q": "Ruth, 84. No blood on CT, right M1 blocked, pressure 206/112, one hour from onset. Your plan?",
+    "o": [
+     "Thrombectomy only: pressure too high",
+     "Thrombolytic only, at her age",
+     "Thrombectomy if the drug fails",
+     "Lower the pressure, then the drug and thrombectomy at once"
+    ],
+    "a": 3,
+    "whyb": "",
+    "why": ""
+   }
+  ],
+  "lead-a-code-stroke/aspects": [
+   {
+    "q": "ASPECTS on this CT?",
+    "o": [
+     "9 or 10",
+     "6 to 8",
+     "3 to 5",
+     "0 to 2"
+    ],
+    "a": 2,
+    "whyb": "ASPECTS 4.",
+    "why": "Caudate, lentiform, capsule, insula, M2 and M5 on the left. Low, but not too low for thrombectomy in selected patients."
+   }
+  ],
+  "lead-a-code-stroke/dose": [
+   {
+    "q": "Ruth weighs 62 kg. Which order is right?",
+    "o": [
+     "Tenecteplase 56 mg",
+     "Alteplase 17.5 mg",
+     "Tenecteplase 17.5 mg",
+     "Tenecteplase 25 mg, for everyone"
+    ],
+    "a": 2,
+    "whyb": "60 to under 70 kg: 17.5 mg.",
+    "why": "One bolus. By exact weight it is 15.5 mg, if your hospital doses that way. 56 mg is the alteplase dose."
+   }
+  ],
+  "lead-a-code-stroke/same": [
+   {
+    "q": "Two men, both NIHSS 2. One has a crooked smile and a tingling hand. One cannot walk. Who gets a thrombolytic?",
+    "o": [
+     "Both",
+     "The one with the crooked smile",
+     "The one who cannot walk",
+     "Neither: the scores are too low"
+    ],
+    "a": 2,
+    "whyb": "Function, not the number.",
+    "why": "He cannot walk, so he is disabled. The other man gets aspirin and clopidogrel, if the clot did not come from his heart."
+   }
+  ],
+  "lead-a-code-stroke/tongue": [
+   {
+    "q": "Tongue and lip swelling 20 minutes after a thrombolytic. She takes lisinopril. What comes first?",
+    "o": [
+     "Repeat the head CT",
+     "Get somebody who can secure the airway",
+     "Give diphenhydramine and watch",
+     "Give cryoprecipitate"
+    ],
+    "a": 1,
+    "whyb": "Airway first.",
+    "why": "Then stop alteplase if it is running, and give the drugs for swelling. If it grows, epinephrine 0.3 mg IM."
+   }
+  ],
+  "lead-a-code-stroke/again": [
+   {
+    "q": "Ruth again: no blood on CT, right M1 blocked, pressure 206/112, one hour from onset. Your plan?",
+    "o": [
+     "Thrombectomy only: pressure too high",
+     "Thrombolytic only, at her age",
+     "Thrombectomy if the drug fails",
+     "Lower the pressure, then the drug and thrombectomy at once"
+    ],
+    "a": 3,
+    "whyb": "All of it, at once.",
+    "why": "Pressure comes down in minutes. Age does not exclude her. Nobody waits for the drug to work."
+   }
+  ],
+  "lead-a-code-stroke/final": [
+   {
+    "q": "Left M1 occlusion, 2 hours from last well, NIHSS 9, ASPECTS 8. Apixaban 5 hours ago, INR 1.3. Your plan?",
+    "o": [
+     "Thrombolytic and thrombectomy: the INR is under 1.7",
+     "Straight to thrombectomy, without a thrombolytic",
+     "Reverse the apixaban, then give a thrombolytic",
+     "No treatment on a blood thinner"
+    ],
+    "a": 1,
+    "whyb": "Straight to thrombectomy.",
+    "why": "The INR does not measure apixaban. The drug stops the thrombolytic, not the catheter."
+   }
+  ],
+  "unclear-reperfusion/nadia": [
+   {
+    "q": "Nadia, 50, mRS 0. Left ICA occlusion, NIHSS 18, 5 hours from last well, ASPECTS read as 4. What do you recommend?",
+    "o": [
+     "Thrombectomy now",
+     "Thrombectomy only if a second read is 6 or more",
+     "An MRI first, then decide",
+     "No thrombectomy: the infarct is too large"
+    ],
+    "a": 0,
+    "whyb": "",
+    "why": ""
+   }
+  ],
+  "unclear-reperfusion/number": [
+   {
+    "q": "A CT perfusion core of 33 mL. What does that number tell you?",
+    "o": [
+     "33 mL of brain has died",
+     "Flow was very low there during the scan",
+     "It will be the final infarct",
+     "33 mL can still be saved"
+    ],
+    "a": 1,
+    "whyb": "It measures flow.",
+    "why": "It cannot see damage that came before, or tell what will recover."
+   }
+  ],
+  "unclear-reperfusion/traps": [
+   {
+    "q": "Right hemisphere: 215 mL delayed, core 1 mL. The artery is opened soon. How large will the infarct be?",
+    "o": [
+     "About 4 mL",
+     "About 50 mL",
+     "About 215 mL",
+     "The map cannot promise any of these"
+    ],
+    "a": 3,
+    "whyb": "It was 4 mL.",
+    "why": "Delay shows what is at risk while the artery stays blocked. It does not promise an outcome."
+   }
+  ],
+  "unclear-reperfusion/again": [
+   {
+    "q": "Nadia again: left ICA occlusion, ASPECTS 2 to 4, core 33 mL, 5.5 hours from last well. What do you recommend?",
+    "o": [
+     "Thrombectomy now",
+     "Thrombectomy only if a second read is 6 or more",
+     "An MRI first, then decide",
+     "No thrombectomy: the infarct is too large"
+    ],
+    "a": 0,
+    "whyb": "Every reading gives the same answer.",
+    "why": "So another scan costs time and changes nothing."
+   }
+  ],
+  "unclear-reperfusion/final": [
+   {
+    "q": "Paul, 62, mRS 0. Left M1 occlusion, NIHSS 4, 3 hours, ASPECTS 8, core 14 mL. Do you open the artery?",
+    "o": [
+     "Yes, now",
+     "Only if he gets worse",
+     "No, medical treatment only",
+     "I need one more fact first"
+    ],
+    "a": null,
+    "whyb": "",
+    "why": ""
+   }
+  ],
+  "brain-hemorrhage/alert": [
+   {
+    "q": "Rosa, 78, on warfarin. Lobar hemorrhage of 14 mL, INR 3.4, pressure 186/105, one hour from onset. What first?",
+    "o": [
+     "Plasma, once the lab confirms the INR",
+     "Vitamin K now, PCC if the bleed grows",
+     "PCC and vitamin K, and lower the pressure, now",
+     "Surgery first, then reversal"
+    ],
+    "a": 2,
+    "whyb": "",
+    "why": ""
+   }
+  ],
+  "brain-hemorrhage/size": [
+   {
+    "q": "A 5.9 cm, B 3.8 cm, C 3.0 cm. How large is this hemorrhage?",
+    "o": [
+     "About 17 mL",
+     "About 34 mL",
+     "About 67 mL",
+     "About 135 mL"
+    ],
+    "a": 1,
+    "whyb": "67, then divide by 2.",
+    "why": "Traced by computer, it is 41 mL. The rule is quick and rough. Say “over 30”."
+   }
+  ],
+  "brain-hemorrhage/reverse": [
+   {
+    "q": "Rosa weighs 64 kg and her INR is 3.4. Which order is right?",
+    "o": [
+     "Four-factor PCC 1,600 units",
+     "PCC 1,600 units, then vitamin K 10 mg IV",
+     "Vitamin K 10 mg IV, then wait",
+     "Four units of plasma"
+    ],
+    "a": 1,
+    "whyb": "Both.",
+    "why": "PCC corrects the INR within minutes. Without vitamin K, it rises again within a day."
+   }
+  ],
+  "brain-hemorrhage/surgeon": [
+   {
+    "q": "Man, 73. Cerebellar hemorrhage of 17 mL, fourth ventricle squeezed, coma scale 14. What do you ask for?",
+    "o": [
+     "Stroke unit, and a CT tomorrow",
+     "Intensive care, surgery if he gets worse",
+     "A ventricular drain only",
+     "Urgent surgery to remove it"
+    ],
+    "a": 3,
+    "whyb": "Before he gets worse.",
+    "why": "From 15 mL, removal is recommended to save life. Coma is too late."
+   }
+  ],
+  "brain-hemorrhage/again": [
+   {
+    "q": "Rosa again: lobar hemorrhage of 14 mL, INR 3.4, pressure 186/105, one hour from onset. What first?",
+    "o": [
+     "Plasma, once the lab confirms the INR",
+     "Vitamin K now, PCC if the bleed grows",
+     "PCC and vitamin K, and lower the pressure, now",
+     "Surgery first, then reversal"
+    ],
+    "a": 2,
+    "whyb": "All of it, now.",
+    "why": "Plasma is slow, vitamin K alone takes hours, and 14 mL is not a surgical clot."
+   }
+  ],
+  "brain-hemorrhage/final": [
+   {
+    "q": "Deep hemorrhage, 9 mL. Apixaban 4 hours ago, INR 1.3, pressure 196/106. Your plan?",
+    "o": [
+     "Pressure only: INR 1.3 needs no reversal",
+     "Vitamin K, pressure to 130–140, stroke unit",
+     "PCC, pressure to 130–140, call neurosurgery",
+     "Idarucizumab, then remove the clot"
+    ],
+    "a": 2,
+    "whyb": "PCC, about 50 units/kg.",
+    "why": "The INR does not measure apixaban. The surgeon should know him before it grows."
+   }
+  ],
+  "when-the-patient-changes/when": [
+   {
+    "q": "Tenecteplase at 14:00. It is 19:10. How often do you check pressure and neuro status?",
+    "o": [
+     "Every 15 minutes",
+     "Every 30 minutes",
+     "Every hour",
+     "Every 4 hours"
+    ],
+    "a": 1,
+    "whyb": "Until 22:00.",
+    "why": "Every 15 minutes for 2 hours, every 30 for 6 hours, then hourly to 24 hours."
+   }
+  ],
+  "when-the-patient-changes/tablets": [
+   {
+    "q": "Marcus is awake. His evening tablets are due, and nobody has done a swallow screen. What do you do?",
+    "o": [
+     "Give them with a sip of water",
+     "Crush them into applesauce",
+     "Nothing by mouth until the swallow screen",
+     "Ask his wife whether he chokes"
+    ],
+    "a": 2,
+    "whyb": "Tablets count.",
+    "why": "Many patients who aspirate do not cough. Screen again after every change."
+   }
+  ],
+  "when-the-patient-changes/final": [
+   {
+    "q": "Ines, cerebellar stroke, day 2. She was joking this morning. Now she wakes to voice and drifts off. NIHSS 2, now 3. What do you do?",
+    "o": [
+     "Let her sleep, and check again in an hour",
+     "Give something for the vomiting first",
+     "Call now, and stay with her",
+     "Chart NIHSS 3 and tell the evening team"
+    ],
+    "a": 2,
+    "whyb": "New sleepiness.",
+    "why": "The cerebellum swells against the brainstem. The NIHSS hardly shows it."
+   }
+  ]
+ }
+}

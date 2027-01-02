@@ -1,0 +1,14 @@
+{
+  "people": [
+    {
+      "name": "Shervin Badihian",
+      "degrees": "MD",
+      "place": "Vascular Neurology Fellow, Hospital of the University of Pennsylvania",
+      "did": [
+        {
+          "what": "Creator"
+        }
+      ]
+    }
+  ]
+}

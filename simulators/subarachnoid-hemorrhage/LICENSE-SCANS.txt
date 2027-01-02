@@ -1,0 +1,21 @@
+Licenses of the images in scans/
+
+ct1, ct2, ct3, ct5, ct6, cta1, cta2, cta5, inf (.webp)
+  Adapted from CQ500 (Chilamkurthy S, et al. Lancet. 2018;392:2388-2396. https://doi.org/10.1016/S0140-6736(18)31645-3).
+  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-nc-sa/4.0/).
+  These adapted images are under the same license.
+
+cta3, cta4, cta6 (.webp)
+  Adapted from "Open dataset of annotated DICOM images of head CTA for intracranial aneurysm detection", Blagosklonova E, Dolotova D, Polunina N, et al. (https://doi.org/10.5281/zenodo.15697196).
+  Described in: Data 2026;11:74, https://doi.org/10.3390/data11040074
+  Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+
+ct4 (.webp)
+  Adapted from "Non-Contrast CT Scans Dataset for Subarachnoid Hemorrhage: Bleeding Segmentation", Cepeda S, Garcia-Garcia S (https://doi.org/10.5281/zenodo.8228847).
+  Creative Commons Attribution 4.0 International.
+
+a12-*, a26-*, a27-* (.webp)
+  Adapted from the image repository of "Standardized classification of cerebral vasospasm after subarachnoid hemorrhage by digital subtraction angiography", Merkel H, Lindner D, Gaber K, et al. (https://doi.org/10.5281/zenodo.5805604).
+  Creative Commons Attribution 4.0 International.
+
+Changes: resliced, cropped, resized and converted to WebP. CT angiograms are 6 mm maximum intensity slabs.

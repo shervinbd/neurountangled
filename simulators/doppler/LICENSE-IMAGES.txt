@@ -1,0 +1,15 @@
+Eight real Doppler tracings keep their own licenses.
+
+From Wikimedia Commons, unchanged, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+img/real-cca.jpg      Nevit Dilmen   https://commons.wikimedia.org/wiki/File:L_CCA_172754703.jpg (960 pixel copy)
+img/real-ica.jpg      Nevit Dilmen   https://commons.wikimedia.org/wiki/File:RICA_Stenosis_174302500.jpg
+img/real-severe.jpg   Mme Mim        https://commons.wikimedia.org/wiki/File:Internal_carotid_artery_stenosis_in_ultrasound_near_occlusion.jpg
+
+From open access papers, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+img/tcd-normal.jpg    Lovett ME, et al. Children 2022, figure 1, unchanged. https://doi.org/10.3390/children9050727
+img/tcd-pressure.jpg  Lau VI, Arntfield RT. Crit Ultrasound J 2017, figure 3, cropped to parts b and c. https://doi.org/10.1186/s13089-017-0077-9
+img/tcd-arrest.jpg    Lau VI, Arntfield RT. Crit Ultrasound J 2017, figure 4, cropped to parts c and d. https://doi.org/10.1186/s13089-017-0077-9
+img/tcd-emboli.jpg    Liu X, et al. BMC Neurol 2020, figure 2, unchanged. https://doi.org/10.1186/s12883-020-01955-2
+
+From an open access paper, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+img/tcd-spasm.jpg     Naqvi J, et al. Int J Vasc Med 2013, figure 3, unchanged. https://doi.org/10.1155/2013/629378

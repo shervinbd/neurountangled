@@ -1,0 +1,44 @@
+const BY4 = ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'], BY3 = ['CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/'];
+/* Where the pictures and clips come from, by PubMed Central number: authors, title, journal, DOI, license, names of the pictures and clips. */
+export const CREDITS = {
+  11874883: ['Barbosa Mateus D, Jesus T', 'Embolic stroke unveiling lung cancer: a case of cancer-associated non-bacterial thrombotic endocarditis', 'Cureus. 2025;17:e78339', '10.7759/cureus.78339', BY4, ['lung-dwi-low', 'lung-dwi-top', 'lung-tee', 'lung-chest', 'lung-cells']],
+  12187033: ['Baptista M, et al', 'Stroke, fever, and clot microbiology analysis: a case report', 'Cureus. 2025;17:e84782', '10.7759/cureus.84782', BY4, ['clot-angio', 'clot-angio-open', 'clot-tee']],
+  12657074: ['Satish V, et al', 'Multidisciplinary approach in libman–sacks endocarditis', 'Case Rep Cardiol. 2025;2025:5505094', '10.1155/cric/5505094', BY4, ['young-1', 'young-2', 'young-after']],
+  9553694: ['Diop AM, et al', 'Ischemic stroke and ruptured mycotic aneurysm, two complications of infective endocarditis in one patient', 'Case Rep Neurol Med. 2022;2022:1-3', '10.1155/2022/6275537', BY4, ['oralis-dwi-top', 'oralis-dwi-mid', 'oralis-ct-first', 'oralis-ct-later', 'oralis-angio']],
+  6679706: ['Iqbal I, et al', 'A case of fibroelastoma with widespread embolism to the brain, kidney, and spleen', 'Cureus. 2019;11:e4798', '10.7759/cureus.4798', BY3, ['fibro-dwi', 'fibro-tee', 'fibro-spleen', 'fibro-micro']],
+  12335057: ['Patel AD, et al', 'Mycotic cerebral aneurysm secondary to Streptococcus parasanguinis infective endocarditis: a case report', 'J Med Case Rep. 2025;19:399', '10.1186/s13256-025-05475-w', BY4, ['camper-ct', 'camper-cta', 'camper-dsa', 'camper-tee', 'camper-jet']],
+  12539496: ['Nakamura K, et al', 'Recurrent cancer-associated nonbacterial endocarditis presenting with systemic embolic complications', 'JACC Case Rep. 2025;30:105161', '10.1016/j.jaccas.2025.105161', BY4, ['ovary-dwi-top', 'ovary-dwi-low', 'ovary-spleen', 'ovary-kidney', 'ovary-mass', 'ovary-aortic', 'ovary-mitral']],
+  9423763: ['Amorim A, et al', 'Infective endocarditis: an embolic case', 'Cureus. 2022;14:e27489', '10.7759/cureus.27489', BY3, ['staph-ct', 'staph-dwi', 'staph-swi']],
+  10640721: ['Gorantla A, et al', 'Embolic phenomena of libman-sacks endocarditis and antiphospholipid syndrome', 'Cureus. 2023;15:e46957', '10.7759/cureus.46957', BY3, ['lupus-stack', 'lupus-cta', 'lupus-tee']],
+  11465605: ['Singh D, et al', 'Infective endocarditis presenting as intracranial hemorrhage: a case report', 'Cureus. 2024;16:e69082', '10.7759/cureus.69082', BY4, ['both-ct-bleed', 'both-ct-infarct', 'both-dwi', 'both-dsa-cut', 'both-dsa-new']],
+  8714346: ['Ogbebor O, et al', 'Bartonella endocarditis presenting as recurrent cerebral mycotic aneurysm', 'Cureus. 2021;13:e19969', '10.7759/cureus.19969', BY3, ['cat-dsa-1', 'cat-dsa-2', 'cat-dsa-3', 'cat-surgery']],
+  8625368: ['Hashimoto T, et al', 'Nonbacterial thrombotic endocarditis associated with acute promyelocytic leukemia: an autopsy case report', 'Medicina (Kaunas). 2021;57:1264', '10.3390/medicina57111264', BY4, ['apl-dwi', 'apl-dsa', 'apl-dsa-open', 'apl-cells', 'apl-valve']],
+  5423006: ['Kim JS, et al', 'Complicated infective endocarditis: a case series', 'J Med Case Rep. 2017;11:128', '10.1186/s13256-017-1274-7', BY4, ['veg-bio']],
+  10564872: ['Kim S, et al', 'Detection rate of brain MR and MR angiography for neuroimaging abnormality in patients with newly diagnosed left-sided infective endocarditis', 'Sci Rep. 2023;13:17070', '10.1038/s41598-023-44253-w', BY4, ['mb-t2', 'mb-mra', 'mb-ct', 'mb-cta']],
+  13097575: ['Schuermann H, et al', 'Three-territory sign in infective endocarditis and concomitant stroke', 'Neurol Res Pract. 2026;8:28', '10.1186/s42466-026-00493-5', BY4, ['ie-dwi', 'ie-dwi-low']],
+  11273749: ['Al Chalaby S, et al', 'Nonbacterial thrombotic endocarditis: presentation, pathophysiology, diagnosis and management', 'Rev Cardiovasc Med. 2022;23:137', '10.31083/j.rcm2304137', BY4, ['nbte-dwi']],
+  10184876: ['Casey B, et al', 'Blood culture-negative endocarditis secondary to skin popping', 'Cureus. 2023;15:e37617', '10.7759/cureus.37617', BY3, ['skin-janeway', 'skin-osler', 'skin-splinter']],
+  7058387: ['Kousa O, et al', 'A transesophageal echocardiogram finding: from infection to malignancy', 'Cureus. 2020;12:e6886', '10.7759/cureus.6886', BY3, ['cons', 'cons-ct', 'cons-xray']],
+  13373205: ['Frydas A, et al', 'Acute ischemic stroke, active malignancy and non-bacterial thrombotic endocarditis: an exploratory prospective observational study', 'Sci Rep. 2026;16:22272', '10.1038/s41598-026-61415-8', BY4, ['regress']]
+};
+/* short name, full reference, DOI */
+export const REFS = {
+  esc: ['ESC, 2023', 'Delgado V, et al. 2023 ESC guidelines for the management of endocarditis. Eur Heart J. 2023;44:3948-4042.', '10.1093/eurheartj/ehad193'],
+  acc: ['ACC/AHA, 2020', 'Otto CM, et al. 2020 ACC/AHA guideline for the management of patients with valvular heart disease. Circulation. 2021;143:e72-e227.', '10.1161/CIR.0000000000000923'],
+  aha: ['AHA/ASA, 2021', 'Kleindorfer DO, et al. 2021 guideline for the prevention of stroke in patients with stroke and transient ischemic attack: a guideline from the American Heart Association/American Stroke Association. Stroke. 2021;52:e364-e467.', '10.1161/STR.0000000000000375'],
+  dwi: ['Singhal et al., 2002', 'Singhal AB, et al. Acute ischemic stroke patterns in infective and nonbacterial thrombotic endocarditis: a diffusion-weighted magnetic resonance imaging study. Stroke. 2002;33:1267-1273.', '10.1161/01.STR.0000015029.91577.36'],
+  oak: ['Oakley et al., 2025', 'Oakley CI, et al. Topography of ischemic strokes in cancer-associated non-bacterial thrombotic endocarditis: a single-institution descriptive case series. J Stroke Cerebrovasc Dis. 2025;34:108171.', '10.1016/j.jstrokecerebrovasdis.2024.108171'],
+  sign: ['Schuermann et al., 2026', 'Schuermann H, et al. Three-territory sign in infective endocarditis and concomitant stroke. Neurol Res Pract. 2026;8:28.', '10.1186/s42466-026-00493-5'],
+  mri: ['Kim et al., 2023', 'Kim S, et al. Detection rate of brain MR and MR angiography for neuroimaging abnormality in patients with newly diagnosed left-sided infective endocarditis. Sci Rep. 2023;13:17070.', '10.1038/s41598-023-44253-w'],
+  nbte: ['Al Chalaby et al., 2022', 'Al Chalaby S, et al. Nonbacterial thrombotic endocarditis: presentation, pathophysiology, diagnosis and management. Rev Cardiovasc Med. 2022;23:137.', '10.31083/j.rcm2304137'],
+  ais: ['AHA/ASA, 2026', 'Prabhakaran S, et al. 2026 guideline for the early management of patients with acute ischemic stroke: a guideline from the American Heart Association/American Stroke Association. Stroke. 2026;57:e316-e436.', '10.1161/STR.0000000000000513'],
+  bcne: ['AHA, 2025', 'DeSimone DC, et al. Blood culture-negative endocarditis: a scientific statement from the American Heart Association. J Am Heart Assoc. 2025;14:e040218.', '10.1161/JAHA.124.040218'],
+  duke: ['Duke-ISCVID, 2023', 'Fowler VG, et al. The 2023 Duke-International Society for Cardiovascular Infectious Diseases criteria for infective endocarditis: updating the modified Duke criteria. Clin Infect Dis. 2023;77:518-526.', '10.1093/cid/ciad271'],
+  white: ['White et al., 2001', 'White PM, et al. Intracranial aneurysms: CT angiography and MR angiography for detection. Prospective blinded comparison in a large patient cohort. Radiology. 2001;219:739-749.', '10.1148/radiology.219.3.r01ma16739'],
+  ease: ['EASE, 2012', 'Kang DH, et al. Early surgery versus conventional treatment for infective endocarditis. N Engl J Med. 2012;366:2466-2473.', '10.1056/NEJMoa1112843'],
+  traps: ['TRAPS, 2018', 'Pengo V, et al. Rivaroxaban vs warfarin in high-risk patients with antiphospholipid syndrome. Blood. 2018;132:1365-1371.', '10.1182/blood-2018-04-848333'],
+  astro: ['ASTRO-APS, 2022', 'Woller SC, et al. Apixaban compared with warfarin to prevent thrombosis in thrombotic antiphospholipid syndrome: a randomized trial. Blood Adv. 2022;6:1661-1670.', '10.1182/bloodadvances.2021005808'],
+  tran: ['Tran et al., 2025', 'Tran D, et al. Assessing the efficacy of direct oral anticoagulants in nonbacterial thrombotic endocarditis patients. Am J Med. 2025;138:1569-1574.e1.', '10.1016/j.amjmed.2025.05.025'],
+  apl: ['European LeukemiaNet, 2019', 'Sanz MA, et al. Management of acute promyelocytic leukemia: updated recommendations from an expert panel of the European LeukemiaNet. Blood. 2019;133:1630-1643.', '10.1182/blood-2019-01-894980'],
+  frydas: ['Frydas et al., 2026', 'Frydas A, et al. Acute ischemic stroke, active malignancy and non-bacterial thrombotic endocarditis: an exploratory prospective observational study. Sci Rep. 2026;16:22272.', '10.1038/s41598-026-61415-8']
+};

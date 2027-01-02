@@ -1,0 +1,19 @@
+// The debrief of each case. most: the finding that mattered most. other: what else it could have been.
+export const DEBRIEFS = {
+  'patient-1': { most: 'The artery above the plaque. It is smaller than on the other side, which tells near-occlusion from an ordinary tight stenosis.', other: 'Conventional severe stenosis, if you look only at the narrowest point.' },
+  'patient-2': { most: 'The delayed CT. Contrast creeps upward late, so the block is higher up and not at the bifurcation.', other: 'An occlusion from plaque in the neck. There is no plaque here, and the contrast fades out far above the bifurcation.' },
+  'patient-3': { most: 'The artery above the plaque. It is as wide as on the other side, so this is not a near-occlusion.', other: 'Near-occlusion. The artery above the plaque would then be smaller than on the other side.' },
+  'patient-4': { most: 'The thread of contrast that runs up to the skull. It is easy to miss, and it means that the artery is not closed.', other: 'Occlusion. The slow flow setting on ultrasound and the late images help to tell them apart.' },
+  'patient-5': { most: 'The delayed CT. The artery above the plaque stays empty, so late arrival does not explain the gap.', other: 'Near-occlusion with full collapse. A thread of contrast would then run up to the skull.' },
+  'patient-6': { most: 'The clean bifurcation. The narrow part starts above it, inside a widened artery.', other: 'A stenosis from plaque. That would sit at the bifurcation, and neck pain at 41 fits a dissection better.' },
+  'patient-7': { most: 'Measuring the artery above the plaque. The fast flow on ultrasound shows that the plaque is tight, not that the artery beyond it has shrunk.', other: 'Conventional severe stenosis, if you rely on the ultrasound alone.' },
+  'patient-8': { most: 'The narrow bony canal. It suggests that the artery has been small since birth.', other: 'Near-occlusion. That needs a very tight plaque below the thin part, and there is no plaque here.' },
+  'patient-9': { most: 'The delayed CT. It tells a closed artery from late arrival, and here the artery stays empty.', other: 'Pseudo-occlusion from a clot higher up, which is worth a thought in any sudden stroke. The plaque near the bifurcation argues against it.' },
+  'patient-10': { most: 'The bifurcation. It has no plaque, so look for the block higher up.', other: 'Dissection, which also spares the bifurcation. It would show a long thin channel inside a widened artery.' },
+  'patient-11': { most: 'Comparing the two sides. The plaque is very tight, yet the artery above it has kept its width.', other: 'Near-occlusion. The tight plaque suggests it, and the measurement argues against it.' },
+  'patient-12': { most: 'The thread of contrast above the plaque. Even a thin line shows that the artery is still open.', other: 'Occlusion. With so thin a channel, a quick look would call the artery closed.' },
+  'patient-13': { most: 'Following the artery past the first block. A second one lies in the left middle cerebral artery.', other: 'Occlusion in the neck and nothing else, if you stop at the plaque.' },
+  'patient-14': { most: 'The external carotid. Both internal carotids are small, so comparing left with right does not help.', other: 'Internal carotids that have been small since birth. The very tight plaque below each one argues against it.' },
+  'patient-15': { most: 'The width of the right carotid. With the left one closed it should carry more blood, and yet it is small.', other: 'Conventional severe stenosis on the right. There is no healthy side to compare with, so the small artery is easy to miss.' },
+  'patient-16': { most: 'What was not done. Without a delayed scan or an angiogram, these tests cannot settle it.', other: 'A true occlusion or a pseudo-occlusion. The plaque favors the first, and the contrast that passes it favors the second.' },
+};

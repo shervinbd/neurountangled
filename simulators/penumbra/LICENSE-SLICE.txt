@@ -1,0 +1,18 @@
+The brain slice in slice.js comes from two sources.
+
+The picture (the part "g") is one axial slice of a T1 MRI of a healthy volunteer from the
+MPI-Leipzig Mind-Brain-Body dataset, OpenNeuro ds000221, https://doi.org/10.18112/openneuro.ds000221.v1.0.0,
+released under CC0 1.0 (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+Changes: one slice taken at the level of the basal ganglia, cropped and mirrored for display.
+
+The territory map (the part "z") is adapted from:
+Digital 3D Brain MRI Arterial Territories Atlas, (c) 2021 Johns Hopkins University. Liu CF, Hsu J, Xu X, et al.
+Sci Data 2023;10:74, https://doi.org/10.1038/s41597-022-01923-0, https://github.com/Chin-Fu-Liu/Arterial_Atlas
+License: Creative Commons Attribution-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-sa/4.0/
+Changes: warped to the brain above and divided among smaller arteries (in the Vascular territories in 3D simulator),
+then one slice taken and grouped into five territories: anterior cerebral, middle cerebral superior division,
+middle cerebral inferior division, perforators, and posterior cerebral. Gaps filled from the nearest labeled point.
+This adapted map is shared under the same license, CC BY-SA 4.0.
+
+The tissue classes (the part "t") were made for this simulator from the brightness of the picture and the
+position of each point, and are under CC BY 4.0 with the rest of the content.

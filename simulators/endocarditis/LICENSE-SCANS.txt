@@ -1,0 +1,47 @@
+Files in img/ and clips/ are adapted from figures and videos in open-access articles (PubMed Central). Each stays under the license of its article.
+Changes to all: cropped, some machine text and panel letters blacked out, some dark scans made brighter, clips shortened, resized, saved as WebP (clips as sheets of frames). No finding was added or altered. Arrows, circles and stars were drawn by the authors of the articles.
+
+- veg-bio
+  Kim JS, Kang MK, Cho AJ, et al. Complicated infective endocarditis: a case series. J Med Case Rep 2017;11:128. https://doi.org/10.1186/s13256-017-1274-7 (PMC5423006). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- fibro-dwi, fibro-tee, fibro-spleen, fibro-micro
+  Iqbal I, Ullah W, Khan MAA, et al. A case of fibroelastoma with widespread embolism to the brain, kidney, and spleen. Cureus 2019;11:e4798. https://doi.org/10.7759/cureus.4798 (PMC6679706). CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- cons, cons-ct, cons-xray
+  Kousa O, Baskaran J, Ahmad A, et al. A transesophageal echocardiogram finding: from infection to malignancy. Cureus 2020;12:e6886. https://doi.org/10.7759/cureus.6886 (PMC7058387). CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- apl-dwi, apl-dsa, apl-dsa-open, apl-cells, apl-valve
+  Hashimoto T, Aoki T, Kawabata Y, et al. Nonbacterial thrombotic endocarditis associated with acute promyelocytic leukemia: an autopsy case report. Medicina (Kaunas) 2021;57:1264. https://doi.org/10.3390/medicina57111264 (PMC8625368). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- cat-dsa-1, cat-dsa-2, cat-dsa-3, cat-surgery
+  Ogbebor O, Pawate V, Woo J, et al. Bartonella endocarditis presenting as recurrent cerebral mycotic aneurysm. Cureus 2021;13:e19969. https://doi.org/10.7759/cureus.19969 (PMC8714346). CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- staph-ct, staph-dwi, staph-swi
+  Amorim A, Santos A, Trevas S. Infective endocarditis: an embolic case. Cureus 2022;14:e27489. https://doi.org/10.7759/cureus.27489 (PMC9423763). CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- oralis-dwi-top, oralis-dwi-mid, oralis-ct-first, oralis-ct-later, oralis-angio
+  Diop AM, Mbodj AB, Fall SAA, Niang I. Ischemic stroke and ruptured mycotic aneurysm, two complications of infective endocarditis in one patient. Case Rep Neurol Med 2022;2022:6275537. https://doi.org/10.1155/2022/6275537 (PMC9553694). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- skin-janeway, skin-osler, skin-splinter
+  Casey B III, Daniels A, Chapa-Rodriguez A, et al. Blood culture-negative endocarditis secondary to skin popping. Cureus 2023;15:e37617. https://doi.org/10.7759/cureus.37617 (PMC10184876). CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- mb-t2, mb-mra, mb-ct, mb-cta
+  Kim S, Suh CH, Kim TO, et al. Detection rate of brain MR and MR angiography for neuroimaging abnormality in patients with newly diagnosed left-sided infective endocarditis. Sci Rep 2023;13:17070. https://doi.org/10.1038/s41598-023-44253-w (PMC10564872). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- lupus-stack, lupus-cta, lupus-tee
+  Gorantla A, Schaible M, Sivakumar SS, et al. Embolic phenomena of Libman-Sacks endocarditis and antiphospholipid syndrome. Cureus 2023;15:e46957. https://doi.org/10.7759/cureus.46957 (PMC10640721). CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- nbte-dwi
+  Al Chalaby S, Makhija RR, Sharma AN, et al. Nonbacterial thrombotic endocarditis: presentation, pathophysiology, diagnosis and management. Rev Cardiovasc Med 2022;23:137. https://doi.org/10.31083/j.rcm2304137 (PMC11273749). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- both-ct-bleed, both-ct-infarct, both-dwi, both-dsa-cut, both-dsa-new
+  Singh D, Pastrana F, Polhemus L, et al. Infective endocarditis presenting as intracranial hemorrhage: a case report. Cureus 2024;16:e69082. https://doi.org/10.7759/cureus.69082 (PMC11465605). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- lung-dwi-low, lung-dwi-top, lung-tee, lung-chest, lung-cells
+  Barbosa Mateus D, Jesus T. Embolic stroke unveiling lung cancer: a case of cancer-associated non-bacterial thrombotic endocarditis. Cureus 2025;17:e78339. https://doi.org/10.7759/cureus.78339 (PMC11874883). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- clot-angio, clot-angio-open, clot-tee
+  Baptista M, Tavares de Almeida P, Abreu G, et al. Stroke, fever, and clot microbiology analysis: a case report. Cureus 2025;17:e84782. https://doi.org/10.7759/cureus.84782 (PMC12187033). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- camper-ct, camper-cta, camper-dsa, camper-tee, camper-jet
+  Patel AD, Brooks CA, Gan P. Mycotic cerebral aneurysm secondary to Streptococcus parasanguinis infective endocarditis: a case report. J Med Case Rep 2025;19:399. https://doi.org/10.1186/s13256-025-05475-w (PMC12335057). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- ovary-dwi-top, ovary-dwi-low, ovary-spleen, ovary-kidney, ovary-mass, ovary-aortic, ovary-mitral
+  Nakamura K, Yamashita Y, Koyama S, et al. Recurrent cancer-associated nonbacterial endocarditis presenting with systemic embolic complications. JACC Case Rep 2025;30:105161. https://doi.org/10.1016/j.jaccas.2025.105161 (PMC12539496). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- young-1, young-2, young-after
+  Satish V, Maliha M, Rosenbaum S, et al. Multidisciplinary approach in Libman–Sacks endocarditis. Case Rep Cardiol 2025;2025:5505094. https://doi.org/10.1155/cric/5505094 (PMC12657074). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- ie-dwi, ie-dwi-low
+  Schuermann H, von Rennenberg R, Riegler C, et al. Three-territory sign in infective endocarditis and concomitant stroke. Neurol Res Pract 2026;8:28. https://doi.org/10.1186/s42466-026-00493-5 (PMC13097575). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- regress
+  Frydas A, Akay EM, Ran H, et al. Acute ischemic stroke, active malignancy and non-bacterial thrombotic endocarditis: an exploratory prospective observational study. Sci Rep 2026;16:22272. https://doi.org/10.1038/s41598-026-61415-8 (PMC13373205). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+- img/brain.webp
+  One healthy volunteer from the MPI-Leipzig Mind-Brain-Body dataset, OpenNeuro ds000221, https://doi.org/10.18112/openneuro.ds000221.v1.0.0. CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+  Changes: three slices, skull removed, brightness changed to resemble diffusion and blood-sensitive MRI. The infarcts and microbleeds shown on it are drawn by the page.
+
+img/heart.webp is not a photograph. It was painted by build/heart.py for this simulator and is under CC BY 4.0 like the other drawings.

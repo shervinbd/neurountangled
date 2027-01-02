@@ -1,0 +1,30 @@
+{
+"size": 6408440,
+"files": {
+"app.js": "70c6f708b72f",
+"body.json": "b2445a260bab",
+"body3d.js": "ef3bbc43b365",
+"bodyskin.jpg": "71c7370ff72e",
+"brain.js": "37d20f7411ff",
+"brain.json": "2c339bdc40c7",
+"cases.js": "b5b26aca16f0",
+"cloth.webp": "b1a8e001b34a",
+"eyebrow012.webp": "8d636efd544d",
+"face.json": "f023279a6cb0",
+"face3d.js": "70d3b6892eda",
+"hair-short02.webp": "d10570d9ed85",
+"hair-short04.webp": "b9b3301aed65",
+"ict-facekit-license.txt": "b20a78d8fc51",
+"index.html": "bdebb14ebe11",
+"license-content.txt": "d557539df68e",
+"license.txt": "b688df5dbf87",
+"logic.js": "e33dac8de385",
+"look.json": "82d175393c84",
+"makehuman-assets-license.txt": "8d3c4269edd9",
+"pores.webp": "592688c13467",
+"skin.jpg": "327140f94f32",
+"stage.js": "a1bf7990435e",
+"style.css": "5c840aa5dd54",
+"three.min.js": "9274bbcec8d9"
+}
+}

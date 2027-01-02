@@ -1,0 +1,72 @@
+/* Lessons. view: clips or rhythm strips to show, as [button, note, clip name] or [button, note, recording, strip number]. table: first row is the header. */
+export const LESSONS = [
+  {
+    part: 'The question', t: 'Found is not the same as caused', view: [['Clot in the heart', 'A clot drifting in the left atrium. It is a strong source, but it still needs a stroke that fits.', 'la-thrombus-2'], ['Threads on a valve', 'Lambl’s excrescences in 3D. Many healthy people have them, and a link to stroke is unproven.', 'lambl-3d']],
+    p: ['Echo and rhythm monitoring often find something in a person with a stroke. The hard part is deciding whether it caused this stroke.', 'Ask the same three questions each time.'],
+    list: ['Is it a strong source? Some findings carry a high stroke risk. Others are common in healthy people.', 'Does the stroke fit? Look at the shape, the territory and the timing.', 'Is there a better rival? A narrowed carotid or small vessel disease may explain more.'],
+    end: ['Then give one of three answers: likely the cause, cannot tell yet, or probably incidental.'], tip: 'Decide about treatment separately. An incidental clot in the heart is still an emergency.', ref: ['esus', 'lambl1', 'lambl2'],
+  },
+  {
+    part: 'The question', t: 'Strong and weak sources', view: [['Strong', 'A soft clot on a mechanical mitral valve, seen from the left atrium.', 'mech-clot-3d'], ['Weak', 'The septum bulges back and forth. This is an atrial septal aneurysm. The round mass below it is a clot on a catheter in this person’s right atrium.', 'asa']],
+    p: ['This list is a starting point. A weak source can be the cause in the right person, and a strong one can be a bystander.'],
+    table: [['Usually strong', 'Weak or uncertain'], ['Atrial fibrillation', 'Early atrial beats, large left atrium'], ['Clot in the left atrium or ventricle', 'Left ventricle that pumps weakly, without a clot'], ['Endocarditis, infected or sterile', 'Lambl’s excrescences'], ['Mechanical valve', 'Tissue valve that works well'], ['Clot caught in a PFO', 'PFO with a small shunt'], ['Papillary fibroelastoma, if mobile and nothing else is found', 'Mitral annular calcification'], ['Arch plaque of 4 mm or more', 'Arch plaque under 4 mm']],
+    tip: 'When the source is weak, the rest of the case has to be strong: a young person, a cortical infarct and a complete search with no rival.', ref: ['guide'],
+  },
+  {
+    part: 'The question', t: 'What the infarct tells you',
+    view: [['Flow through the arch', 'A thick plaque in the aortic arch in 3D, from the side on the left and from above on the right. Emboli from here can reach both sides of the brain.', 'arch-3d']],
+    p: ['The scan comes first. It tells you how likely any embolic source is. A pattern is a clue, not proof. Most small deep infarcts come from small vessel disease, but not all.'],
+    table: [['Pattern', 'Points to'], ['Cortical wedge or blocked branch', 'An embolus from the heart, aorta or a neck artery'], ['Fresh infarcts in several territories', 'The heart, the aorta or a blood disorder'], ['Several infarcts downstream of one artery', 'That artery'], ['One small deep infarct', 'Small vessel disease'], ['String of infarcts in a border zone', 'A tight artery upstream']],
+    end: ['Do not say “undetermined source” too early. First complete the basic search: brain imaging that shows an infarct that is not lacunar, images of the arteries in the neck and inside the skull, a 12-lead ECG and extended rhythm monitoring, echo, and blood tests that include lipids and HbA1c.', 'An embolic stroke of undetermined source then has four features: the infarct is not lacunar, no artery feeding it is narrowed by 50% or more, there is no major heart source, and there is no other specific cause such as dissection.', 'Practice reading infarct patterns in Find the stroke cause.'], link: ['Open Find the stroke cause', '../stroke-cause/'], ref: ['guide', 'esus'],
+  },
+  {
+    part: 'Rhythm', t: 'Atrial fibrillation on a strip', view: [['AF', 'No P waves, a restless baseline and no pattern to the beats.', '118', 20], ['Sinus rhythm', 'The same person later that day. A P wave comes before each beat, and the beats are even.', '118', 100]],
+    p: ['Look at two things: the space between beats, and the baseline just before each beat.'],
+    list: ['In AF the spacing never repeats. Early beats alone leave a regular rhythm underneath.', 'In AF there are no P waves.', 'AF that fills a whole 12-lead ECG makes the diagnosis. On longer recordings, 30 seconds is the usual cutoff, but the 2024 ESC guideline says the shortest run that matters is not clear. Stroke risk does not start at 30 seconds.'],
+    tip: 'On a 24-hour trend, AF shows as a thick, scattered band with a sharp start and end. Always open the strip to prove it.', ref: ['escaf'],
+  },
+  {
+    part: 'Rhythm', t: 'How much AF is enough?', view: [['AF, 26 minutes in all', 'A strip from a short run.', '38', 2], ['Same person, later', 'Slow sinus rhythm.', '38', 60]],
+    p: ['The longer you look, the more AF you find. So a short run means less than a long one, and a run found by an implanted device means less than AF on a routine ECG.'],
+    table: [['Study', 'What it showed'], ['CRYSTAL AF, cryptogenic stroke', 'AF within a year in 12% with an implanted recorder and 2% with usual care'], ['STROKE AF, large or small vessel stroke', 'AF within a year in 12% and 2%, although another cause was known'], ['ARTESiA, device AF of 6 minutes to 24 hours', 'Apixaban lowered stroke or embolism from 1.24% to 0.78% a year, with more major bleeding'], ['ARTESiA, people with a past stroke or TIA', 'About 7 fewer strokes or emboli per 100 people over 3.5 years, and about 3 more major bleeds'], ['NOAH-AFNET 6, device episodes over 6 minutes', 'Edoxaban did not clearly prevent events, and bleeding or death was more common'], ['NOAH-AFNET 6, people with a past stroke or TIA', 'Only 253 people. Stroke, embolism or cardiovascular death was similar, 5.7% and 6.3% a year, with 8 major bleeds on edoxaban and 2 without']],
+    end: ['A device alert is not a diagnosis. Someone has to look at the stored signal, because noise and other rhythms can set it off. Whether to treat a short device episode is decided person by person.'], tip: 'Report how long the longest run was, how it was found and when, not only that AF is present.', ref: ['crystal', 'strokeaf', 'artesia', 'artesia2', 'noah', 'noah2', 'afdas'],
+  },
+  {
+    part: 'Rhythm', t: 'Atrial cardiopathy', view: [['Brief irregular run', 'A run that starts and stops by itself. It lasts 13 seconds in all, so it is not called AF.', '05', 53], ['Between runs', 'Regular beats a few minutes later.', '05', 60]],
+    p: ['A diseased atrium may form clots before AF ever appears. Signs are a large left atrium, many early atrial beats, brief irregular runs and raised NT-proBNP.', 'The idea makes sense, but treatment based on it has not worked so far. In ARCADIA, people with a cryptogenic stroke and signs of atrial cardiopathy had 4.4% recurrent strokes a year with apixaban and 4.4% with aspirin.'],
+    tip: 'Use these signs as a reason to monitor for longer, not as a reason to anticoagulate.', ref: ['arcadia'],
+  },
+  {
+    part: 'Heart chambers', t: 'The left atrial appendage', view: [['Clear', 'TEE. The appendage is the dark pocket to the right of center. It is empty down to its tip.', 'laa-clear'], ['Clot', 'TEE. A gray mass of 12 × 8 mm sits in the dark pocket low on the right. This clip is short and grainy.', 'laa-thrombus']],
+    p: ['Most clots in nonvalvular AF form in this small pocket. Transthoracic echo rarely shows it, so TEE or cardiac CT is needed.', 'Muscle ridges in the pocket can look like small clots, and a flat 2D picture cannot always tell them apart. A 3D view shows the ridges and what surrounds them, so it leaves fewer cases in doubt.'],
+    tip: 'An empty appendage does not clear a person with AF. The clot may already have left.', ref: ['laa1', 'laa2', 'laa3'],
+  },
+  {
+    part: 'Heart chambers', t: 'Clots in the left ventricle', view: [['With contrast', 'Transthoracic echo with contrast. Blood is bright. The dark shape in the middle near the top is a clot.', 'lv-contrast']],
+    p: ['These clots form where the wall does not move, most often at the tip after an anterior heart attack. They also form in weak hearts from other causes.', 'A plain study can miss them, because the tip lies close to the probe. Transthoracic echo with contrast and cardiac MRI are preferred, and MRI finds the most. TEE is usually less useful here, because it shows the tip poorly.', 'A weak heart with no clot on good imaging is a harder question. The 2026 AHA statement covers an ejection fraction of 40% or less, or a wall that moves poorly. In parts of two trials of unexplained stroke, a DOAC was linked to fewer new strokes than aspirin in these people, but no trial was built to test this and other studies disagree.', 'Consider it only when nothing else explains the stroke. Decide with the person and cardiology, and weigh bleeding. If an anticoagulant is chosen, the statement prefers apixaban or rivaroxaban at the AF dose. If not, give an antiplatelet drug. Long rhythm monitoring may also find AF. Treating the heart failure itself, with cardiology, is part of the plan.', 'All of this is about preventing another stroke. For people with a weak heart and sinus rhythm who have never had one, AHA/ASA guidelines advise against an anticoagulant for this purpose.'],
+    list: ['Mobile clots or clots that stick out are more worrying than flat ones. New flat clots still need treatment.', 'False tendons and thick muscle can look like clots. A clot sits on a wall that moves poorly.'],
+    tip: 'After a stroke with a left ventricular clot, the 2021 guideline recommends warfarin for at least 3 months. A 2022 AHA statement calls DOACs a reasonable alternative. Repeat the imaging at 3 months before deciding to stop.', ref: ['lv', 'rivawar', 'lvd', 'guide'],
+  },
+  {
+    part: 'Septum and bubbles', t: 'Read a bubble study', view: [['No shunt', 'The right atrium, at the bottom left, fills with bubbles. The left atrium above the bright septum stays black.', 'bubble-none'], ['Shunt', 'Bubbles break through the septum into the left atrium at the top.', 'bubble-pfo']],
+    p: ['Shaken saline goes into a vein. The lungs normally filter the bubbles out, so none should reach the left side.'],
+    list: ['Did the right atrium fill completely, right up to the septum? If not, the test does not count.', 'Was there a good Valsalva? Sedation during TEE makes this harder.', 'Did bubbles reach the left side?', 'Where did they enter: through the septum, or from the lung veins?', 'When? Within about three beats suggests a PFO. Later suggests the lungs. Large lung fistulas break this rule.'],
+    tip: 'If a study is negative but you still suspect a shunt, repeat it. Injecting into a leg vein sends the bubbles straight at the septum. This is how the negative study here was done.', ref: ['pavm'],
+  },
+  {
+    part: 'Septum and bubbles', t: 'PFO and septal aneurysm', view: [['Septal aneurysm', 'The thin septum near the top swings back and forth. The round mass below it is a catheter clot in the right atrium of this person.', 'asa'], ['Second view', 'The same septum bulging toward the left atrium.', 'asa-2']],
+    p: ['About one in four adults has a PFO, so a PFO alone proves little. An atrial septal aneurysm is a loose septum that swings widely.', 'In people whose stroke was linked to a PFO, an aneurysm raised the risk of another stroke about threefold. A large shunt alone did not clearly do so.'],
+    end: ['The RoPE and PASCAL scores and the closure decision are taught in two other simulators, so they are not repeated here.'], link: ['Open the RoPE and PASCAL lessons', '../stroke-cause/'], link2: ['Open the prevention clinic', '../prevention-clinic/'], ref: ['asa', 'guide'],
+  },
+  {
+    part: 'Valves', t: 'Four things that hang on valves', view: [['Fibroelastoma', 'Two planes of the same aortic valve. A small round mass moves with one leaflet.', 'fibro-2'], ['Sterile vegetation', 'TEE of a mitral valve in a person with cancer. Small masses of 3 to 7 mm sit where the leaflets meet, in the center.', 'nbte-cancer'], ['Lambl’s excrescences', 'The aortic valve in 3D. Fine threads line the closing edge.', 'lambl-3d']],
+    p: ['The picture narrows the list. The rest of the person makes the diagnosis.'],
+    table: [['Finding', 'Looks like', 'Look for'], ['Infective endocarditis', 'Shaggy mobile mass, often a leaking or damaged valve', 'Fever, blood cultures, inflammation, microbleeds'], ['Sterile endocarditis (NBTE)', 'Broad masses near the closing line, valve intact', 'Cancer, high D-dimer, lupus, antiphospholipid antibodies'], ['Papillary fibroelastoma', 'Round, frond-like, short stalk', 'Nothing else. The person feels well'], ['Lambl’s excrescence', 'Thin thread at the closing line', 'Usually a normal variant']],
+    tip: 'Whenever a mass on a valve could be infected, take at least three sets of blood cultures before antibiotics. Infection calls for antibiotics, and NBTE usually for an anticoagulant.', ref: ['nbte', 'esc', 'lambl1', 'lambl2'],
+  },
+  {
+    part: 'Valves', t: 'Mechanical and tissue valves', view: [['Stuck disc', 'X-ray film of a mechanical aortic valve behind the wire loops of the breastbone. Only one of the two thin lines moves.', 'mech-stuck'], ['After treatment', 'The same valve after a clot-dissolving drug. Both lines now swing.', 'mech-freed'], ['Normal', 'A mechanical mitral valve seen at an angle. Both discs open and close.', 'mech-ok-mitral']],
+    p: ['A mechanical valve needs warfarin for life. A stroke in a person with one raises three questions: what was the INR, do both discs move, and could it be infected?', 'Metal hides clots on echo. X-ray film or CT shows how the discs move, but a small clot can escape every test.', 'A tissue valve that works well is a weak source. It can become a strong one when a clot makes a leaflet thick and stiff.', 'The INR goal depends on the valve. It is usually 2.5 for a modern aortic valve without other clot risks. It is 3.0 for a mitral valve, and for an aortic valve with AF or a past embolus.'],
+    tip: 'Do not give a DOAC to a person with a mechanical valve. Strokes and clots were more common with dabigatran in RE-ALIGN and with apixaban in PROACT Xa.', ref: ['vhd', 'realign', 'proact', 'mvt', 'bvt', 'guide'],
+  },
+];

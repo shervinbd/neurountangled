@@ -1,0 +1,12 @@
+Files in scans/ are adapted from the Stroke Outcome Optimization Project (SOOP), Rorden C, Absher J, Newman-Norlund R,
+OpenNeuro ds004889, https://doi.org/10.18112/openneuro.ds004889.v1.1.2, released under CC0 1.0 (public domain).
+Changes: heads straightened, FLAIR aligned to DWI, brightness scaled, resliced and saved as images.
+
+Files in real/ are published figures, cropped where noted and converted to WebP:
+csah.webp: "MRI of arterial stroke mimics: a pictorial review", Insights Imaging 2018;9:815-831, Figure 14,
+https://doi.org/10.1007/s13244-018-0637-y, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Not changed.
+tga.webp: "Reflections of two parallel pathways between the hippocampus and neocortex in transient global amnesia",
+PLoS One 2013;8(6):e67447, Figure 1, https://doi.org/10.1371/journal.pone.0067447, CC BY 4.0. Part B only.
+dneg-first.webp and dneg-later.webp: Rathakrishnan R, Sharma VK, Chan BP. Cases J 2008;1:65, Figure 1,
+https://doi.org/10.1186/1757-1626-1-65, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). Parts B, D and E, enlarged,
+with the empty corners filled in black.

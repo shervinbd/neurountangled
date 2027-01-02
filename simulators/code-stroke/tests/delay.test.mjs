@@ -1,0 +1,6 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { CASES } from '../cases.js'; import { FIT, recover, change, range } from '../delay.js';
+test('every case has either a number or a reason for none', () => { for (const c of CASES) assert.ok(FIT[c.id] && (!!FIT[c.id].no !== !!FIT[c.id].m), c.id); for (const id of ['mild', 'wake', 'late', 'core', 'basilar', 'sugar', 'warfarin']) assert.ok(FIT[id].no); });
+test('the line agrees with the pooled trial results', () => { assert.ok(Math.abs(recover(2.33) - 32.9) < 1); const or = h => { const p = recover(h) / 100; return p / (1 - p) / (.231 / .769); }; assert.ok(Math.abs(or(1) - 1.88) < .02); assert.ok(Math.abs(or(3) - 1.49) < .02); assert.ok(Math.abs(or(6.33) - 1) < .01); });
+test('one hour of thrombectomy delay is the published figure', () => { const x = change('evt', 100, 160); [5.2, 2.1, 8.3].forEach((v, i) => assert.ok(Math.abs(x[i] - v) < 1e-9)); });
+test('the interval holds the estimate', () => { for (const m of ['evt', 'lytic']) for (const [a, b] of [[80, 95], [90, 150], [120, 260]]) { const [n, lo, hi] = change(m, a, b); assert.ok(lo < n && n < hi, `${m} ${a} ${b} ${n} ${lo} ${hi}`); assert.equal(typeof range([n, lo, hi]), 'string'); } });

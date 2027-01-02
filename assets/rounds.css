@@ -1,0 +1,9 @@
+/* The page rounds/: the simulator in a frame, and one line below it */
+html,body{height:100%}body{display:flex;flex-direction:column;position:fixed;inset:0;overflow:hidden}
+#view{flex:1;min-height:0;position:relative}#view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--deep)}#view .cover{position:absolute;inset:0;background:#1f0922b3;display:grid;place-items:center;font-weight:600;font-size:19px}
+#page{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}#view:not([hidden])~#page.over{position:absolute;inset:0;z-index:3;background:var(--plum)}[hidden]{display:none!important}
+#main{min-height:0;padding-bottom:100px}#main p{margin:0 0 14px}#main .soft{color:var(--soft)}#main .link-text{font-weight:700;font-size:19px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}#main .qr{max-width:230px;margin:26px 0 14px}#main .btn+.btn{margin-top:12px}#main h1{outline:0}
+#note{flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px max(14px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:var(--deep);border-top:2px solid var(--vessels);font-weight:600;font-size:16px;line-height:1.25;z-index:4}
+#note.teacher{background:var(--vessels);color:var(--deep)}#note p{margin:0;min-width:0}#note>div{display:flex;gap:8px;flex:none}
+#note button{font:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--vessels);color:var(--deep);cursor:pointer;touch-action:manipulation;white-space:nowrap}#note.teacher button{background:var(--deep);color:var(--ivory)}#note.teacher button.quiet{background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+#note :focus-visible{outline:3px solid var(--ivory);outline-offset:2px}#note.teacher :focus-visible{outline-color:#b3261e}

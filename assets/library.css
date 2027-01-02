@@ -1,0 +1,10 @@
+/* The page library/, where educators offer a case. Colors and type come from site.css and teach.css */
+main h1{margin-bottom:14px}.lead{font-size:20px;color:var(--soft);max-width:62ch}
+.share{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px clamp(28px,5vw,72px);align-items:start;margin-top:38px}
+.share form>p,.share fieldset,.pair{margin-bottom:22px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
+.share label,.share legend{display:block;font-weight:700;margin-bottom:6px;padding:0}.share small{display:block;font-size:15px;color:var(--soft);margin-bottom:8px}
+.share input:not([type=checkbox]),.share select,.share textarea{width:100%;min-height:50px;font:inherit;padding:10px 14px;background:var(--deep);color:var(--ivory);border:2px solid #8d6693;border-radius:12px}
+.share fieldset{border:0;padding:0;margin-inline:0}.share fieldset label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;font-weight:500;padding:9px 0;margin:0;cursor:pointer}.share [type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--vessels)}
+.hp{position:absolute;left:-9999px}#o-out{min-height:28px;margin:14px 0 0;font-weight:700;color:var(--vessels)}.share .fine{font-size:15px;color:var(--soft);margin:8px 0 0}
+.share aside h2{font-size:24px;margin-bottom:14px}.share ol{margin:0;padding-left:22px;display:grid;gap:12px;color:var(--soft)}.share ol b{color:var(--ivory)}.share .warn{color:var(--vessels);margin:18px 0 0}
+@media(max-width:860px){.share,.pair{grid-template-columns:minmax(0,1fr)}.share aside{position:static;max-height:none}}

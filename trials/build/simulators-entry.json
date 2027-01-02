@@ -1,0 +1,18 @@
+{
+ "simulator": {
+  "slug": "clinical-trials",
+  "title": "Stroke trials lab",
+  "summary": "Look up what the landmark stroke trials found, then run an invented trial and change its size and who gets in.",
+  "inside": "484 landmark trials, 17 practice questions",
+  "picture": "Two groups of 100 patients drawn as dots, colored by Rankin score",
+  "search": "Interactive lab on stroke clinical trials and research methods. Run a simulated trial, change its size and who gets in, and see how the result shifts. Practice reading modified Rankin scale charts, number needed to treat, noninferiority margins and early stopping rules with published stroke trials. Olive header, rows of dots colored by Rankin score. Searchable list of landmark stroke trials by topic and result.",
+  "page_title": "Stroke clinical trials: Rankin charts, NNT, noninferiority and early stopping",
+  "page_description": "Run a simulated stroke trial, change its size and who gets in, and practice reading Rankin charts, number needed to treat, noninferiority and early stopping.",
+  "track": {
+   "total": 17,
+   "of": "questions"
+  },
+  "url": "trials/"
+ },
+ "note": "The lab lives in /trials/ and is linked from the top bar as \"Stroke trials\", next to My progress. It belongs to no topic, so the six brain threads stay as they are."
+}

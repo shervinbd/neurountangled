@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Patient room for the live lecture | Neurountangled</title><meta name="robots" content="noindex">
+<!-- The 3D patient of "Stroke or mimic?" without the page around it. The lecture that holds this frame tells it whom to show and what to do. -->
+<base href="../simulators/stroke-or-mimic/"><link rel="stylesheet" href="../../assets/fonts.css?v=1">
+<style>
+html,body{margin:0;height:100%;background:#3b4242;overflow:hidden;font-family:Figtree,system-ui,sans-serif;color:#fff1dc}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+[hidden]{display:none!important}.lr{position:absolute;top:18px;font-weight:600;font-size:20px;background:#1f0922b8;padding:4px 14px;border-radius:20px}#r{left:18px}#l{right:18px}
+#say{position:absolute;left:0;right:0;bottom:26px;display:grid;gap:10px;justify-items:center;padding:0 5%;pointer-events:none}#say p{margin:0;max-width:34em;background:#1f0922e6;border-radius:18px;padding:12px 24px;font-size:clamp(20px,3.1vw,32px);line-height:1.3;text-wrap:balance}#say b{color:#ffb81f;font-weight:600;margin-right:.5em}#say .doc{font-size:clamp(17px,2.3vw,23px);background:#1f0922b8}
+#count{position:absolute;top:64px;right:22px;background:#1f0922e6;border-radius:18px;padding:8px 24px;font-size:76px;font-weight:700;line-height:1.05;text-align:center;font-variant-numeric:tabular-nums}#count small{display:block;font-size:20px;font-weight:500}
+#load{position:absolute;inset:0;display:grid;place-content:center;font-size:22px;background:#3b4242}
+</style></head><body><canvas id="gl" aria-label="Computer drawing of the patient. Drag to look around."></canvas><span class="lr" id="r"></span><span class="lr" id="l"></span><div id="count" hidden></div><div id="say" aria-live="polite"></div><div id="load" role="status">Bringing the patient in</div>
+<script src="three.min.js"></script><script src="face3d.js"></script><script src="body3d.js"></script><script src="stage.js"></script><script src="voice.js"></script><script src="voice-at.js"></script><script src="cases.js"></script><script src="../../assets/lecture/room.js"></script></body></html>

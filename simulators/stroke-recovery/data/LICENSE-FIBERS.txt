@@ -1,0 +1,6 @@
+tracts.json
+  Adapted from "Atlas of 80 bundles in MNI space", Garyfallidis E, et al., https://doi.org/10.6084/m9.figshare.7375883 (CC BY 4.0),
+  which was built on the HCP-842 atlas, Yeh FC, et al. NeuroImage 2018, https://doi.org/10.1016/j.neuroimage.2018.05.027 (CC BY-SA 4.0).
+  The atlas was made with data from the Human Connectome Project, WU-Minn Consortium.
+  Changes: a sample of 6,588 streamlines, simplified and moved onto this brain.
+  This file is under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. It is not covered by the MIT license or by CC BY 4.0.

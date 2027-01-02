@@ -1,0 +1,156 @@
+{
+ "part-0": {
+  "level": 0,
+  "lids": 1,
+  "gaze": 0.35,
+  "pupils": [
+   3.5,
+   3.5
+  ],
+  "weak": "right",
+  "old": false
+ },
+ "mca-0": {
+  "level": 0,
+  "lids": 1,
+  "gaze": 0.85,
+  "pupils": [
+   3.5,
+   3.5
+  ],
+  "weak": "right",
+  "old": false
+ },
+ "mca-1": {
+  "level": 1,
+  "lids": 0.72,
+  "gaze": 0.85,
+  "pupils": [
+   3.5,
+   3.5
+  ],
+  "weak": "right",
+  "old": false
+ },
+ "mca-2": {
+  "level": 2,
+  "lids": 0.25,
+  "gaze": 0.85,
+  "pupils": [
+   3.5,
+   4.38
+  ],
+  "weak": "right",
+  "old": false
+ },
+ "mca-3": {
+  "level": 3,
+  "lids": 0,
+  "gaze": 0.85,
+  "pupils": [
+   3.5,
+   6.48
+  ],
+  "weak": "right",
+  "old": false
+ },
+ "mca-3-both": {
+  "level": 3,
+  "lids": 0,
+  "gaze": 0.85,
+  "pupils": [
+   6.13,
+   6.65
+  ],
+  "weak": "right",
+  "old": false
+ },
+ "cbl-0": {
+  "level": 0,
+  "lids": 1,
+  "gaze": 0,
+  "pupils": [
+   3.5,
+   3.5
+  ],
+  "weak": "",
+  "old": false
+ },
+ "cbl-1": {
+  "level": 1,
+  "lids": 0.72,
+  "gaze": 0,
+  "pupils": [
+   3.5,
+   3.5
+  ],
+  "weak": "",
+  "old": false
+ },
+ "cbl-2": {
+  "level": 2,
+  "lids": 0.25,
+  "gaze": -0.35,
+  "pupils": [
+   1.93,
+   1.93
+  ],
+  "weak": "left",
+  "old": false
+ },
+ "cbl-3": {
+  "level": 3,
+  "lids": 0,
+  "gaze": -0.35,
+  "pupils": [
+   1.93,
+   1.93
+  ],
+  "weak": "left",
+  "old": false
+ },
+ "part-0-old": {
+  "level": 0,
+  "lids": 1,
+  "gaze": 0.35,
+  "pupils": [
+   3.5,
+   3.5
+  ],
+  "weak": "right",
+  "old": true
+ },
+ "mca-0-old": {
+  "level": 0,
+  "lids": 1,
+  "gaze": 0.85,
+  "pupils": [
+   3.5,
+   3.5
+  ],
+  "weak": "right",
+  "old": true
+ },
+ "cbl-0-old": {
+  "level": 0,
+  "lids": 1,
+  "gaze": 0,
+  "pupils": [
+   3.5,
+   3.5
+  ],
+  "weak": "",
+  "old": true
+ },
+ "cbl-1-old": {
+  "level": 1,
+  "lids": 0.72,
+  "gaze": 0,
+  "pupils": [
+   3.5,
+   3.5
+  ],
+  "weak": "",
+  "old": true
+ }
+}

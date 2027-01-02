@@ -1,0 +1,1421 @@
+{
+ "groups": [
+  {
+   "id": "exam",
+   "title": "Exam and localization",
+   "line": "Do the neurological exam, and work back to where the damage is.",
+   "also": ["stroke-or-mimic", "vascular-territories"]
+  },
+  {
+   "id": "vessels",
+   "title": "Arteries and blood flow",
+   "line": "What each artery feeds, and how arteries narrow, tear and close.",
+   "also": ["aneurysm-avm"]
+  },
+  {
+   "id": "scans",
+   "title": "Reading the scan",
+   "line": "CT, MRI and angiograms to scroll, measure and mark.",
+   "also": ["doppler", "carotid-occlusion"]
+  },
+  {
+   "id": "emergency",
+   "title": "Acute stroke and TIA",
+   "line": "Is it a stroke, how to treat it in time, and what to watch for next.",
+   "also": ["stroke-ct", "thrombectomy", "ich-first-day", "subarachnoid-hemorrhage"]
+  },
+  {
+   "id": "bleeding",
+   "title": "Bleeding and veins",
+   "line": "Brain hemorrhage, what causes it, and the veins.",
+   "also": ["hemorrhage-ct"]
+  },
+  {
+   "id": "cause",
+   "title": "Cause, prevention and recovery",
+   "line": "Why it happened, how to prevent the next one, and how the brain recovers.",
+   "also": ["small-vessel", "arterial-dissection", "intracranial-atherosclerosis", "vasculopathies"]
+  }
+ ],
+ "simulators": [
+  {
+   "slug": "nihss",
+   "sound": true,
+   "title": "NIHSS simulator",
+   "group": "exam",
+   "summary": "Examine a 3D patient, listen to the speech and score all 11 items (15 scores) of the NIH Stroke Scale.",
+   "inside": "40 scoring questions, 24 practice patients",
+   "picture": "3D patient lying in a hospital bed",
+   "search": "Interactive NIH Stroke Scale trainer. Examine a realistic 3D patient in a hospital bed, listen to his speech, score all 11 items (15 scores) of the scale and compare with the answer. Also has practice on one item at a time and a quiz on the scoring rules. White clinical score sheet beside a 3D examination room.",
+   "words": "stroke scale score neglect NIH scale facial droop weakness gaze",
+   "page_title": "NIHSS simulator: free NIH Stroke Scale practice",
+   "page_description": "Free NIHSS practice. Examine a 3D patient, listen to the speech, score all 11 items (15 scores) of the NIH Stroke Scale and compare your score with the answer.",
+   "track": {
+    "total": 24,
+    "of": "patients"
+   },
+   "level": "Beginner",
+   "minutes": 120,
+   "goals": ["Examine a patient and score all 11 items (15 scores) of the NIH Stroke Scale", "Apply the scoring rules when aphasia, a tube, an amputation or an old deficit gets in the way", "Tell a true finding from one that another deficit explains"],
+   "preview": {
+    "frames": 12,
+    "drag": "turn the patient"
+   }
+  },
+  {
+   "slug": "stroke-syndromes",
+   "sound": true,
+   "title": "Stroke syndromes",
+   "group": "exam",
+   "summary": "Pick a syndrome and see the infarct, the blocked artery and the signs on a 3D patient.",
+   "inside": "35 syndromes, 6 groups",
+   "picture": "See-through brainstem with a blocked vertebral artery and the infarct marked",
+   "search": "Interactive neurology atlas and patient simulator for classic stroke syndromes. Pick a syndrome to hear aphasia or dysarthria and see the infarct in a 3D brain and on MRI, the blocked artery, the cut pathways, and an animated patient with matching face, eye, limb, sensory, vision and speech signs. Teal imaging stage above white clinical notes. Also known as a stroke localization trainer or brainstem syndrome explorer.",
+   "words": "Wallenberg lateral medullary locked-in neglect hemianopia lacunar vertigo dizziness double vision diplopia nystagmus facial droop gaze ataxia watershed Broca Wernicke basilar",
+   "page_title": "Stroke syndromes simulator: signs, arteries and infarcts",
+   "page_description": "Learn stroke localization with 35 syndromes. See the infarct in a 3D brain and on MRI, the blocked artery, the cut pathways and a patient with the signs.",
+   "track": {
+    "total": 35,
+    "of": "syndromes"
+   },
+   "level": "Beginner",
+   "minutes": 70,
+   "goals": ["Match each group of signs to the infarct and the artery behind it", "See how injury to each nerve pathway produces weakness, numbness or clumsiness", "Compare the same tests in a healthy person and after a stroke"],
+   "preview": {
+    "frames": 12,
+    "drag": "turn the brain"
+   }
+  },
+  {
+   "slug": "lesion-first",
+   "title": "Start from the lesion",
+   "group": "exam",
+   "summary": "Mark an infarct on a healthy MRI and see the artery that feeds it, the signs and the likely causes.",
+   "inside": "19 example infarcts, 15 practice cases",
+   "picture": "Healthy brain MRI with an infarct marked in violet beside a see-through 3D brain with its arteries",
+   "search": "Interactive stroke localization in reverse. Mark one or more infarcts on a healthy MRI or on a 3D brain and see the structures, the artery and territory, the signs to expect and the likely causes in order. See what several infarcts have in common, change the infarct pattern and watch the causes move, or practice on 15 cases. MRI slices above a turning 3D brain with a plum header.",
+   "words": "localization localize territory mechanism etiology multifocal multiple infarcts embolic pattern watershed border zone lacune lacunar",
+   "page_title": "Stroke localization on MRI: from the infarct to signs and cause",
+   "page_description": "Mark an infarct on a healthy MRI and see the artery, the signs to expect and the likely causes. Compare infarct patterns and practice on 15 cases.",
+   "track": {
+    "total": 15,
+    "of": "cases"
+   },
+   "level": "Intermediate",
+   "minutes": 25,
+   "goals": [
+    "Work forward from an infarct on MRI to the signs, the artery and the side",
+    "Find the last artery that several infarcts share, or see that no single artery explains them",
+    "Rank the likely causes from the place and pattern of an infarct, and choose the next test"
+   ],
+   "preview": {
+    "frames": 10,
+    "drag": "mark infarcts"
+   }
+  },
+  {
+   "slug": "aphasia",
+   "sound": true,
+   "title": "Aphasia",
+   "group": "exam",
+   "summary": "Test fluency, understanding and repetition, and hear how each type of aphasia sounds.",
+   "inside": "8 types, 12 practice patients",
+   "picture": "3D brain with Broca’s area marked in purple",
+   "search": "Interactive simulator for telling apart the eight classic aphasia types. Learners flip fluency, understanding and repetition, hear voiced bedside examples with the speech errors marked, see the blocked artery and the damaged area on a 3D brain and MRI, place their own stroke, compare two types side by side and diagnose twelve practice patients. Links lead to videos of real people with aphasia. Bright yellow and black, with purple lesions. An aphasia localization trainer and quiz.",
+   "words": "Broca Wernicke language speech",
+   "page_title": "Aphasia simulator: Broca, Wernicke and the other types",
+   "page_description": "Hear how the eight classic types of aphasia sound at the bedside, see the damaged area on a 3D brain and MRI, and diagnose twelve practice patients.",
+   "track": {
+    "total": 12,
+    "of": "patients"
+   },
+   "level": "Beginner",
+   "minutes": 35,
+   "goals": ["Judge fluency, understanding, repetition and naming at the bedside", "Use those answers to name the type of aphasia", "Link each type to the part of the brain and the artery involved"],
+   "preview": {
+    "frames": 12,
+    "drag": "turn the brain"
+   }
+  },
+  {
+   "slug": "vision-loss",
+   "title": "Vision loss",
+   "group": "exam",
+   "summary": "See through the patient’s eyes, check the fields and pupils, and tell a retinal stroke from its look-alikes.",
+   "inside": "23 conditions, 30 practice cases",
+   "picture": "Retina with narrowed arteries and a pale center",
+   "search": "Teaching simulator for telling apart causes of vision loss: CRAO, BRAO, CRVO, BRVO, amaurosis fugax, optic neuritis, AION, papilledema, occipital and cortical vision loss, migraine aura and others. Choose a disease or a visual deficit. Animated pictures show what happens in the arteries, veins, retina, nerve or brain, beside the patient's view, visual fields, pupils, retina photographs and brain MRI. Two diseases can run side by side.",
+   "words": "hemianopia blindness blind double vision",
+   "page_title": "Vision loss simulator: CRAO, optic neuritis and field cuts",
+   "page_description": "Tell retinal stroke from its look-alikes. See the patient’s view, visual fields, pupils and retina in 23 conditions, from CRAO and BRAO to optic neuritis.",
+   "track": {
+    "total": 30,
+    "of": "cases"
+   },
+   "level": "Intermediate",
+   "minutes": 90,
+   "goals": ["Use the visual fields, pupils and retina to find where the problem is", "Name the most likely cause of sudden or slow vision loss", "Decide how fast the patient must be seen"],
+   "preview": {
+    "frames": 12,
+    "drag": "let time pass"
+   }
+  },
+  {
+   "slug": "coma-exam",
+   "title": "Coma and herniation exam",
+   "group": "exam",
+   "summary": "Examine an unconscious 3D patient, test the reflexes and find the level of the brain that failed.",
+   "inside": "2 types of herniation, 9 practice patients",
+   "picture": "Close view of a 3D patient whose right pupil is much wider than the left while an examiner lifts the lids",
+   "search": "Interactive coma and herniation exam. Examine an unconscious 3D patient in a hospital bed: pupils and light reflex, head turning (oculocephalic reflex), cold water in the ear (caloric test), blink reflex, pain responses, posturing and breathing. A 3D brainstem shows which level has failed. Central and uncal herniation step by step, GCS and FOUR score, nine practice patients that start with the emergency. Plum header. A neurocritical care and brainstem reflex trainer.",
+   "words": "brainstem pupils brain death unresponsive",
+   "page_title": "Coma exam simulator: brainstem reflexes and herniation",
+   "page_description": "Examine an unconscious 3D patient. Test pupils, eye reflexes, breathing and pain responses, see the signs of herniation, and find the level in nine practice patients.",
+   "track": {
+    "total": 9,
+    "of": "patients"
+   },
+   "level": "Intermediate",
+   "minutes": 45,
+   "goals": ["Examine an unconscious patient: voice, pain, pupils, eye movements and breathing", "Use the findings to name the level of the brain that has failed", "Recognize when the exam cannot narrow it to one place"],
+   "preview": {
+    "frames": 6,
+    "drag": "go down the brainstem"
+   }
+  },
+  {
+   "slug": "spinal-cord",
+   "title": "Spinal cord stroke in 3D",
+   "group": "exam",
+   "summary": "Block an artery of the spinal cord and see which tracts and functions are lost.",
+   "inside": "8 scenarios, 9 practice cases",
+   "picture": "3D spine with a blocked front spinal artery beside a cross-section of the cord with the infarct in violet",
+   "search": "Interactive 3D spinal cord with its arteries, inside a real spine. Block the anterior spinal artery, a posterior spinal artery, the artery of Adamkiewicz or the aorta and see the infarct, the lost tracts and the signs on a 3D patient, a cross-section and an MRI built on a real scan. Includes published MRI examples, look-alikes and practice cases. Plum header, violet infarct. A spinal cord infarction and localization trainer.",
+   "page_title": "Spinal cord stroke in 3D: spinal cord infarction simulator",
+   "page_description": "Block an artery of the spinal cord in 3D and see which tracts and functions are lost, on a patient, a cross-section and an MRI built on a real scan. With nine practice cases.",
+   "track": {
+    "total": 9,
+    "of": "cases"
+   },
+   "level": "Intermediate",
+   "minutes": 35,
+   "goals": ["Use the lost functions to work out how high the infarct reaches in the cord", "Choose the most likely mechanism", "Tell a spinal cord stroke from conditions that look like it"],
+   "preview": {
+    "frames": 12,
+    "drag": "move along the cord"
+   }
+  },
+  {
+   "slug": "eye-movements",
+   "title": "Eye movement lesion lab",
+   "group": "exam",
+   "summary": "Choose a lesion, test the eyes of a 3D patient and trace the pattern back to its nerve or pathway.",
+   "inside": "HINTS exam, 46 practice patients",
+   "picture": "3D patient whose right eye does not turn out",
+   "search": "Interactive neuro-ophthalmology teaching tool for neurology residents and medical students. Pick a lesion of a cranial nerve, eye muscle, inner ear, brainstem, cerebellum, thalamus or cerebrum, run bedside tests on a realistic 3D patient, and see the damaged pathway on a 3D model with the reason for the pattern. Includes BPPV by canal with positional tests, and repositioning maneuvers that show the body, the moving canal crystals and the expected eye movements side by side, a HINTS exam, peripheral and central labels, a mystery patient quiz and references. Dark plum stage with a 3D face beside a 3D brain.",
+   "words": "vertigo dizziness BPPV Wallenberg Horner nystagmus gaze double vision diplopia dizzy dizziness facial droop ptosis",
+   "page_title": "Eye movement simulator: HINTS, nystagmus and nerve palsies",
+   "page_description": "Neuro-ophthalmology simulator. Test the eyes of a 3D patient, run the HINTS exam and BPPV maneuvers, and localize nerve palsies, gaze palsies and nystagmus.",
+   "track": {
+    "total": 46,
+    "of": "mystery patients"
+   },
+   "level": "Advanced",
+   "minutes": 90,
+   "goals": ["Test gaze, eye alignment, pupils and the head impulse", "Use the pattern to find the nerve, muscle or pathway involved, and its side", "Use the HINTS exam to separate a stroke from an inner ear problem"],
+   "preview": {
+    "frames": 12,
+    "drag": "move the eyes"
+   }
+  },
+  {
+   "slug": "vascular-territories",
+   "title": "Vascular territories in 3D",
+   "group": "vessels",
+   "summary": "Block any artery on a 3D brain and watch the infarct spread and the deficits appear.",
+   "inside": "13 territories, 16 practice patients",
+   "picture": "3D brain with the left middle cerebral artery territory in violet",
+   "search": "Interactive 3D brain with its full artery tree. Block any artery at any point and watch the infarct spread and the deficits appear, with the volume in ml and matching MRI slices. Change the circle of Willis, blood pressure or clot length and see the result change. Includes a color map of 13 arterial territories and a find-the-clot quiz. Mint header, red arteries, violet infarcts. A stroke localization trainer.",
+   "words": "stroke localization",
+   "page_title": "Brain vascular territories in 3D: artery stroke simulator",
+   "page_description": "Block any artery on a 3D brain and watch the infarct and the deficits appear. A map of 13 arterial territories, matching MRI slices and a find-the-clot quiz.",
+   "track": {
+    "total": 16,
+    "of": "patients"
+   },
+   "level": "Beginner",
+   "minutes": 30,
+   "goals": ["Predict the signs of a blockage at any point in the brain's arteries", "Work backward from the signs to the artery and the side", "Explain why the same artery causes different strokes when blocked at different points"],
+   "preview": {
+    "frames": 9,
+    "drag": "change the artery"
+   }
+  },
+  {
+   "slug": "clot-chase",
+   "rounds": false,
+   "title": "Clot chase",
+   "group": "vessels",
+   "summary": "Steer a wire from the groin or the wrist to a clot in the brain, and choose the right artery at every fork.",
+   "inside": "4 aortic arches to explore, 12 practice patients",
+   "picture": "X-ray view of a wire on its way through the arteries to the brain",
+   "search": "Interactive catheter navigation game for stroke thrombectomy. Learners steer a wire from the groin or the right wrist through the aorta, the aortic arch and the neck arteries to the clot, choose the branch at every fork on front and side x-ray views, inject contrast to find where the blood stops, pull the clot out and earn stars. Teaches vascular anatomy and arch variants. Gray x-ray table beside a white page with turquoise controls.",
+   "words": "game catheter thrombectomy EVT LVO angiogram aortic arch bovine arch aberrant subclavian carotid vertebral basilar MCA radial femoral access anatomy",
+   "page_title": "Clot chase: a stroke thrombectomy game",
+   "page_description": "Steer a wire from the groin or wrist to the clot. Learn the aortic arch, its variants and the arteries to the brain in a free stroke thrombectomy game.",
+   "track": {
+    "total": 12,
+    "of": "patients"
+   },
+   "level": "Beginner",
+   "minutes": 25,
+   "goals": [
+    "Trace the way from the groin and from the wrist to each large brain artery",
+    "Recognize the branches of the aortic arch and three ways in which they vary",
+    "Work out from the exam which circulation holds the clot"
+   ],
+   "preview": {
+    "frames": 12,
+    "drag": "follow the wire"
+   }
+  },
+  {
+   "slug": "penumbra",
+   "title": "Penumbra and collaterals",
+   "group": "vessels",
+   "summary": "Set the blockage, the collaterals and the blood pressure, and see how much brain is lost.",
+   "inside": "1 adjustable model, 4 experiments",
+   "picture": "Brain MRI with threatened tissue in amber",
+   "search": "Interactive simulator of the ischemic penumbra after a large vessel occlusion. Learners pick the blocked artery and the collateral grade, move the blood pressure, let the clock run, and watch modeled core and threatened tissue grow on a real axial T1 MRI slice with flow and delay maps, volumes, a modeled hypoperfusion intensity ratio and an infarct growth curve. Includes a pressure-flow autoregulation chart, guided experiments and the trial numbers on blood pressure. A stroke physiology teaching tool.",
+   "words": "core LVO watershed",
+   "page_title": "Ischemic penumbra and collaterals simulator",
+   "page_description": "See how collaterals, blood pressure and time change the ischemic core and penumbra after a large vessel occlusion, with flow maps and infarct growth.",
+   "track": {
+    "total": 4,
+    "of": "experiments"
+   },
+   "level": "Beginner",
+   "minutes": 10,
+   "goals": ["See how collaterals and blood pressure decide how long brain tissue survives", "Explain why deep brain tissue is lost before the cortex", "Compare fast and slow growth of the infarct core"],
+   "preview": {
+    "frames": 12,
+    "drag": "let time pass"
+   }
+  },
+  {
+   "slug": "doppler",
+   "sound": true,
+   "title": "Carotid and transcranial Doppler",
+   "group": "vessels",
+   "summary": "Move a probe over the neck and head, and see and hear the waves of stenosis, spasm and emboli.",
+   "inside": "8 basics lessons, 21 practice patients",
+   "picture": "Color ultrasound of a narrowed carotid artery",
+   "search": "Interactive carotid duplex and transcranial Doppler simulator. Eight short lessons teach how ultrasound and Doppler work and what each wave means. Learners move a probe over neck and brain arteries, set the scale, angle and depth, and see and hear moving Doppler waveforms for stenosis, occlusion, vasospasm, high intracranial pressure and more. Includes side-by-side comparison, flow models with sliders, an emboli listening game, a bubble test and unknown patients. A black ultrasound screen beside a white page with teal bands. Ultrasound trainer for neurosonology.",
+   "words": "TCD sickle cell TCD ICP endarterectomy brain death",
+   "page_title": "Transcranial Doppler (TCD) and carotid ultrasound simulator",
+   "page_description": "Move a probe over the neck and head, and see and hear Doppler waveforms of carotid stenosis, occlusion, vasospasm and emboli. Includes a bubble test.",
+   "track": {
+    "total": 21,
+    "of": "patients"
+   },
+   "level": "Advanced",
+   "minutes": 65,
+   "goals": ["Read peak speed, end-diastolic speed and wave shape to grade a carotid stenosis", "Recognize the patterns of spasm, occlusion, steal and emboli", "Spot measurement errors and decide what the report should say"],
+   "preview": {
+    "frames": 9,
+    "drag": "change the diagnosis"
+   }
+  },
+  {
+   "slug": "beyond-stenosis",
+   "title": "Carotid plaque beyond stenosis",
+   "group": "vessels",
+   "summary": "Change what a carotid plaque is made of, keep the narrowing the same and see how a stroke can start.",
+   "inside": "6 real plaques in 3D, 12 practice cases",
+   "picture": "Drawing of a carotid artery cut open, with bleeding inside a plaque",
+   "search": "Interactive laboratory on carotid atherosclerosis beyond the degree of stenosis. Change bleeding inside the plaque, ulceration, cap rupture, fatty core, calcium, positive remodeling, carotid web and free-floating thrombus in a cut-open 3D artery while the channel stays the same, and see drawn angiogram, CT and vessel wall MRI. Compare embolism with low flow, six real plaques in 3D, the strength of the evidence, and 12 cases on nonstenosing symptomatic carotid plaque and ESUS.",
+   "words": "carotid web watershed endarterectomy cryptogenic",
+   "page_title": "Carotid plaque simulator: vulnerable plaque beyond stenosis",
+   "page_description": "Change bleeding, ulcers, cap rupture and outward growth in a 3D carotid plaque while stenosis stays the same, weigh the evidence and solve 12 cases.",
+   "track": {
+    "total": 12,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 15,
+   "goals": ["Find the features that make a plaque dangerous even when the narrowing is mild", "Decide how the stroke most likely happened", "State how sure you can be that the plaque is the cause"],
+   "preview": {
+    "frames": 8,
+    "drag": "change the plaque"
+   }
+  },
+  {
+   "slug": "carotid-occlusion",
+   "title": "Carotid occlusion and near-occlusion",
+   "group": "vessels",
+   "summary": "Tell a blocked carotid from a nearly blocked one on CT, angiogram and ultrasound.",
+   "inside": "27 practice cases: 11 real scans, 16 patients",
+   "picture": "Neck CT angiogram with one thread-like carotid",
+   "search": "Interactive simulator for telling carotid occlusion, near-occlusion and pseudo-occlusion apart. Eight carotid patterns drawn into one real neck CT angiogram, each also shown as a playable angiogram and a color ultrasound, with first pass and delayed CT, diameter measurement, two flow models, six whole neck CT angiograms to scroll in axial, coronal and sagittal planes, five published pictures and unknown patients. Dark scan viewer beside a white page with charcoal and pink controls. A vascular neurology and stroke imaging trainer.",
+   "words": "dissection CTA blindness",
+   "page_title": "Carotid occlusion, near-occlusion and pseudo-occlusion simulator",
+   "page_description": "Tell carotid occlusion from near-occlusion and pseudo-occlusion on CT angiography, angiogram and ultrasound, with whole neck scans and practice patients.",
+   "track": {
+    "total": 27,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 55,
+   "goals": ["Tell a true occlusion from a false one", "Tell a near-occlusion from an ordinary tight stenosis", "Combine CT, angiogram and ultrasound when one test alone could mislead"],
+   "preview": {
+    "frames": 12,
+    "drag": "scroll the scan"
+   }
+  },
+  {
+   "slug": "intracranial-atherosclerosis",
+   "title": "Intracranial atherosclerosis and branch disease",
+   "group": "vessels",
+   "summary": "Turn a plaque around a brain artery and see which branches close and where the infarct appears.",
+   "inside": "3D plaque lab and 6 lessons, 19 practice cases",
+   "picture": "3D basilar artery with a plaque, its small branches in the pons, and the cerebellum behind it",
+   "search": "Interactive simulator of intracranial atherosclerosis and branch atheromatous disease. Learners turn a plaque around a 3D basilar or middle cerebral artery and see which perforators close, the infarct on simulated DWI and what the angiogram misses. A simulated wall MRI shows outward growth (positive remodeling) beside a healthy artery. Covers perforator occlusion, artery-to-artery embolism, low flow in the border zone, small vessel disease and recurrent stroke on treatment, with real vessel wall MRI cases. Dark viewer beside a white page with turquoise controls.",
+   "words": "ICAD stent watershed lacunar",
+   "page_title": "Intracranial atherosclerosis and branch disease simulator",
+   "page_description": "Turn a plaque around a brain artery and see which branches close and where the infarct appears. Then read real vessel wall MRI of branch disease and emboli.",
+   "track": {
+    "total": 19,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 25,
+   "each": "1 to 2 minutes per case",
+   "goals": ["Predict where the infarct will appear from the wall that holds the plaque", "Use the infarct pattern to tell branch disease from emboli and low flow", "Read vessel wall MRI when the angiogram shows no clear stenosis"],
+   "preview": {
+    "frames": 12,
+    "drag": "turn the plaque"
+   }
+  },
+  {
+   "slug": "arterial-dissection",
+   "title": "Artery dissection",
+   "group": "vessels",
+   "summary": "Follow a dissected artery for a year on CT, MRI and angiogram, and settle it when they disagree.",
+   "inside": "5 lessons, 12 practice patients",
+   "picture": "Neck MRI with a bright crescent of blood in the wall of one carotid artery, beside the artery cut open in 3D",
+   "search": "Interactive simulator of cervical and intracranial arterial dissection. One carotid dissection followed over a year on simulated serial CT angiography, fat-suppressed T1, T2, time-of-flight MRA and catheter angiogram, with six courses: healing, residual stenosis, occlusion, recanalization and dissecting aneurysm (pseudoaneurysm). A cut-open 3D artery shows subintimal and subadventitial intramural hematoma. A flow model compares embolic and hemodynamic stroke. Look-alikes include intraplaque hemorrhage, carotid web, pseudo-occlusion and RCVS. Twelve patients seen over several visits, six with published scans of carotid, vertebral and PICA dissection. A vascular neurology and neuroradiology trainer.",
+   "words": "pseudoaneurysm Horner carotid vertebral intramural hematoma flap string sign fibromuscular dysplasia young stroke neck pain CTA headache stent watershed",
+   "page_title": "Cervical and intracranial artery dissection simulator",
+   "page_description": "Follow a carotid artery dissection for a year on simulated CT angiography, MRI and angiogram, see how it causes a stroke, and work through 12 patients.",
+   "track": {
+    "total": 12,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 50,
+   "goals": ["Follow a dissected artery over months and decide if it is healing, still narrow, closed or bulging", "Find blood in the artery wall and tell it from its look-alikes", "Work out how the dissection caused the stroke, and what to do when two scans disagree"],
+   "preview": {
+    "frames": 12,
+    "drag": "move through the year"
+   }
+  },
+  {
+   "slug": "vasculopathies",
+   "title": "CNS vasculopathies",
+   "group": "vessels",
+   "summary": "Watch RCVS, vasculitis, moyamoya and dissection change over time on an angiogram.",
+   "inside": "14 diseases, 16 practice cases",
+   "picture": "Simulated angiogram with beaded arteries",
+   "search": "Interactive simulator for RCVS and 13 other brain and neck artery diseases. A 3D artery tree traced from a real scan changes over time as a catheter angiogram or 3D model, beside a slice of the artery wall and its vessel wall MRI. Learners pick a disease or a presentation, compare two diseases side by side, solve unknown cases and work out the RCVS2 score. White page, cobalt blue header, dark angiogram viewer. Covers CNS vasculitis, moyamoya, dissection, infection and intracranial atherosclerosis.",
+   "words": "RCVS dissection headache thunderclap CVT",
+   "page_title": "CNS vasculopathy simulator: RCVS, vasculitis and moyamoya",
+   "page_description": "Compare RCVS, CNS vasculitis, moyamoya, dissection and ten other artery diseases on angiogram and vessel wall MRI as they change over time.",
+   "track": {
+    "total": 16,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 50,
+   "goals": ["Choose the tests that best separate one vasculopathy from another", "Name the most likely disease from the story, the tests and the angiogram", "Recognize how RCVS, vasculitis, moyamoya and dissection change over time"],
+   "preview": {
+    "frames": 5,
+    "drag": "move through the weeks"
+   }
+  },
+  {
+   "slug": "stroke-ct",
+   "title": "Ischemic stroke CT reader",
+   "group": "scans",
+   "summary": "Scroll a real CT, CT angiogram and perfusion maps, score ASPECTS and find the blocked artery.",
+   "inside": "14 lessons, 8 practice cases",
+   "picture": "Head CT slice",
+   "search": "Interactive trainer for reading CT in ischemic stroke. Learners scroll real head CT, CT angiography and perfusion maps, turn a 3D model of the arteries, change the window, score ASPECTS by tapping regions, find the blocked artery and read core and mismatch, with feedback on eight cases and fourteen short lessons. Black scan viewer with cobalt blue controls on a white page. A neuroradiology simulator, ASPECTS trainer and stroke CT quiz.",
+   "words": "CTA LVO large vessel occlusion",
+   "page_title": "Ischemic stroke CT simulator: ASPECTS, CTA and perfusion",
+   "page_description": "Read real stroke CT scans. Score ASPECTS, find the blocked artery on CT angiography and read core and mismatch on CT perfusion in eight cases and 14 lessons.",
+   "track": {
+    "total": 8,
+    "of": "cases"
+   },
+   "level": "Intermediate",
+   "minutes": 40,
+   "goals": ["Score ASPECTS region by region on a noncontrast CT", "Mark where the artery is blocked on CTA and name the segment, or say that none is seen", "Compare the estimated core with the slow tissue on perfusion maps"],
+   "preview": {
+    "frames": 12,
+    "drag": "scroll the scan"
+   }
+  },
+  {
+   "slug": "hemorrhage-ct",
+   "title": "Hemorrhage CT reader",
+   "group": "scans",
+   "summary": "Measure the bleed on real CT, look for the danger signs and name the likely cause.",
+   "inside": "19 lessons, 24 practice cases",
+   "picture": "Head CT slice",
+   "search": "Interactive trainer for reading brain hemorrhage on CT. Learners scroll head CT scans, draw the two diameters for ABC/2, check for danger signs such as blood in the ventricles, spot expansion signs such as the blend sign and satellites, and name the cause of a bleed from CT, CTA and CTV. Thirteen measuring cases, eleven on real scans, eleven cause cases with pathology added to real scans by computer, and nineteen short lessons. Black scan viewer with cobalt blue controls on a white page.",
+   "words": "ICH hematoma",
+   "page_title": "Brain hemorrhage CT simulator: ABC/2, signs and causes",
+   "page_description": "Learn to read intracerebral hemorrhage on CT. Measure the volume with ABC/2, spot expansion signs and name the cause of the bleed in 24 cases.",
+   "track": {
+    "total": 24,
+    "of": "cases"
+   },
+   "level": "Intermediate",
+   "minutes": 70,
+   "each": "2 to 4 minutes per case",
+   "goals": ["Locate the bleed and measure its volume with ABC/2", "Find the signs of danger and of a bleed that may grow", "Name the likely cause from the pattern and the story"],
+   "preview": {
+    "frames": 12,
+    "drag": "scroll the scan"
+   }
+  },
+  {
+   "slug": "stroke-mri",
+   "title": "Stroke MRI reader",
+   "group": "scans",
+   "summary": "Learn what each MRI sequence shows, tell a stroke from a mimic and work out its age.",
+   "inside": "10 lessons, 15 practice cases",
+   "picture": "T1 and T2 brain MRI side by side",
+   "search": "Interactive course and trainer for reading brain MRI in stroke. It starts with the basics of T1, T2, FLAIR, DWI, ADC and GRE (T2*), then covers stroke, hemorrhage and mimics on scrollable slices. An age section dates infarcts and bleeds with a time slider, the Iddy Biddy Baby Doodoo rhyme and a quiz, followed by fifteen cases. Black scan viewer with cobalt blue controls on a white page.",
+   "page_title": "Stroke MRI simulator: DWI, ADC, FLAIR and GRE",
+   "page_description": "Learn to read brain MRI in stroke, from T1, T2, FLAIR, DWI, ADC and GRE to dating infarcts and bleeds, with scrollable slices and 15 practice cases.",
+   "track": {
+    "total": 15,
+    "of": "cases"
+   },
+   "level": "Intermediate",
+   "minutes": 60,
+   "goals": ["Find the infarct on DWI, or say that there is none", "Combine DWI, ADC and FLAIR to tell a stroke from a mimic", "Estimate the age of the infarct"],
+   "preview": {
+    "frames": 12,
+    "drag": "scroll the scan"
+   }
+  },
+  {
+   "slug": "small-vessel",
+   "title": "Silent infarcts and small vessel disease",
+   "group": "scans",
+   "summary": "Find the six markers of small vessel disease on real MRI and tell them from their look-alikes.",
+   "inside": "6 markers, 8 practice cases",
+   "picture": "Two MRI slices of one brain: bright white matter on FLAIR, and the blood-sensitive scan of the same level",
+   "search": "Interactive MRI teaching on cerebral small vessel disease and silent brain infarcts. Lacunes, recent small subcortical infarcts, white matter hyperintensities with the Fazekas scale, enlarged perivascular spaces, cerebral microbleeds and cortical microinfarcts on real scrollable scans (FLAIR, T1, T2, DWI, ADC, GRE). Look-alikes side by side, the same people scanned years apart, what the markers mean, and eight practice cases. Charcoal header, pink controls. A STRIVE-2 trainer.",
+   "words": "lacunar microbleed",
+   "page_title": "Small vessel disease on MRI: lacunes, Fazekas, microbleeds",
+   "page_description": "Learn to recognize lacunes, white matter hyperintensities, microbleeds and perivascular spaces on real MRI, tell them from look-alikes, and read eight practice cases.",
+   "track": {
+    "total": 8,
+    "of": "cases"
+   },
+   "level": "Intermediate",
+   "minutes": 30,
+   "goals": ["Find and name the markers of small vessel disease", "Tell each marker from its look-alikes, and grade the white matter", "Explain what a finding means for the patient, and what it does not"],
+   "preview": {
+    "frames": 12,
+    "drag": "scroll the scan"
+   }
+  },
+  {
+   "slug": "ct-perfusion",
+   "title": "CT perfusion reader",
+   "group": "scans",
+   "summary": "Read real CT perfusion maps next to the CT and the later MRI, and learn the traps that make the maps mislead.",
+   "inside": "20 lessons, 10 practice cases",
+   "picture": "Blood flow and delay maps of a CT perfusion scan, side by side",
+   "search": "Interactive CT perfusion reader. Learners scroll real CT, contrast, CBF, CBV, MTT and Tmax maps and later MRI of stroke patients, tap the brain for curves, and learn core, slow tissue and mismatch. Lessons cover common traps: scans that stop too early, head movement, late contrast, old infarcts, ghost core, chronic carotid occlusion and small infarcts. Ten practice cases.",
+   "page_title": "CT perfusion reader: real stroke maps and common traps",
+   "page_description": "Read real CT perfusion maps of stroke patients, compare them with the CT and later MRI, and learn the common traps in 20 lessons and 10 practice cases.",
+   "track": {
+    "total": 10,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 25,
+   "goals": ["Check a perfusion scan for head movement and for a scan that stopped too early", "Compare core and slow tissue across the maps", "Use the plain CT to catch what the maps miss or overcall"],
+   "preview": {
+    "frames": 12,
+    "drag": "scroll the maps"
+   }
+  },
+  {
+   "slug": "thrombectomy",
+   "title": "Thrombectomy angiogram",
+   "group": "scans",
+   "summary": "Name the arteries on real angiograms, find the occlusion and grade how well it reopened.",
+   "inside": "3 skills, 53 practice exercises",
+   "picture": "Catheter angiogram of the brain arteries",
+   "search": "Interactive thrombectomy angiogram simulator with real catheter angiograms. Learners name the brain arteries, find the occlusion on front and side views, then watch the run after thrombectomy and grade reperfusion with TICI (mTICI, eTICI) against expert grades. Dark angiography viewer beside a white page with cobalt blue controls. A neurointervention and stroke imaging trainer.",
+   "words": "EVT LVO large vessel occlusion basilar stent",
+   "page_title": "Thrombectomy angiogram simulator: arteries and TICI grading",
+   "page_description": "Practice on real cerebral angiograms. Name the brain arteries, find the large vessel occlusion and grade reperfusion with mTICI and eTICI against experts.",
+   "track": {
+    "total": 53,
+    "of": "exercises"
+   },
+   "level": "Advanced",
+   "minutes": 55,
+   "goals": ["Name the main arteries on front and side angiogram views", "Mark where the artery is blocked", "Grade how well the artery and its branches reopened"],
+   "preview": {
+    "frames": 12,
+    "drag": "follow the contrast"
+   }
+  },
+  {
+   "slug": "dual-energy-ct",
+   "title": "Dual-energy CT reader",
+   "group": "scans",
+   "summary": "Tell leaked contrast from bleeding and calcium on dual-energy head CT, and learn when the images cannot say.",
+   "inside": "12 lessons, 22 practice cases",
+   "picture": "Mixed head CT beside its iodine map, with contrast in the left deep nuclei",
+   "search": "Interactive reader for dual-energy head CT after stroke treatment. Mixed, virtual non-contrast (VNC), iodine map, calcium-removed, 80 kVp, 140 kVp and keV images, scans to scroll that are calculated from real head CTs, sliders to add blood, contrast and calcium, and published patients with their later scans. Contrast staining versus hemorrhage, calcification, traps. A vascular neurology and stroke imaging trainer.",
+   "page_title": "Dual-energy CT reader: contrast staining or bleeding",
+   "page_description": "Tell contrast staining from bleeding on dual-energy head CT. 12 lessons, a lab to mix blood, contrast and calcium, and 22 practice cases, 15 of them published patients.",
+   "track": {
+    "total": 22,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 40,
+   "goals": ["Use the iodine and virtual noncontrast images to tell contrast from blood and calcium", "Name what each bright area most likely is", "Recognize when the images cannot give a firm answer"],
+   "preview": {
+    "frames": 12,
+    "drag": "scroll the scan"
+   }
+  },
+  {
+   "slug": "stroke-or-mimic",
+   "sound": true,
+   "title": "Stroke or mimic?",
+   "group": "emergency",
+   "summary": "Examine 3D patients in look-alike pairs, weigh each clue and tell a stroke from a mimic.",
+   "inside": "5 pairs, 10 practice patients",
+   "picture": "3D patient holding one arm up with his eyes closed",
+   "search": "Interactive practice in recognizing stroke mimics. Ten 3D patients in a hospital bed come in look-alike pairs: migraine aura, seizure, low blood glucose, functional weakness and stroke. Sort each clue, then say what explains it. Also has animated time lines of how each one starts, and signs compared side by side.",
+   "words": "migraine seizure hypoglycemia",
+   "page_title": "Stroke mimics simulator: stroke or something else?",
+   "page_description": "Free practice in recognizing stroke mimics. Ten 3D patients in look-alike pairs: migraine aura, seizure, low blood glucose, functional weakness and stroke.",
+   "track": {
+    "total": 10,
+    "of": "patients"
+   },
+   "level": "Beginner",
+   "minutes": 40,
+   "goals": ["Find the time last known well and the glucose before deciding", "Judge whether each clue points to stroke, to a mimic or to neither", "Name the most likely cause from all the clues together"],
+   "preview": {
+    "frames": 12,
+    "drag": "let time pass"
+   }
+  },
+  {
+   "slug": "tia",
+   "sound": true,
+   "title": "Was it a TIA?",
+   "group": "emergency",
+   "summary": "Replay twelve short spells, decide which were vascular, and see what a clean scan can and cannot tell.",
+   "inside": "3 lessons, 12 practice patients",
+   "picture": "The same street seen with each eye alone. A dark shade has come down over the right eye, the left eye sees normally",
+   "search": "Interactive teaching page on transient ischemic attack (TIA). Twelve 3D patients with short spells in look-alike pairs: TIA, small infarct, amyloid spells, near-fainting, capsular warning, old stroke showing again, limb shaking and transient global amnesia. Replay each spell, read real diffusion MRI, and learn what a clean scan can and cannot tell. Amaurosis fugax, mini-stroke.",
+   "words": "dizzy seizure",
+   "page_title": "TIA simulator: which brief spells are vascular?",
+   "page_description": "Free practice in transient ischemic attack. Replay twelve short spells on 3D patients, read real diffusion scans, and see what a clean scan can and cannot tell.",
+   "track": {
+    "total": 12,
+    "of": "patients"
+   },
+   "level": "Intermediate",
+   "minutes": 70,
+   "goals": ["Ask the questions that separate a TIA from its look-alikes", "Decide whether a spell came from low blood flow in one artery before you see the scan", "Explain what a clean or an abnormal scan changes"],
+   "preview": {
+    "frames": 12,
+    "drag": "let time pass"
+   }
+  },
+  {
+   "slug": "code-stroke",
+   "rounds": false,
+   "title": "Code stroke",
+   "group": "emergency",
+   "summary": "Lead the team against the clock, examine, scan and treat, and handle what goes wrong.",
+   "inside": "1 running clock, 13 practice codes",
+   "picture": "Bedside monitor with a high blood pressure",
+   "search": "Interactive code stroke simulator that runs against the clock. Learners arrive at the bedside of an active code, get prompts from the nurse, pharmacist and radiologist, send staff to work in parallel, read real CT, CT angiography and perfusion scans, control blood pressure, dose a thrombolytic, call for thrombectomy and handle complications, see the patient worsen after unsafe orders, get feedback on unnecessary tests, then review their timeline step by step. Dark bedside monitor with a live ECG beside a white page with cobalt blue controls. An emergency stroke case trainer and door-to-needle game.",
+   "words": "tPA alteplase tenecteplase TNK thrombolysis thrombolytic thrombectomy LVO EVT DOAC apixaban basilar CTA mRS Rankin seizure",
+   "page_title": "Code stroke simulator: acute stroke cases against the clock",
+   "page_description": "Run a code stroke in real time. Examine the patient, read CT, CTA and perfusion, dose the thrombolytic, call for thrombectomy and handle complications.",
+   "track": {
+    "total": 13,
+    "of": "codes"
+   },
+   "level": "Intermediate",
+   "minutes": 65,
+   "goals": ["Lead a code stroke against the clock, from arrival to treatment", "Decide who should get a thrombolytic, a thrombectomy, both or neither", "Respond when something goes wrong, such as high pressure, bleeding or tongue swelling"],
+   "preview": {
+    "frames": 12,
+    "drag": "run the clock"
+   }
+  },
+  {
+   "slug": "spot-the-error",
+   "title": "Spot the error",
+   "group": "emergency",
+   "summary": "Find the three mistakes in a note, an order set or a scan report before they reach the patient.",
+   "inside": "5 ways a reasonable order goes wrong, 12 practice cases",
+   "picture": "A short clinical note with one line corrected in green and one marked in red",
+   "search": "Interactive patient safety game. Each made-up document, a clinical note, an order set or a scan report beside a real CT or MRI, hides three mistakes in treatment or in reading the scan: a drug held or given for the wrong reason, a dose over the maximum, an old blood pressure goal, the wrong antidote, or a finding misread. Learners mark the lines and then say what they should have said. White paper on a page with wine red.",
+   "words": "game patient safety medical error order set note report review checklist tenecteplase dose nimodipine apixaban reversal fibrinogen DAPT wake-up stroke thrombectomy venous thrombosis",
+   "page_title": "Spot the error: a stroke patient safety game",
+   "page_description": "Find three mistakes in a stroke note, order set or scan report before they reach the patient. A free patient safety game with 12 cases and real scans.",
+   "track": {
+    "total": 12,
+    "of": "cases"
+   },
+   "level": "Intermediate",
+   "minutes": 45,
+   "goals": [
+    "Find stroke orders that sound reasonable but do not fit the patient or the guideline",
+    "Correct them, and say what would have happened to the patient",
+    "Check a scan report against the scan and against the treatment that it leads to"
+   ],
+   "preview": {
+    "frames": 7,
+    "drag": "mark and correct the note"
+   }
+  },
+  {
+   "slug": "thrombolysis",
+   "title": "Thrombolysis: benefits, risks and checklist",
+   "group": "emergency",
+   "summary": "See benefit and risk as 100 people, find words for the patient, and check for contraindications.",
+   "inside": "7 treatment times, 32-question checklist",
+   "picture": "Rows of small figures, some colored to show who ends up better or worse because of the drug",
+   "search": "Pictures and plain words for explaining intravenous thrombolysis to a patient or family. Shows 100 people, how many end up better or worse because of the drug and how many bleed, for early treatment and for later treatment chosen by a scan. Also a checklist of absolute and relative contraindications to thrombolysis that compares the 2026 guideline with the alteplase and tenecteplase labels.",
+   "words": "tPA alteplase tenecteplase TNK thrombolytic consent shared decision contraindications exclusion criteria mRS Rankin DOAC",
+   "page_title": "Thrombolysis: benefits, risks and contraindication checklist",
+   "page_description": "See what thrombolysis does for 100 people with stroke, with plain words for families and a checklist of absolute and relative contraindications.",
+   "track": {
+    "total": 8,
+    "of": "parts"
+   },
+   "level": "Beginner",
+   "minutes": 15,
+   "each": "1 to 5 minutes per part, 15 minutes in all",
+   "goals": [
+    "Explain the benefit and the bleeding risk in plain words, as people out of 100",
+    "Tell early treatment from late treatment chosen by a scan",
+    "Look for absolute and relative contraindications, and see where the guideline and the drug labels differ"
+   ]
+  },
+  {
+   "slug": "malignant-edema",
+   "title": "Malignant infarction and cerebral edema",
+   "group": "emergency",
+   "summary": "Watch a large infarct swell inside a real CT and see what shifts and how the patient changes.",
+   "inside": "4 infarcts, 7 practice scans",
+   "picture": "Brain CT with a large swollen infarct pushing the midline",
+   "search": "Interactive simulator of malignant middle cerebral artery infarction and cerebellar edema (brain edema, brain swelling). A large infarct swells over two weeks inside a real head CT, with midline and pineal shift, closing cisterns and ventricles, and a patient whose alertness, eyes and pupils change with it. Explains cytotoxic, ionic and vasogenic edema, shift before pressure, early predictors and the EDEMA score. An optional Treatment tab covers osmotic therapy, decompressive hemicraniectomy and what the trials showed (DECIMAL, DESTINY, HAMLET, DESTINY II, CHARM). Practice has seven real CT scans to read and measure. Dark CT viewer beside a white page with charcoal and pink controls. A neurocritical care and brain herniation trainer.",
+   "words": "ICP",
+   "page_title": "Malignant MCA infarction and cerebral edema simulator",
+   "page_description": "Watch a large infarct swell inside a real CT scan, see midline shift and herniation develop, follow how the patient changes, and read seven real scans.",
+   "track": {
+    "total": 7,
+    "of": "scans"
+   },
+   "level": "Intermediate",
+   "minutes": 20,
+   "goals": ["Find the infarct and the swollen side on CT", "Measure how far the midline has moved", "Recognize swelling that threatens the brain even without midline shift"],
+   "preview": {
+    "frames": 12,
+    "drag": "let time pass"
+   }
+  },
+  {
+   "slug": "ich-first-day",
+   "rounds": false,
+   "sound": true,
+   "title": "The first day after a brain hemorrhage",
+   "group": "bleeding",
+   "summary": "Reverse the blood thinner, lower the pressure and decide about surgery in the first 24 hours.",
+   "inside": "7 practice patients, 24 hours each",
+   "picture": "Head CT with a bright bleed deep in the brain, beside a very high blood pressure",
+   "search": "Interactive simulator of the first 24 hours after a spontaneous intracerebral hemorrhage, built on the 2026 American Heart Association guideline. Seven invented patients on real CT scans: reverse warfarin with four-factor PCC and vitamin K, reverse apixaban without andexanet alfa, refuse the platelet transfusion the PATCH trial showed is harmful, bring the systolic into the band without crashing it, drain a flooded ventricle and decide separately about alteplase, take out a lobar clot the way ENRICH did, operate on a cerebellar hemorrhage before it declares itself, and keep a do-not-resuscitate order from becoming do-not-treat. A bedside monitor, a scan viewer and a team that argues back. An ICH management trainer and a reversal and blood pressure game.",
+   "words": "ICH intracerebral bleed bleeding anticoagulant reversal warfarin DOAC hypertension craniectomy hematoma",
+   "page_title": "Intracerebral hemorrhage (ICH) management simulator",
+   "page_description": "Manage the first 24 hours after a brain hemorrhage. Reverse anticoagulants, control blood pressure and decide about surgery in seven simulated patients.",
+   "track": {
+    "total": 7,
+    "of": "patients"
+   },
+   "level": "Intermediate",
+   "minutes": 70,
+   "goals": ["Choose the right drug and dose to reverse a blood thinner", "Set a blood pressure goal and reach it in time", "Decide who needs surgery or a drain, and who does not"],
+   "preview": {
+    "frames": 12,
+    "drag": "run the clock"
+   }
+  },
+  {
+   "slug": "caa",
+   "title": "Cerebral amyloid angiopathy",
+   "group": "bleeding",
+   "summary": "Scroll an MRI with simulated amyloid angiopathy and watch the Boston criteria category change.",
+   "inside": "1 adjustable MRI, 15 practice cases",
+   "picture": "Brain MRI on an SWI sequence",
+   "search": "Interactive teaching tool for cerebral amyloid angiopathy. A scrollable real volunteer MRI (SWI, T2*, T2, FLAIR, T1) with simulated CAA lesions sits above a rotatable 3D brain; people pick a Boston criteria v2.0 category or build a case, change the age of a bleed, and see labels and checklists update. Also a cut-open vessel wall with amyloid stages, CAA-related inflammation, look-alikes, CT, published patient scans, fifteen practice cases and accuracy by population. Neuroradiology trainer, CAA simulator.",
+   "words": "CAA hemorrhage bleeding microbleed siderosis",
+   "page_title": "Cerebral amyloid angiopathy (CAA) simulator: Boston criteria",
+   "page_description": "Scroll a brain MRI with simulated microbleeds, siderosis and lobar hemorrhage, apply the Boston criteria v2.0 and solve 15 practice cases of CAA.",
+   "track": {
+    "total": 15,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 30,
+   "goals": ["Tell lobar from deep bleeding on MRI", "Recognize superficial siderosis and the white matter features", "Apply the Boston criteria version 2.0 to choose the category"],
+   "preview": {
+    "frames": 12,
+    "drag": "scroll the scan"
+   }
+  },
+  {
+   "slug": "subarachnoid-hemorrhage",
+   "title": "Subarachnoid hemorrhage",
+   "group": "bleeding",
+   "summary": "Grade the bleed, find the aneurysm and guide the patient through rebleeding, sodium loss and spasm.",
+   "inside": "6 practice patients, two weeks each",
+   "picture": "Monitor with a two-week chart of rebleeding and vasospasm risk",
+   "search": "Interactive subarachnoid hemorrhage simulator that follows a patient day by day for two weeks. Learners grade the hemorrhage, scroll through real CT and CT angiograms, tap the aneurysm, set standing orders, and handle rebleeding, hydrocephalus, sodium loss and vasospasm, then get a step-by-step review. Dark bedside monitor with a course chart beside a white page with cobalt blue controls. A neurocritical care case trainer and hospital course game.",
+   "words": "SAH hydrocephalus headache seizure CTA",
+   "page_title": "Subarachnoid hemorrhage simulator: aneurysm to vasospasm",
+   "page_description": "Grade the bleed, find the aneurysm on CT angiography and manage rebleeding, hydrocephalus, low sodium and vasospasm over two weeks in six patients.",
+   "track": {
+    "total": 6,
+    "of": "patients"
+   },
+   "level": "Intermediate",
+   "minutes": 60,
+   "goals": ["Grade the bleed with the Hunt-Hess, WFNS and modified Fisher scales", "Find the aneurysm on a CT angiogram, or say that none is seen", "Prevent and treat rebleeding, hydrocephalus, sodium loss and vasospasm over two weeks"],
+   "preview": {
+    "frames": 3,
+    "drag": "move through the days"
+   }
+  },
+  {
+   "slug": "aneurysm-avm",
+   "title": "Unruptured aneurysms and AVMs",
+   "group": "bleeding",
+   "summary": "Find aneurysms and grade AVMs on real angiograms, and see what raises the risk of bleeding.",
+   "inside": "2 labs, 17 practice cases",
+   "picture": "Brain angiogram with an aneurysm on a middle cerebral artery",
+   "search": "Interactive simulator for unruptured brain aneurysms and arteriovenous malformations (AVMs). Learners turn real MR angiograms to find, name and measure aneurysms, build one in a lab with PHASES and ELAPSS, read real catheter angiograms of AVMs for nidus, feeder, drainage and Spetzler-Martin grade, and build an AVM in a 3D brain to compare grade with bleeding risk. Dark angiography viewer beside a white page with charcoal and amber controls.",
+   "page_title": "Brain aneurysm and AVM simulator: find, grade, bleeding risk",
+   "page_description": "Practice on real angiograms. Find and measure brain aneurysms, grade AVMs with Spetzler-Martin, and see what raises the bleeding risk with PHASES and ELAPSS.",
+   "track": {
+    "total": 17,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 35,
+   "each": "1 to 3 minutes per case",
+   "goals": ["Find an aneurysm on a real angiogram, or say that there is none", "Trace an AVM's feeding artery and draining vein, and give its Spetzler-Martin grade", "Name the features that raise the risk of bleeding"],
+   "preview": {
+    "frames": 12,
+    "drag": "turn the arteries"
+   }
+  },
+  {
+   "slug": "venous-thrombosis",
+   "title": "Cerebral venous thrombosis",
+   "group": "bleeding",
+   "summary": "Block a vein in a 3D model and follow the swelling and bleeding on the linked CT.",
+   "inside": "9 practice scans, 10 published cases",
+   "picture": "3D model of the brain’s veins with their names",
+   "search": "A teaching simulator for cerebral venous sinus thrombosis, cortical and deep vein thrombosis and venous infarcts. Block a vein in a 3D model traced from a real contrast CT, scroll the linked CT as swelling and bleeding develop, read nine scans, and work through ten published patients.",
+   "words": "CVT hemorrhage CVST headache postpartum seizure double vision",
+   "page_title": "Cerebral venous sinus thrombosis (CVT) simulator",
+   "page_description": "Block a vein or sinus in a 3D model, follow the swelling and bleeding on CT, read nine scans and work through ten published patients with CVT.",
+   "track": {
+    "total": 19,
+    "of": "scans and cases"
+   },
+   "level": "Intermediate",
+   "minutes": 40,
+   "each": "1 minute per scan and 3 per case",
+   "goals": ["Find the signs of a clotted vein or sinus on CT and MRI", "Link the swelling and bleeding to the vein that is blocked", "Choose the next scan or test when the first one is not enough"],
+   "preview": {
+    "frames": 12,
+    "drag": "turn the veins"
+   }
+  },
+  {
+   "slug": "dural-fistula",
+   "title": "Dural arteriovenous fistula",
+   "group": "bleeding",
+   "summary": "Narrow the veins around a dural fistula in 3D and see how a whoosh in the ear becomes a brain bleed.",
+   "inside": "8 lessons, 20 practice cases",
+   "picture": "3D model of the brain's veins with blood from a fistula running backward",
+   "search": "A teaching simulator for dural arteriovenous fistulas. Narrow or close the sinuses and veins around a fistula at six sites in a 3D model and watch cortical venous reflux and venous hypertension develop. Learn the Borden and Cognard types, dural versus pial malformations, pulsatile tinnitus, progressive decline and spinal dural fistulas, then name eight models and work through twelve published patients.",
+   "words": "DAVF dAVF hemorrhage headache double vision",
+   "page_title": "Dural arteriovenous fistula (DAVF) simulator in 3D",
+   "page_description": "Narrow or close the veins around a dural arteriovenous fistula in 3D and see which symptoms follow. Name the Borden and Cognard type, then work through twelve published patients.",
+   "track": {
+    "total": 20,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 50,
+   "goals": ["Recognize the symptoms and scan signs that point to a dural fistula", "Name the type from where the blood drains", "Decide which test comes next when the first scan is not enough"],
+   "preview": {
+    "frames": 12,
+    "drag": "turn the veins"
+   }
+  },
+  {
+   "slug": "stroke-cause",
+   "title": "Find the stroke cause",
+   "group": "cause",
+   "summary": "Read the infarct pattern, order tests one at a time and name the cause of the stroke.",
+   "inside": "23 lessons, 12 practice cases",
+   "picture": "Drawing of the heart and the arteries to the brain, with the places clots come from",
+   "search": "Interactive course and trainer for finding the cause of an ischemic stroke. Twenty-three short lessons cover the five TOAST groups, infarct patterns on real DWI scans, the workup, a RoPE and PASCAL calculator and common traps. Twelve cases follow: read the infarct pattern, order tests one at a time, name the mechanism. A separate safety check flags missed decisive tests. Black scan viewer with cobalt blue controls on a white page.",
+   "words": "TOAST ESUS PFO atrial fibrillation AF embolic ESUS cryptogenic AF afib",
+   "page_title": "Stroke cause simulator: TOAST, ESUS and PFO workup",
+   "page_description": "Find the cause of an ischemic stroke. Learn the TOAST groups, infarct patterns on DWI and the workup, use RoPE and PASCAL, then solve 12 cases.",
+   "track": {
+    "total": 12,
+    "of": "cases"
+   },
+   "level": "Intermediate",
+   "minutes": 50,
+   "goals": ["Read the infarct pattern for clues to the cause", "Order the few tests that could change the answer", "Name the cause, and choose the prevention that fits it"],
+   "preview": {
+    "frames": 8,
+    "drag": "change the infarct"
+   }
+  },
+  {
+   "slug": "heart-brain",
+   "title": "Heart–brain laboratory",
+   "group": "cause",
+   "summary": "Read real echo clips, bubble studies and rhythm recordings, then judge whether the finding caused the stroke.",
+   "inside": "12 lessons, 16 practice cases",
+   "picture": "Real ultrasound of the heart during a bubble study, with bubbles crossing into the left atrium",
+   "search": "Interactive laboratory for cardiac sources of stroke. Real echocardiogram clips, bubble studies and 24-hour Holter ECG recordings show atrial fibrillation, atrial cardiopathy, left atrial and ventricular thrombus, PFO, atrial septal aneurysm, pulmonary fistula, infective and nonbacterial endocarditis, papillary fibroelastoma, Lambl’s excrescences, aortic arch atheroma, and mechanical and bioprosthetic valves. Read each study, find the finding, then judge whether it is causal or incidental in two different patients.",
+   "words": "PFO endocarditis AF embolic AF afib cryptogenic DOAC",
+   "page_title": "Cardioembolic stroke simulator: echo, bubble study and ECG",
+   "page_description": "Read real echo clips, bubble studies and 24-hour rhythm recordings, then judge whether each finding caused the stroke or is incidental. 12 lessons, 16 cases.",
+   "track": {
+    "total": 16,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 60,
+   "goals": ["Find the abnormality on an echo, a bubble study or a rhythm recording", "Judge whether it is a strong source of clots and whether the stroke fits", "Decide whether it caused the stroke, is incidental or is still uncertain"],
+   "preview": {
+    "frames": 8,
+    "drag": "play the bubble study"
+   }
+  },
+  {
+   "slug": "endocarditis",
+   "title": "Endocarditis and stroke",
+   "group": "cause",
+   "summary": "Tell an infected heart valve from a sterile one after a stroke, using real scans, echo clips and tests.",
+   "inside": "13 lessons, 12 practice cases",
+   "picture": "Drawing of a beating heart with an infected mass on the mitral valve, next to an MRI with small infarcts",
+   "search": "Interactive simulator for infective endocarditis and nonbacterial thrombotic endocarditis (NBTE, marantic, Libman-Sacks) after ischemic stroke or brain hemorrhage. Real diffusion MRI, microbleeds, mycotic aneurysm angiograms, echocardiogram clips and skin signs. Compare vegetations, blood cultures, cancer and antiphospholipid antibodies, watch emboli leave a beating heart, work through the Duke-ISCVID criteria and blood culture-negative endocarditis, and read what guidelines and trials (EASE, TRAPS, ASTRO-APS) say about thrombolysis, thrombectomy, anticoagulation and valve surgery.",
+   "words": "NBTE marantic mycotic aneurysm vegetation mycotic marantic",
+   "page_title": "Endocarditis and stroke simulator: infective or marantic (NBTE)?",
+   "page_description": "Tell infective from marantic (NBTE) endocarditis after a stroke with real MRI, echo clips, angiograms and blood tests. 13 lessons, 12 cases from published reports.",
+   "track": {
+    "total": 12,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 70,
+   "goals": [
+    "Recognize when a stroke may come from endocarditis",
+    "Choose the tests that separate an infected valve from a sterile one, and say when the evidence is not enough yet",
+    "Explain how the answer changes what guidelines say about treatment"
+   ],
+   "preview": {
+    "frames": 10,
+    "drag": "follow four weeks"
+   }
+  },
+  {
+   "slug": "young-and-pregnancy",
+   "title": "Stroke in the young and in pregnancy",
+   "group": "cause",
+   "summary": "See what changes when a patient with stroke is 30, pregnant or has just given birth.",
+   "inside": "3D heart, 7 published cases",
+   "picture": "3D heart cut open, with a brain above it",
+   "search": "Interactive simulator for stroke in young adults, and in pregnancy and after birth. It compares causes, scans and treatment with a usual 70-year-old patient, side by side. A beating 3D heart, built from a CT scan, shows PFO, endocarditis and peripartum cardiomyopathy. Animated drawings show carotid web and eclampsia. It has a week-by-week pregnancy drug guide, a PFO score and 7 published cases with scans.",
+   "words": "PFO dissection carotid web postpartum headache seizure",
+   "page_title": "Stroke in young adults and pregnancy: interactive simulator",
+   "page_description": "See how causes, scans and treatment of stroke change in young adults, in pregnancy and after birth, with a 3D heart, a PFO score and 7 published cases.",
+   "track": {
+    "total": 7,
+    "of": "cases"
+   },
+   "level": "Intermediate",
+   "minutes": 30,
+   "goals": ["Choose safe scans and treatments during pregnancy and after birth", "Recognize causes of stroke that are more common in the young", "Decide how likely a PFO is to be the cause, and what to offer"],
+   "preview": {
+    "frames": 12,
+    "drag": "follow the clot"
+   }
+  },
+  {
+   "slug": "genetics",
+   "title": "Cerebrovascular genetics lab",
+   "group": "cause",
+   "summary": "Follow inherited diseases of the brain’s vessels from the gene to the scan and through a family.",
+   "inside": "11 diseases, 14 practice cases",
+   "picture": "FLAIR MRI with a temporal pole lesion circled",
+   "search": "Interactive teaching lab for inherited cerebrovascular diseases, including CADASIL, CARASIL, HTRA1 disease, moyamoya and familial cavernomas. Learners scroll through full MRI slice stacks with simulated lesions, and drawn angiograms, across disease stages, find lesions, follow a variant through a family, run gene and vessel simulations, see which findings separate one disease from another and work through 14 patient cases. Violet and eosin-pink histology colors with a large brain scan viewer. Also a neurology atlas, neurogenetics tutor and stroke genetics quiz.",
+   "words": "CADASIL moyamoya sickle cell inherited",
+   "page_title": "Genetic stroke simulator: CADASIL, moyamoya and more",
+   "page_description": "Explore 11 inherited diseases of the brain’s vessels, including CADASIL, CARASIL, moyamoya and familial cavernomas, from gene and family tree to MRI.",
+   "track": {
+    "total": 14,
+    "of": "cases"
+   },
+   "level": "Advanced",
+   "minutes": 55,
+   "goals": ["Recognize the clues that point to an inherited disease of the brain's vessels", "Choose the most useful genetic or imaging test", "Explain what a result means for the patient and the family"],
+   "preview": {
+    "frames": 12,
+    "drag": "scroll the scan"
+   }
+  },
+  {
+   "slug": "prevention-clinic",
+   "title": "Secondary prevention clinic",
+   "group": "cause",
+   "summary": "See patients after a stroke and plan the drugs, the timing and the procedures that prevent the next one.",
+   "inside": "4 decision tools, 15 practice patients",
+   "picture": "Plan with aspirin for 21 days and clopidogrel long term, drawn as two bars",
+   "search": "Interactive stroke prevention clinic simulator. Learners see fifteen patients after a stroke, read real brain scans, and plan antiplatelets, anticoagulant timing in atrial fibrillation, carotid revascularization, PFO closure, and blood pressure and LDL goals on a calendar. Each plan is compared with guidelines and trials. Four decision tools cover dual antiplatelet therapy, anticoagulation timing, carotid stenosis and the RoPE and PASCAL scores.",
+   "words": "PFO AF aspirin clopidogrel statin anticoagulant DOAC apixaban DAPT clopidogrel Plavix Eliquis afib hypertension cholesterol LDL stent endarterectomy",
+   "page_title": "Secondary stroke prevention simulator: clinic cases",
+   "page_description": "Plan antiplatelets, anticoagulation timing in atrial fibrillation, carotid treatment and PFO closure for 15 patients, with four decision tools.",
+   "track": {
+    "total": 15,
+    "of": "patients"
+   },
+   "level": "Intermediate",
+   "minutes": 75,
+   "goals": ["Choose the antiplatelet or anticoagulant, with its start and stop dates", "Decide who needs a carotid procedure or PFO closure, and when", "Catch unsafe plans before they reach the patient"],
+   "preview": {
+    "frames": 12,
+    "drag": "scroll the scan"
+   }
+  },
+  {
+   "slug": "stroke-disparities",
+   "title": "Disparities in stroke care",
+   "group": "cause",
+   "summary": "Change where a patient lives, how they travel or their insurance, and see what stroke care is left.",
+   "inside": "6 predictions, 5 sets of charts, 12 fixes to judge",
+   "picture": "Two time lines of the same stroke, one short and one long, with the minutes spent waiting, on the road and in hospitals",
+   "search": "Interactive simulator on disparities in cerebrovascular disease and stroke care. Learners change one thing about a patient, such as distance, transport, language or insurance, and see how the time to thrombolysis and thrombectomy changes. Sourced charts show gaps by race and ethnicity, sex, income, education, insurance, rural location and country, from risk factors to rehabilitation. Learners then guess which fixes worked in trials.",
+   "words": "health equity inequity racial race ethnicity gender sex women socioeconomic poverty rural Medicaid uninsured interpreter language telestroke mobile stroke unit barbershop global social determinants SDOH",
+   "page_title": "Stroke care disparities simulator: gaps and fixes",
+   "page_description": "See how distance, transport, language and insurance change care for the same stroke, explore sourced charts of the gaps, and judge twelve ways to close them.",
+   "track": {
+    "total": 23,
+    "of": "parts"
+   },
+   "level": "Beginner",
+   "minutes": 35,
+   "each": "1 to 3 minutes per part, 35 minutes in all",
+   "goals": [
+    "Trace how distance, transport and a late call change the treatments a patient can still have",
+    "Read data on gaps in stroke care by race, sex, income and place, and say what they can and cannot show",
+    "Tell the fixes that worked in trials from those that only sound right"
+   ]
+  },
+  {
+   "slug": "stroke-recovery",
+   "title": "Recovery after stroke",
+   "group": "cause",
+   "summary": "Place two strokes in a 3D brain, see which nerve fibers each one crosses and learn why recovery differs.",
+   "inside": "385 people compared, 8 practice cases",
+   "picture": "3D brain with glowing nerve fibers and two strokes",
+   "search": "Interactive simulator of recovery after stroke and neuroplasticity. Place two strokes of the same size in a 3D brain and see which nerve fibers each one crosses. Follow published arm recovery curves week by week, compare real scans of people with similar infarct sizes and different outcomes, and sort what is known from what is still a hypothesis. Purple header, glowing fiber tracts.",
+   "words": "rehab rehabilitation",
+   "page_title": "Stroke recovery simulator: why similar strokes recover differently",
+   "page_description": "Place two strokes in a 3D brain and see which nerve fibers they cross. Follow arm recovery week by week, compare real scans and sort what is known.",
+   "track": {
+    "total": 8,
+    "of": "cases"
+   },
+   "level": "Intermediate",
+   "minutes": 15,
+   "goals": ["Compare strokes by the nerve fibers they cross, not only by their size", "Compare how the place of a stroke may relate to long-term impairment", "Separate what is known about recovery in people from what is not"],
+   "preview": {
+    "frames": 12,
+    "drag": "turn the brain"
+   }
+  },
+  {
+   "slug": "one-patient",
+   "sound": true,
+   "title": "One stroke patient, start to finish",
+   "group": "cause",
+   "summary": "Follow one patient from the kitchen floor to the clinic and see how your choices change the recovery.",
+   "inside": "1 patient, 11 parts",
+   "picture": "3D patient with his eyes turned to one side",
+   "search": "Interactive stroke case that follows one patient from the emergency code to the clinic three months later. Learners examine a speaking 3D patient, read real CT, CT angiography, perfusion and MRI scans, dose a thrombolytic, judge a thrombectomy angiogram, write stroke unit orders, find the cause on a rhythm strip, prescribe prevention and score disability. Choices change the infarct and the recovery, and a final score reviews every decision. White page with a dark scene panel, a time ruler and burnt orange controls.",
+   "words": "Daniel rehab tenecteplase TNK thrombolysis EVT afib mRS Rankin",
+   "page_title": "Stroke case simulator: one patient from emergency to clinic",
+   "page_description": "Follow one stroke patient from the emergency code to the clinic three months later. Read the scans, treat, find the cause and see how your choices matter.",
+   "track": {
+    "total": 11,
+    "of": "parts"
+   },
+   "level": "Beginner",
+   "minutes": 25,
+   "each": "25 minutes, in 11 short parts",
+   "goals": ["Follow a stroke from arrival to the clinic, with a decision at each step", "Find the blocked artery and the infarct on real scans", "Find the cause of the stroke and choose the treatment that prevents the next one"],
+   "preview": {
+    "frames": 12,
+    "drag": "turn the patient"
+   }
+  }
+ ],
+ "labs": [
+  {
+   "slug": "clinical-trials",
+   "title": "Stroke trials lab",
+   "summary": "Look up what the landmark stroke trials found, then run an invented trial and change its size and who gets in.",
+   "inside": "484 landmark trials, 17 practice questions",
+   "picture": "Two groups of 100 patients drawn as dots, colored by Rankin score",
+   "search": "Interactive lab on stroke clinical trials and research methods. Run a simulated trial, change its size and who gets in, and see how the result shifts. Practice reading modified Rankin scale charts, number needed to treat, noninferiority margins and early stopping rules with published stroke trials. Olive header, rows of dots colored by Rankin score. Searchable list of landmark stroke trials by topic and result.",
+   "page_title": "Stroke clinical trials simulator: Rankin, NNT, noninferiority",
+   "page_description": "Run a simulated stroke trial, change its size and who gets in, and practice reading Rankin charts, number needed to treat, noninferiority and early stopping.",
+   "track": {
+    "total": 17,
+    "of": "questions"
+   },
+   "url": "trials/",
+   "tab": "Stroke trials",
+   "color": "trials"
+  }
+ ],
+ "paths": [
+  {
+   "id": "new-to-stroke",
+   "title": "New to stroke",
+   "line": "Follow one patient from start to finish, then learn the exam and the scan behind what you saw.",
+   "minutes": 60,
+   "steps": [
+    {
+     "sim": "one-patient",
+     "why": "See the whole course of one stroke first. The next steps explain its parts."
+    },
+    {
+     "sim": "vascular-territories",
+     "n": 3,
+     "why": "Work back from the signs to the blocked artery."
+    },
+    {
+     "sim": "stroke-or-mimic",
+     "ids": [
+      "aura",
+      "pca"
+     ],
+     "why": "Two people with sudden trouble seeing. Decide what each one has."
+    },
+    {
+     "sim": "aphasia",
+     "ids": [
+      "c2",
+      "c3"
+     ],
+     "why": "Hear two people who have lost language in different ways."
+    },
+    {
+     "sim": "nihss",
+     "n": 2,
+     "why": "Put the exam together and score it."
+    },
+    {
+     "sim": "stroke-ct",
+     "ids": [
+      "k"
+     ],
+     "why": "Read a real scan: the brain, the arteries and the perfusion maps."
+    }
+   ]
+  },
+  {
+   "id": "first-code-stroke",
+   "title": "Before your first code stroke",
+   "line": "Practice the score, the scan, the look-alikes and the checks before thrombolysis at your own pace, then run five codes against the clock.",
+   "minutes": 80,
+   "steps": [
+    {
+     "sim": "nihss",
+     "n": 2,
+     "why": "Score the whole exam in order."
+    },
+    {
+     "sim": "stroke-ct",
+     "ids": [
+      "k",
+      "o",
+      "p"
+     ],
+     "why": "Three scans, three different readings. Look for early change and for a blocked artery."
+    },
+    {
+     "sim": "stroke-or-mimic",
+     "ids": [
+      "todd",
+      "onset"
+     ],
+     "why": "Two people who had a seizure. Decide what else is going on."
+    },
+    {
+     "sim": "thrombolysis",
+     "ids": [
+      "early",
+      "checklist"
+     ],
+     "why": "What the drug can do in the first hours, and what to check before you give it."
+    },
+    {
+     "sim": "code-stroke",
+     "ids": [
+      "pressure",
+      "doac",
+      "branch",
+      "mild",
+      "basilar"
+     ],
+     "why": "Five codes against the clock, each with its own catch."
+    },
+    {
+     "sim": "ich-first-day",
+     "ids": [
+      "vka"
+     ],
+     "why": "What changes when the scan shows blood."
+    }
+   ]
+  },
+  {
+   "id": "neurocritical-care",
+   "title": "Neurocritical care",
+   "line": "Examine people who do not wake up, judge swelling on real scans, then run two critical care patients.",
+   "minutes": 45,
+   "steps": [
+    {
+     "sim": "coma-exam",
+     "ids": [
+      "omar",
+      "vera",
+      "theo"
+     ],
+     "why": "Three people who do not answer you. Let the exam tell you where the problem is."
+    },
+    {
+     "sim": "malignant-edema",
+     "ids": [
+      "scan-2",
+      "scan-4",
+      "scan-5"
+     ],
+     "why": "Real scans with swelling. Measure how far the middle of the brain has moved."
+    },
+    {
+     "sim": "ich-first-day",
+     "ids": [
+      "ivh"
+     ],
+     "why": "Run the first day after a bleed while the coma score is falling."
+    },
+    {
+     "sim": "subarachnoid-hemorrhage",
+     "ids": [
+      "c2"
+     ],
+     "why": "Follow one patient through the days after a ruptured aneurysm, when new problems keep coming."
+    }
+   ]
+  },
+  {
+   "id": "reading-scans",
+   "title": "Reading scans",
+   "line": "Read real CT, perfusion, MRI and dual-energy CT, with one question to answer on each.",
+   "minutes": 40,
+   "steps": [
+    {
+     "sim": "stroke-ct",
+     "ids": [
+      "j",
+      "m"
+     ],
+     "why": "Start with the plain CT. Look for early change, then follow the arteries to the block."
+    },
+    {
+     "sim": "ct-perfusion",
+     "ids": [
+      "k",
+      "l",
+      "m"
+     ],
+     "why": "Three sets of maps. Compare the slow tissue with the core."
+    },
+    {
+     "sim": "stroke-mri",
+     "ids": [
+      "a",
+      "c",
+      "d"
+     ],
+     "why": "Three bright areas. Decide what each one is and how old it is."
+    },
+    {
+     "sim": "hemorrhage-ct",
+     "ids": [
+      "c1",
+      "c10"
+     ],
+     "why": "Find the blood, name the place and measure the volume."
+    },
+    {
+     "sim": "dual-energy-ct",
+     "ids": [
+      "grk3",
+      "grk2",
+      "cal1"
+     ],
+     "why": "Three more bright areas on CT. Decide which ones are blood."
+    }
+   ]
+  },
+  {
+   "id": "finding-the-cause",
+   "title": "Finding the cause",
+   "line": "Order the right tests, look closer at the arteries and the heart, then choose the prevention.",
+   "minutes": 40,
+   "steps": [
+    {
+     "sim": "stroke-cause",
+     "ids": [
+      "lacune",
+      "dissect",
+      "two"
+     ],
+     "why": "Three strokes to explain. Order only the tests that could change your answer."
+    },
+    {
+     "sim": "intracranial-atherosclerosis",
+     "ids": [
+      "place-paramedian",
+      "place-border"
+     ],
+     "why": "Look at the shape of the infarct and work back to the plaque."
+    },
+    {
+     "sim": "carotid-occlusion",
+     "ids": [
+      "patient-3",
+      "patient-6"
+     ],
+     "why": "Two people with a carotid problem. Decide what narrows the artery."
+    },
+    {
+     "sim": "heart-brain",
+     "ids": [
+      "rhythm-2",
+      "bubbles-1",
+      "bubbles-2"
+     ],
+     "why": "One rhythm strip and two bubble studies. Decide what each one proves."
+    },
+    {
+     "sim": "prevention-clinic",
+     "ids": [
+      "afsmall",
+      "esus"
+     ],
+     "why": "You have finished the workup. Choose the treatment that prevents the next stroke."
+    }
+   ]
+  },
+  {
+   "id": "hemorrhage",
+   "title": "Bleeding in the brain",
+   "line": "Read the scan, run the first days of three patients, then look for the cause.",
+   "minutes": 55,
+   "steps": [
+    {
+     "sim": "hemorrhage-ct",
+     "ids": [
+      "c3",
+      "sim-caa",
+      "sim-cvt",
+      "sim-avm"
+     ],
+     "why": "Measure one bleed, then find the cause of three others."
+    },
+    {
+     "sim": "ich-first-day",
+     "ids": [
+      "deep",
+      "lobar"
+     ],
+     "why": "Two first days that need different decisions."
+    },
+    {
+     "sim": "subarachnoid-hemorrhage",
+     "ids": [
+      "c1"
+     ],
+     "why": "Begin with a sudden headache and stay with the patient for two weeks."
+    },
+    {
+     "sim": "caa",
+     "ids": [
+      "2",
+      "4",
+      "7"
+     ],
+     "why": "Three lobar or deep bleeds. Use the criteria to decide how sure you can be."
+    },
+    {
+     "sim": "aneurysm-avm",
+     "ids": [
+      "find-471",
+      "find-151",
+      "find-336",
+      "read-a"
+     ],
+     "why": "These aneurysms have not bled, unlike the one in the subarachnoid hemorrhage. Look for them, but not everyone has one. Then read an AVM on its angiogram."
+    }
+   ]
+  }
+ ]
+}

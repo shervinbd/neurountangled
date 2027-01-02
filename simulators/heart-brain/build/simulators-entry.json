@@ -1,0 +1,21 @@
+{
+ "slug": "heart-brain",
+ "title": "Heart–brain laboratory",
+ "group": "cause",
+ "summary": "Read real echo clips, bubble studies and rhythm recordings, then judge whether the finding caused the stroke.",
+ "inside": "12 lessons, 16 practice cases",
+ "picture": "Real ultrasound of the heart during a bubble study, with bubbles crossing into the left atrium",
+ "search": "Interactive laboratory for cardiac sources of stroke. Real echocardiogram clips, bubble studies and 24-hour Holter ECG recordings show atrial fibrillation, atrial cardiopathy, left atrial and ventricular thrombus, PFO, atrial septal aneurysm, pulmonary fistula, infective and nonbacterial endocarditis, papillary fibroelastoma, Lambl’s excrescences, aortic arch atheroma, and mechanical and bioprosthetic valves. Read each study, find the finding, then judge whether it is causal or incidental in two different patients.",
+ "page_title": "Heart–brain laboratory: cardiac sources of stroke on echo and ECG",
+ "page_description": "Read real echo clips, bubble studies and 24-hour rhythm recordings, then judge whether each finding caused the stroke or is incidental. 12 lessons, 16 cases.",
+ "track": {
+  "total": 16,
+  "of": "cases"
+ },
+ "level": "Advanced",
+ "minutes": 60,
+ "preview": {
+  "frames": 8,
+  "drag": "play the bubble study"
+ }
+}

@@ -1,0 +1,47 @@
+The pictures in brain/ and scans/ come from two sources. The patient's face is at the end.
+
+CT scans (brain/*-ct.webp, brain/*-c.webp and scans/*.webp):
+Teruelo Diaz R, Beltran Rodriguez I, Vigil Berrocal MA, Villanueva Balsera J. A multi-class, image-level labeled
+dataset of baseline non-contrast head CT for stroke triage. Complejo Asistencial Universitario de León, 2026.
+https://doi.org/10.5281/zenodo.21162781
+License: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Changes: slices chosen, cropped and resized. In brain/, two scans without the added infarct were turned into volumes,
+and the page adds a modeled infarct and modeled swelling to them. The questions, answers and midlines are ours.
+
+Infarct maps (brain/*-m1.webp, brain/*-m2.webp):
+adapted from the Digital 3D Brain MRI Arterial Territories Atlas, (c) 2021 Johns Hopkins University. Liu CF, Hsu J, Xu X, et al.
+Sci Data 2023;10:74, https://doi.org/10.1038/s41597-022-01923-0, https://github.com/Chin-Fu-Liu/Arterial_Atlas
+License: Creative Commons Attribution-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-sa/4.0/
+Changes: fitted to the two brains above, grouped into four infarcts, edges softened.
+These adapted maps are shared under the same license, CC BY-SA 4.0.
+
+The bending fields (brain/*-u.webp, brain/*-e.webp) and the numbers in brain/data.js were computed for this
+simulator with those maps and are under CC BY-SA 4.0 as well.
+
+The patient's face (face/*.webp) is a computer model of no real person, drawn for this simulator:
+Head shape: ICT FaceKit, https://github.com/ICT-VGL/ICT-FaceKit, under the MIT license:
+
+MIT License
+
+Copyright (c) 2020 USC Institute for Creative Technologies
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Skin color, hair and eyebrows: MakeHuman, https://www.makehumancommunity.org, CC0 1.0, fitted to the head and recolored.
+The pictures themselves are under CC BY 4.0 with the rest of the content.

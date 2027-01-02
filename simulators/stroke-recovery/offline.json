@@ -1,0 +1,26 @@
+{
+"size": 7004713,
+"files": {
+"LICENSE-CONTENT": "d557539df68e",
+"app.js": "9a9d6f44ca06",
+"brain.js": "f6cd71338b63",
+"data/LICENSE-FIBERS.txt": "d912c0164676",
+"data/arc-mask.webp": "d119cd9dee65",
+"data/arc.json": "4ca1e1949078",
+"data/arc.webp": "5680c1eba90e",
+"data/soop-mask.webp": "d257a8a2b2f5",
+"data/soop.json": "3cd8708941c7",
+"data/soop.webp": "4dcdfac74c81",
+"data/tracts.json": "54c954a9aa27",
+"facts.js": "a0cc4abdf4d4",
+"index.html": "e036327e91a5",
+"lib/three.module.min.js": "08fd7545d13d",
+"license.txt": "b688df5dbf87",
+"model.js": "116d7fab4357",
+"mri/brain.json": "4972e1a148bd",
+"mri/t1.webp": "2b2f48c37b27",
+"mri/vol.json": "501772e99cf1",
+"scan.js": "d3b6087f2762",
+"style.css": "ae24a0cf2bbf"
+}
+}

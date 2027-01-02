@@ -1,0 +1,9 @@
+{
+  "title": "Neurountangled: interactive simulators for learning stroke",
+  "upload_type": "software",
+  "creators": [{ "name": "Badihian, Shervin", "affiliation": "Hospital of the University of Pennsylvania", "orcid": "0000-0002-9140-3061" }],
+  "description": "<p>Neurountangled is a free set of 39 browser simulators and a clinical trials lab for learning stroke. Learners examine 3D patients, read real scans and angiograms, and work through practice cases with feedback. It covers the examination, localization, imaging, acute treatment, hemorrhage, cause, prevention and recovery. It also has pathways, assignments and live polls for instructors.</p><p>Use it at <a href=\"https://neurountangled.com\">neurountangled.com</a>. This record keeps the exact files of one version.</p><p><strong>For education only.</strong> Do not use it to care for a patient. It was developed with AI-assisted content creation and software development. Simulated annotations are educational representations and are not diagnostic ground truth.</p><p><strong>Licenses.</strong> This record holds material under several licenses. The code is under the MIT license. The original text, cases and drawings are under CC BY 4.0. Many scans, figures and 3D models come from other sources and keep their own licenses. Some may not be used commercially (CC BY-NC, CC BY-NC-SA, CC BY-NC-ND), some may not be shared in changed form (CC BY-NC-ND), and some must keep the same license when changed (CC BY-SA, CC BY-NC-SA). The file THIRD-PARTY.md lists those with extra conditions, and each simulator credits its sources on its page. Check there before you reuse a picture.</p>",
+  "license": "other-nc",
+  "keywords": ["stroke", "neurology", "medical education", "simulation", "neuroimaging", "open educational resource"],
+  "related_identifiers": [{ "identifier": "https://neurountangled.com", "relation": "isAlternateIdentifier", "resource_type": "software" }]
+}

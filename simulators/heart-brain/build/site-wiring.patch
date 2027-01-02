@@ -1,0 +1,81 @@
+diff --git a/README.md b/README.md
+index d831351..38d0675 100644
+--- a/README.md
++++ b/README.md
+@@ -45,6 +45,7 @@ This educational resource was developed with AI-assisted content creation and so
+ **Finding the cause**
+ 
+ - [Find the stroke cause](https://neurountangled.com/simulators/stroke-cause/): Read the infarct pattern, order tests one at a time and name the cause of the stroke.
++- [Heart–brain laboratory](https://neurountangled.com/simulators/heart-brain/): Read real echo clips, bubble studies and rhythm recordings, then judge whether the finding caused the stroke.
+ - [CNS vasculopathies](https://neurountangled.com/simulators/vasculopathies/): Watch RCVS, vasculitis, moyamoya and dissection change over time on an angiogram.
+ - [Cerebral venous thrombosis](https://neurountangled.com/simulators/venous-thrombosis/): Block a vein in a 3D model and follow the swelling and bleeding on the linked CT.
+ - [Cerebral amyloid angiopathy](https://neurountangled.com/simulators/caa/): Scroll an MRI with simulated amyloid angiopathy and watch the Boston criteria category change.
+diff --git a/assets/open-case.js b/assets/open-case.js
+index 923198e..e31e5c4 100644
+--- a/assets/open-case.js
++++ b/assets/open-case.js
+@@ -27,6 +27,7 @@
+     'subarachnoid-hemorrhage': { pick: (i, c) => document.getElementById(c[0]) },
+     'malignant-edema': { hash: 'practice', pick: nth('#dots button') },
+     'stroke-cause': { tab: /^Practice/, pick: nth('#strip button') },
++    'heart-brain': { tab: /^Practice/, pick: nth('#strip button') },
+     'venous-thrombosis': { hash: c => c[0].startsWith('scan') ? 'read' : 'cases', pick: at('scan', nth('#rlist button'), nth('#clist button')) },
+     caa: { tab: /^Practice/, pick: () => document.querySelector('#vars button[data-n="1"]'), times: i => i },
+     genetics: { hash: (c, i) => `case-${i + 1}` },
+diff --git a/simulators.json b/simulators.json
+index 487975d..81799d3 100644
+--- a/simulators.json
++++ b/simulators.json
+@@ -557,6 +557,27 @@
+     "drag": "change the infarct"
+    }
+   },
++  {
++   "slug": "heart-brain",
++   "title": "Heart–brain laboratory",
++   "group": "cause",
++   "summary": "Read real echo clips, bubble studies and rhythm recordings, then judge whether the finding caused the stroke.",
++   "inside": "12 lessons, 16 practice cases",
++   "picture": "Real ultrasound of the heart during a bubble study, with bubbles crossing into the left atrium",
++   "search": "Interactive laboratory for cardiac sources of stroke. Real echocardiogram clips, bubble studies and 24-hour Holter ECG recordings show atrial fibrillation, atrial cardiopathy, left atrial and ventricular thrombus, PFO, atrial septal aneurysm, pulmonary fistula, infective and nonbacterial endocarditis, papillary fibroelastoma, Lambl’s excrescences, aortic arch atheroma, and mechanical and bioprosthetic valves. Read each study, find the finding, then judge whether it is causal or incidental in two different patients.",
++   "page_title": "Heart–brain laboratory: cardiac sources of stroke on echo and ECG",
++   "page_description": "Read real echo clips, bubble studies and 24-hour rhythm recordings, then judge whether each finding caused the stroke or is incidental. 12 lessons, 16 cases.",
++   "track": {
++    "total": 16,
++    "of": "cases"
++   },
++   "level": "Advanced",
++   "minutes": 60,
++   "preview": {
++    "frames": 8,
++    "drag": "play the bubble study"
++   }
++  },
+   {
+    "slug": "vasculopathies",
+    "title": "CNS vasculopathies",
+diff --git a/tools/cases.mjs b/tools/cases.mjs
+index 6dee417..b5e118a 100644
+--- a/tools/cases.mjs
++++ b/tools/cases.mjs
+@@ -43,6 +43,7 @@ const out = {};
+ { const { CASES } = await load('subarachnoid-hemorrhage/cases.js'); out['subarachnoid-hemorrhage'] = list(CASES, c => [c.id, c.name, c.topic]); }
+ { const x = classic('malignant-edema/cases.js', 'CASES'); out['malignant-edema'] = list(x, (c, i) => { const a = c.q[0].o[c.q[0].a]; return [c.id, nth('Scan')(i), a.length < 9 ? `${c.q[0].t} ${a}` : a]; }); }
+ { const { CASES, CAUSES } = await load('stroke-cause/data.js'); out['stroke-cause'] = list(CASES, (c, i) => [c.id, P(i), `${c.who}. ${c.story}`]); }
++{ const { CASES } = await load('heart-brain/cases.js'); out['heart-brain'] = list(CASES, (c, i) => [c.id, `${C(i)}: ${c.topic.toLowerCase()}`, c.finding]); }
+ { const { READS } = await load('venous-thrombosis/js/reads.js'), { CASES } = await load('venous-thrombosis/js/cases.js');
+   out['venous-thrombosis'] = [...list(READS, (c, i) => ['scan-' + c.id, `Read scan ${i + 1}`, c.where ? c.where.replace(/^./, x => x.toUpperCase()) : 'No clot']), ...list(CASES, c => ['case-' + c.id, c.title, c.who])]; }
+ { const { CASES, CATS } = await load('caa/logic.js'); out.caa = list(CASES, (c, i) => [i, C(i), `${CATS[c.a].short}. ${c.v}`]); }
+diff --git a/tools/check-open.mjs b/tools/check-open.mjs
+index 5f72a29..c49201c 100644
+--- a/tools/check-open.mjs
++++ b/tools/check-open.mjs
+@@ -14,7 +14,7 @@ const RIGHT = {
+   'aneurysm-avm': press('.pick button', same), thrombectomy: '(i, c, L) => { const w = c[0].split("-")[0], q = w === "name" ? ".pick.wide button" : w === "find" ? ".picks .pick button" : ".pick button"; return [...document.querySelectorAll(q)][L.filter(x => x[0].split("-")[0] === w).indexOf(c)]?.getAttribute("aria-pressed") === "true"; }',
+   'stroke-ct': press('#strip button'), 'hemorrhage-ct': press('#strip button', "(x, c) => x[0].startsWith('sim') === c[0].startsWith('sim')"), 'stroke-mri': press('#strip button'), 'dual-energy-ct': press('#strip button'), 'small-vessel': press('#strip button'),
+   'carotid-occlusion': `(i, c, L) => (${press('#n-prc button', same)})(i, c, L) && c[0].startsWith("patient") || (${press('#n-real button,#n-still button', same)})(i, c, L) && c[0].startsWith("scan")`,
+-  'code-stroke': '(i, c) => /Go to the bedside/.test(document.body.innerText)', 'stroke-or-mimic': say, tia: '(i, c) => !!document.querySelector("#panel .chart")?.textContent.includes(c[1])', 'ich-first-day': '() => /Leave this patient/.test(document.body.innerText)', 'subarachnoid-hemorrhage': say, 'malignant-edema': press('#dots button'), 'stroke-cause': press('#strip button'),
++  'code-stroke': '(i, c) => /Go to the bedside/.test(document.body.innerText)', 'stroke-or-mimic': say, tia: '(i, c) => !!document.querySelector("#panel .chart")?.textContent.includes(c[1])', 'ich-first-day': '() => /Leave this patient/.test(document.body.innerText)', 'subarachnoid-hemorrhage': say, 'malignant-edema': press('#dots button'), 'stroke-cause': press('#strip button'), 'heart-brain': press('#strip button'),
+   'venous-thrombosis': '(i, c, L) => { const s = c[0].startsWith("scan"), k = s ? i : i - L.filter(x => x[0].startsWith("scan")).length, b = document.querySelectorAll(s ? "#rlist button" : "#clist button")[k]; return s ? b.matches("[aria-pressed=true],[aria-current],.on") : document.body.innerText.includes(c[1]); }',
+   caa: '(i) => document.querySelector("#ask").textContent.startsWith(`Case ${i + 1} of`)', genetics: press('#caseList button'), 'young-and-pregnancy': say, 'prevention-clinic': '(i, c) => { const [who, when] = c[2].split(", "); return document.body.innerText.includes(who + "\\n" + when) || document.body.innerText.includes(who) && document.body.innerText.includes(when) && !document.querySelector(".cards button")?.offsetParent; }'
+ };

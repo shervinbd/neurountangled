@@ -1,0 +1,11 @@
+// The debrief of each case. most: the finding that mattered most. other: what else it could have been.
+export const DEBRIEFS = {
+  j: { most: 'The small bright dot in the right Sylvian fissure. It hints at the blocked branch before you open the CTA.', other: 'A clot in M1. The CTA argues against it, because M1 fills well and the artery stops only in the Sylvian fissure.' },
+  k: { most: 'How dark the area is. It is a reason to ask again about the time last well. It cannot date the stroke, because the speed of the change differs between people.', other: 'A clot further along, in M2. But the artery already stops at the end of M1, and only faint branches fill beyond it.' },
+  l: { most: 'The CTA. With an NIHSS of 1 it is tempting to stop after the CT, but an artery is blocked and a large area is slow.', other: 'A TIA or a mimic, which a deficit this mild can also suggest. The blocked branch and the slow area make a stroke much more likely.' },
+  m: { most: 'The deep nuclei. The caudate, the lentiform nucleus and the internal capsule have all faded. That fits a block near the start of M1, before the deep branches.', other: 'A clot at the end of M1 or in M2. If it lay past the deep branches, the deep nuclei could have kept their blood.' },
+  n: { most: 'Reading the scans together. The CT is darkest in the front and the delay lies in the back, so neither one shows the whole injury.', other: 'A small stroke in the back of the territory, if you read only the maps. The CT shows that the front is injured too.' },
+  h: { most: 'The width of the dark area. Eight of the ten regions are affected, however small the core looks on the map.', other: 'A block of M1 alone. The MCA trunk does not fill in either case, so follow the internal carotid artery up to the point where it stops.' },
+  o: { most: 'What is absent. The CT shows no clear early change, and yet M1 is blocked. A score of 10 does not exclude a blocked artery.', other: 'Early or old infarcts, if you take the wide sulci for lost tissue. They are atrophy.' },
+  p: { most: 'Knowing what is noise. The bright and black spots on the maps lie in the ventricles, so they do not mark a slow area.', other: 'Normal scans fit a transient attack, a small lesion below what the scans can show, or a cause other than stroke.' },
+};

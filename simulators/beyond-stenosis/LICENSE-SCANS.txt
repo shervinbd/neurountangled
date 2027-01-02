@@ -1,0 +1,21 @@
+Scans, models and pictures in this simulator
+
+plaques/
+Eulzer P, Richter K, Probst T, Hundertmark A, Lawonn K. A Dataset of Reconstructed Carotid Bifurcation Lumen and Plaque Models with Centerline Tree and Simulated Hemodynamics, version 2.0.1, https://doi.org/10.5281/zenodo.7634643, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Method: https://doi.org/10.1111/cgf.14808.
+Cases w_021 right, w_029 right, w_020 right, w_047 right, w_025 right and w_052 left. Changes: triangles reduced, positions rounded to 0.005 mm, systolic wall shear stress scaled to 255 steps. Narrowing and plaque volume were measured by build/bake.py and are not part of the dataset.
+
+real/ (all CC BY 4.0; panels cut out, converted to WebP; arrows, letters and lines are the authors' own)
+- iph-*, ulcer-*: Lee CR, et al. Diagnostics 2022, figure 2, https://doi.org/10.3390/diagnostics12102321
+- out-*: Zedde M, et al. J Clin Med 2024, figure 6, https://doi.org/10.3390/jcm13061696
+- cap-*: Truong M, et al. PLoS One 2022, figure 2, https://doi.org/10.1371/journal.pone.0265598
+- web-*: Liang S, et al. Front Neurosci 2023, figure 1, https://doi.org/10.3389/fnins.2023.1104212
+- fft-*: Müller MD, et al. Front Neurol 2022, figure 1, https://doi.org/10.3389/fneur.2022.993559
+
+scans/L*-d.webp
+Rorden C, Absher J, Newman-Norlund R. Stroke Outcome Optimization Project, OpenNeuro ds004889, version 1.1.2, https://doi.org/10.18112/openneuro.ds004889.v1.1.2, CC0 1.0. Copied from the "stroke-cause" simulator: resliced to about 6 mm, brightness scaled, saved as WebP. No lesion was added or altered.
+
+scans/brain-ct.webp
+Teruelo Diaz R, Beltran Rodriguez I, Vigil Berrocal MA, Villanueva Balsera J. A multi-class, image-level labeled dataset of baseline non-contrast head CT for stroke triage. Complejo Asistencial Universitario de León, 2026. https://doi.org/10.5281/zenodo.21162781, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). One slice, copied from the "malignant-edema" simulator. Changes: turned upright, cropped, resized, brightness set, saved as WebP. The page adds infarcts and colors to it.
+
+scans/brain-added.webp
+The places of the added infarcts and colors. Drawn for this simulator by build/brainct.py. They come from no patient. CC BY 4.0.

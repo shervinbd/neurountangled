@@ -1,0 +1,11 @@
+Files in scans/ are adapted from four datasets, all released under CC0 1.0 (public domain):
+s*, t*: Stroke Outcome Optimization Project, Rorden C, Absher J, Newman-Norlund R, OpenNeuro ds004889, https://doi.org/10.18112/openneuro.ds004889.v1.1.2
+p*: Precision Aging Network, Barnes CA, et al., OpenNeuro ds007522, https://openneuro.org/datasets/ds007522
+d*: Dallas Lifespan Brain Study, Park DC, et al., OpenNeuro ds004856, https://openneuro.org/datasets/ds004856, Sci Data 2025;12:846
+l*: MPI-Leipzig Mind-Brain-Body dataset, Babayan A, Erbey M, Kumral D, et al., OpenNeuro ds000221, https://doi.org/10.18112/openneuro.ds000221.v1.0.0, Sci Data 2019;6:180308
+Changes: straightened, series lined up, resliced, brightness scaled and saved as images. No lesion was added.
+Files ending in m.webp are outlines made by computer from the scans.
+
+real/microinfarct.webp is under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/):
+Jolink WMT, van Veluw SJ, Ferro DA, et al. Neurology 2025;105:e213642, Figure 1, https://doi.org/10.1212/WNL.0000000000213642
+Changes: cropped to panels G to I and converted to WebP.

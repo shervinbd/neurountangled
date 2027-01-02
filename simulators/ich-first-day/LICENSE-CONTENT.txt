@@ -1,0 +1,10 @@
+The text, the cases and the teaching in this simulator are
+Copyright (c) 2026 Shervin Badihian and are released under the
+Creative Commons Attribution 4.0 International license (CC BY 4.0).
+
+https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt them for any purpose, including commercially,
+if you give credit and say whether you changed anything.
+
+The scans are not covered by this license. See LICENSE-SCANS.txt.

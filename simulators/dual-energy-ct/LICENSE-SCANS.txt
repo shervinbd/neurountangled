@@ -1,0 +1,69 @@
+Files in scans/ are made from the ISLES'24 dataset, Riedel EO, de la Rosa E, et al., https://doi.org/10.5281/zenodo.17652035,
+https://doi.org/10.48550/arXiv.2408.11142, CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Changes: leveled, cropped and compressed. Blood, contrast, calcium and swelling were added by computer and are not findings of those patients.
+These files are under the same license.
+
+Files in figs/ are single panels of published figures, cropped, resized and converted to WebP. The name before the dash is listed here.
+
+grk3: Grkovski R, et al. A novel dual-energy CT method for detection and differentiation of intracerebral hemorrhage from contrast extravasation. Clin Neuroradiol. 2023;33:171-177. Figure 3. https://doi.org/10.1007/s00062-022-01198-3
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+grk2: Grkovski R, et al. A novel dual-energy CT method for detection and differentiation of intracerebral hemorrhage from contrast extravasation. Clin Neuroradiol. 2023;33:171-177. Figure 2. https://doi.org/10.1007/s00062-022-01198-3
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+liu1: Liu K, et al. The role of dual energy CT in evaluating hemorrhagic complications at different stages after thrombectomy. Front Neurol. 2020;11:583411. Figure 1. https://doi.org/10.3389/fneur.2020.583411
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+liu2: Liu K, et al. The role of dual energy CT in evaluating hemorrhagic complications at different stages after thrombectomy. Front Neurol. 2020;11:583411. Figure 2. https://doi.org/10.3389/fneur.2020.583411
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+zao3: Zaouak Y, et al. Differentiation between cerebral hemorrhage and contrast extravasation using dual energy computed tomography. J Belg Soc Radiol. 2020;104:70. Figure 3. https://doi.org/10.5334/jbsr.2083
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+zao4: Zaouak Y, et al. Differentiation between cerebral hemorrhage and contrast extravasation using dual energy computed tomography. J Belg Soc Radiol. 2020;104:70. Figure 4. https://doi.org/10.5334/jbsr.2083
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+cal1: Song F, Zhang F. Differential diagnosis of acute intracranial hemorrhage and calcification by cranial dual-energy computed tomography. J Int Med Res. 2023;51:03000605231193935. Figure 1. https://doi.org/10.1177/03000605231193935
+   CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/
+
+cal2: Song F, Zhang F. Differential diagnosis of acute intracranial hemorrhage and calcification by cranial dual-energy computed tomography. J Int Med Res. 2023;51:03000605231193935. Figure 2. https://doi.org/10.1177/03000605231193935
+   CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/
+
+cal3: Song F, Zhang F. Differential diagnosis of acute intracranial hemorrhage and calcification by cranial dual-energy computed tomography. J Int Med Res. 2023;51:03000605231193935. Figure 3. https://doi.org/10.1177/03000605231193935
+   CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/
+
+cie: Shen Y, Ye T. Dual-energy computed tomography for diagnosing contrast-induced encephalopathy mimicking intracranial hemorrhage. Diagnostics. 2025;15:2426. Figure 1 to 3. https://doi.org/10.3390/diagnostics15192426
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+sed: Hsu CCT, et al. Principles and clinical application of dual-energy computed tomography in the evaluation of cerebrovascular disease. J Clin Imaging Sci. 2016;6:27. Figure 4. https://doi.org/10.4103/2156-7514.185003
+   CC BY-NC-SA 3.0, https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+met: Hsu CCT, et al. Principles and clinical application of dual-energy computed tomography in the evaluation of cerebrovascular disease. J Clin Imaging Sci. 2016;6:27. Figure 5. https://doi.org/10.4103/2156-7514.185003
+   CC BY-NC-SA 3.0, https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+sul: Stanton M, Sparti G. Use of dual-energy computed tomography post endovascular treatment of cerebral aneurysm. Surg Neurol Int. 2021;12:225. Figure 3 and 4. https://doi.org/10.25259/SNI_41_2021
+   CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+svi: Chen H, et al. Clinical applications of dual-energy computed tomography for acute ischemic stroke. Stroke Vasc Interv Neurol. 2024;4:e001193. Figure 1. https://doi.org/10.1161/SVIN.123.001193
+   CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/
+
+iv: Almqvist H, et al. Dual-energy CT follow-up after stroke thrombolysis alters assessment of hemorrhagic complications. Front Neurol. 2020;11:357. Figure 3. https://doi.org/10.3389/fneur.2020.00357
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+erb: Mangesius S, et al. Dual-energy computed tomography in acute ischemic stroke: state-of-the-art. Eur Radiol. 2021;31:4138-4147. Figure 1. https://doi.org/10.1007/s00330-020-07543-9
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+clot: Mangesius S, et al. Dual-energy computed tomography in acute ischemic stroke: state-of-the-art. Eur Radiol. 2021;31:4138-4147. Figure 4. https://doi.org/10.1007/s00330-020-07543-9
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+kev: Chen H, et al. Clinical applications of dual-energy computed tomography for acute ischemic stroke. Stroke Vasc Interv Neurol. 2024;4:e001193. Figure 2. https://doi.org/10.1161/SVIN.123.001193
+   CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/
+
+ede: Singer L, et al. AI-assisted edema map optimization improves infarction detection in twin-spiral dual-energy CT. Brain Sci. 2025;15:821. Figure 4. https://doi.org/10.3390/brainsci15080821
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+del: Wang T, et al. Hemorrhagic transformation assessment based on dual energy CT of immediately and twenty-four hours after endovascular thrombectomy. Diagnostics. 2023;13:2493. Figure 3. https://doi.org/10.3390/diagnostics13152493
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+clip: Hsu CCT, et al. Principles and clinical application of dual-energy computed tomography in the evaluation of cerebrovascular disease. J Clin Imaging Sci. 2016;6:27. Figure 10. https://doi.org/10.4103/2156-7514.185003
+   CC BY-NC-SA 3.0, https://creativecommons.org/licenses/by-nc-sa/3.0/

@@ -1,0 +1,9 @@
+All files in scans/ except bleed-ct.webp are adapted from the ISLES'24 dataset (https://doi.org/10.5281/zenodo.17652035)
+and are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Changes: scans straightened, resliced and converted to images.
+Please cite Riedel EO, et al. arXiv:2408.11142 and de la Rosa E, et al. arXiv:2408.10966.
+
+scans/bleed-ct.webp is adapted from the PHE-SICH-CT-IDS dataset (https://doi.org/10.6084/m9.figshare.23957937.v4), CC BY 4.0.
+Changes: cropped and converted to images.
+Please cite Ma D, et al. Comput Biol Med. 2024;173:108342 (https://doi.org/10.1016/j.compbiomed.2024.108342).

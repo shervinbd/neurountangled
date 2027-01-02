@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genetic stroke simulator: CADASIL, moyamoya and more | Neurountangled</title>
+<meta name="description" content="Explore 11 inherited diseases of the brain’s vessels, including CADASIL, CARASIL, moyamoya and familial cavernomas, from gene and family tree to MRI."><!-- search --><link rel="canonical" href="https://neurountangled.com/simulators/genetics/"><meta property="og:type" content="website"><meta property="og:site_name" content="Neurountangled"><meta property="og:title" content="Genetic stroke simulator: CADASIL, moyamoya and more"><meta property="og:description" content="Explore 11 inherited diseases of the brain’s vessels, including CADASIL, CARASIL, moyamoya and familial cavernomas, from gene and family tree to MRI."><meta property="og:url" content="https://neurountangled.com/simulators/genetics/"><meta property="og:image" content="https://neurountangled.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Genetic stroke simulator: CADASIL, moyamoya and more", "description": "Explore 11 inherited diseases of the brain’s vessels, including CADASIL, CARASIL, moyamoya and familial cavernomas, from gene and family tree to MRI.", "url": "https://neurountangled.com/simulators/genetics/", "learningResourceType": "Simulation", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Shervin Badihian", "url": "https://orcid.org/0000-0002-9140-3061"}, "isPartOf": {"@type": "WebSite", "name": "Neurountangled", "url": "https://neurountangled.com/"}, "educationalLevel": "Advanced", "timeRequired": "PT55M", "teaches": ["Recognize the clues that point to an inherited disease of the brain's vessels", "Choose the most useful genetic or imaging test", "Explain what a result means for the patient and the family"]}</script><!-- /search -->
+<link rel="stylesheet" href="style.css?v=20261227refs3">
+<link rel="stylesheet" href="../../assets/fonts.css?v=1">
+</head>
+<body>
+<script src="../../assets/bar.js?v=5efb5c0d" data-sim="genetics" data-group="Cause, prevention and recovery" data-next="prevention-clinic" data-next-title="Secondary prevention clinic"></script><script src="../../assets/label.js?v=1"></script>
+<header>
+  <div class="in">
+    <h1>Cerebrovascular genetics lab</h1>
+    <nav aria-label="Sections"><a href="#explore">Diseases</a><a href="#genetics">Genetics</a><a href="#compare">Compare</a><a href="#cases">Practice</a><a href="#sources">About</a></nav>
+  </div>
+</header>
+
+<main>
+<section id="v-explore" class="view">
+  <div class="pick"><div class="in scroll" id="picker" role="group" aria-label="Choose a disease"></div></div>
+  <div class="hero"><div class="in lab">
+    <div class="scanbox">
+      <div class="frame" id="frame" data-img="added">
+        <canvas id="scan" width="288" height="344" role="img" tabindex="0"></canvas>
+        <div id="marks"></div><i id="xh" hidden></i>
+        <div class="load" id="load" role="status" hidden></div>
+        <span class="tag tl" id="tagSeq"></span><span class="tag tr" id="tagLv"></span><span class="tag ml">R</span><span class="tag mr">L</span>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+      <div class="stack-bar" id="bar"><button type="button" id="down" aria-label="One slice down">&minus;</button><div class="trk"><div class="ticks" id="ticks"></div><input type="range" id="slice" min="0" max="39" step="1" aria-label="Slice, bottom to top of the brain"></div><button type="button" id="up" aria-label="One slice up">+</button></div>
+      <p class="fine"><b id="refN">Simulated lesions on one adult reference MRI.</b> <span id="seqUse"></span></p>
+    </div>
+    <div class="ctl">
+      <h2 id="dName"></h2>
+      <p class="full" id="dFull"></p>
+      <p class="hook" id="dHook"></p>
+      <div class="seg" id="seqs" role="group" aria-label="Imaging sequence"></div>
+      <div class="seg" id="levels" role="group" aria-label="Jump to a region"></div>
+      <label class="slide" for="stage"><span id="stLab"></span><b id="stName"></b></label>
+      <input type="range" id="stage" min="0" max="5" step="1">
+      <p class="note" id="stNote"></p>
+      <div class="row">
+        <button type="button" id="labels" aria-pressed="false">Show labels</button>
+        <button type="button" id="normal" aria-pressed="false">Compare with normal</button>
+        <button type="button" id="bypass" aria-pressed="false">Add bypass</button>
+        <button type="button" class="pri" id="find">Find the lesion</button>
+      </div>
+      <div id="finds"></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in two">
+    <div><h3>In the vessel wall</h3><div class="wallrow"><figure><svg id="wallN" viewBox="-110 -110 220 220" role="img" aria-label="Healthy small artery in cross-section"></svg><figcaption id="wallNC"></figcaption></figure><figure><svg id="wallD" viewBox="-110 -110 220 220" role="img"></svg><figcaption id="wallCap"></figcaption></figure></div><p id="wallText"></p><p class="fine">Schematic; follows the stage slider above.</p></div>
+    <div><h3>From gene to vessel</h3><dl id="gene"></dl><p id="mech"></p></div>
+  </div></div>
+
+  <div class="band pink"><div class="in">
+    <h3>Clinical course by age</h3>
+    <div id="course"></div>
+    <div class="nums" id="nums"></div>
+  </div></div>
+
+  <div class="band"><div class="in two">
+    <div><h3>Beyond the brain</h3><ul id="beyond"></ul></div>
+    <div><h3>How to confirm it</h3><ul id="dx"></ul></div>
+  </div><div class="in" id="bars"></div></div>
+  <div class="band dark"><div class="in"><h3>The trap</h3><p class="trap" id="pit"></p></div></div>
+</section>
+
+<section id="v-genetics" class="view" hidden>
+  <div class="hero"><div class="in">
+    <h2>Build a family, follow the variant</h2>
+    <p class="lead">Set each parent’s genotype and what is known of their health, then draw families. The children show who inherits the variant, not who becomes ill.</p>
+    <div class="lab g">
+      <div class="paper"><svg id="ped" viewBox="0 0 640 330" role="img" aria-label="Simulated pedigree"></svg><p class="fine key" id="pedKey"></p></div>
+      <div class="ctl">
+        <label for="iDis">Disease</label><select id="iDis"></select>
+        <div class="pair"><div><label for="iFa">Father’s genotype</label><select id="iFa"></select></div><div><label for="iMo">Mother’s genotype</label><select id="iMo"></select></div><div><label for="iFaP">Father’s health</label><select id="iFaP"></select></div><div><label for="iMoP">Mother’s health</label><select id="iMoP"></select></div></div>
+        <label class="slide" for="iKids"><span>Children</span><b id="iKidsV"></b></label><input type="range" id="iKids" min="1" max="10" value="6">
+        <label class="ck" for="iHyp" id="iHypRow"><input type="checkbox" id="iHyp">Add a hypothetical penetrance</label>
+        <div id="iPenBox" hidden><label class="slide" for="iPen"><span>Hypothetical penetrance</span><b id="iPenV"></b></label><input type="range" id="iPen" min="0" max="100" value="50"><p class="fine">Made up for practice; not an estimate for this disease. Affected here means ever having symptoms by old age, among people with the genotype that can cause the disease. Real figures depend on the variant, age and what is counted.</p></div>
+        <div class="row"><button type="button" class="pri" id="iGo">Draw another family</button><button type="button" id="i1000">Simulate 1,000 children</button></div>
+        <div id="punnett"></div>
+        <p class="note" id="iText" role="status"></p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Count the cysteines in NOTCH3</h2>
+    <p class="lead">The receptor has 34 EGF-like repeats, each held by six cysteines in three bridges. Pick a repeat and a change.</p>
+    <div class="beads" id="beads" role="group" aria-label="EGF-like repeats 1 to 34"></div>
+    <p class="fine key"><i class="k h"></i>High risk <i class="k m"></i>Medium <i class="k l"></i>Low <i class="k u"></i>Too few data to classify. The groups apply only to variants that add or remove a cysteine.</p>
+    <div class="two">
+      <svg id="egf" viewBox="0 0 520 250" role="img"></svg>
+      <div><div class="seg" id="muts" role="group" aria-label="Type of change"></div><p class="verdict" id="egfV" role="status"></p><p id="egfT"></p><div class="row" id="egfEx"></div></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Read the variant report</h2>
+    <p class="lead">Laboratories sort each variant into one of five classes. The class describes the variant, not the patient: it does not say whether, when or how badly someone will be ill.</p>
+    <div class="stackwrap"><table class="stack"><thead><tr><th>Class</th><th>What it means</th><th>What to do with it</th></tr></thead><tbody>
+      <tr><td data-l="Class">Pathogenic</td><td data-l="Meaning">Strong evidence that it can cause disease</td><td data-l="Use">Supports a diagnosis if the patient fits. Relatives can be offered testing for this variant</td></tr>
+      <tr><td data-l="Class">Likely pathogenic</td><td data-l="Meaning">More than 90% certain</td><td data-l="Use">Usually used like pathogenic, with the doubt stated</td></tr>
+      <tr><td data-l="Class">Uncertain significance</td><td data-l="Meaning">Too little evidence, or evidence that conflicts</td><td data-l="Use">Not for diagnosis or for predicting risk in relatives. Testing chosen relatives can help the laboratory reclassify it</td></tr>
+      <tr><td data-l="Class">Likely benign</td><td data-l="Meaning">More than 90% certain that it is harmless</td><td data-l="Use">Look for another cause</td></tr>
+      <tr><td data-l="Class">Benign</td><td data-l="Meaning">Strong evidence that it is harmless</td><td data-l="Use">Look for another cause</td></tr>
+    </tbody></table></div>
+    <p class="fine">Evidence includes how common the variant is, whether it tracks with disease in families, laboratory studies and computer prediction. Databases can disagree, and classes change, so ask when a result was last reviewed. See <a href="https://doi.org/10.1038/gim.2015.30" target="_blank" rel="noopener">Richards et al., 2015</a>.</p>
+  </div></div>
+
+  <div class="band pink"><div class="in">
+    <h2>One hit or two: a model of how cavernomas start</h2>
+    <p class="lead">Each square is a patch of brain endothelium. In familial disease every patch begins with one KRIT1, CCM2 or PDCD10 copy already altered. Press play and age both people together.</p>
+    <div class="hits"><figure><canvas id="hitF" width="400" height="240"></canvas><figcaption><b id="nF">0</b> modeled events, inherited first hit</figcaption></figure><figure><canvas id="hitS" width="400" height="240"></canvas><figcaption><b id="nS">0</b> modeled events, no inherited hit</figcaption></figure></div>
+    <div class="hitctl"><button type="button" class="pri" id="hitGo">Play</button><button type="button" id="hitNew">New people</button><div><label class="slide" for="hitAge"><span>Age</span><b id="hitAgeV"></b></label><input type="range" id="hitAge" min="0" max="80" value="0"></div><div><label class="slide" for="hitRate"><span>Chance of a local hit</span><b id="hitRateV"></b></label><input type="range" id="hitRate" min="1" max="10" value="3"></div></div>
+    <p class="fine">Illustrative model with an exaggerated hit rate. Pale: no loss. Mid pink: one copy lost. Dark red: both lost, a modeled event. It is not a count of cavernomas a person would have. The model leaves out other routes: sporadic lesions often carry activating somatic variants in PIK3CA or MAP3K3 instead of, or as well as, loss of a CCM gene. See <a href="https://doi.org/10.1056/NEJMoa2100440" target="_blank" rel="noopener">Peyre et al., 2021</a> and <a href="https://doi.org/10.1093/brain/awab117" target="_blank" rel="noopener">Hong et al., 2021</a>.</p>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Narrow a pipe, watch the flow</h2>
+    <p class="lead">Small changes in radius matter because flow through an ideal tube follows the fourth power of its radius.</p>
+    <div class="phys"><svg viewBox="-100 -100 200 200" role="img" aria-label="Tube in cross-section"><circle r="96" fill="var(--pink)"/><circle r="90" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 6"/><circle id="phC" fill="var(--red)"/></svg>
+      <div><label class="slide" for="phR"><span>Radius</span><b id="phRV"></b></label><input type="range" id="phR" min="10" max="100" step="5" value="70"><div class="phb"><i id="phB"></i></div><p class="verdict" id="phQ" role="status"></p><p class="fine">Poiseuille’s relation for steady, smooth flow of a simple fluid in a rigid tube, with length and pressure difference held fixed. Brain arteries dilate, blood is not a simple fluid and collaterals add flow, so this does not estimate brain perfusion or reserve in any patient.</p></div></div>
+  </div></div>
+</section>
+
+<section id="v-compare" class="view" hidden>
+  <div class="hero"><div class="in">
+    <h2>Which disease fits these findings?</h2>
+    <p class="lead">Tick what your patient has. You will see what each disease explains, what argues against it and what it leaves unexplained. Common acquired causes are listed too.</p>
+    <div class="lab m"><div id="feats"></div><div class="rank" tabindex="0" role="region" aria-label="How each disease fits"><div class="row top"><button type="button" id="mClear">Clear</button><button type="button" id="mRand">Try an example</button></div><div id="rank" role="status"></div><p class="fine">A teaching aid. The links between findings and diseases were chosen for this page. It covers a few inherited diseases, and most strokes have other causes. An unticked box means not recorded, not absent.</p></div></div>
+  </div></div>
+  <div class="band"><div class="in"><h3>Side by side</h3><div class="stackwrap"><table class="stack" id="tbl"><thead><tr><th>Disease</th><th>Gene</th><th>Inheritance</th><th>First clue</th><th>Imaging signature</th></tr></thead><tbody></tbody></table></div>
+  <h3 class="gap">Neighbors to keep in mind</h3><div class="three" id="near"></div></div></div>
+</section>
+
+<section id="v-cases" class="view" hidden>
+  <div class="pick"><div class="in scroll" id="caseList" role="group" aria-label="Choose a case"></div></div>
+  <div class="hero"><div class="in lab c">
+    <div class="scanbox"><div class="frame" id="cframe" data-img="added"><canvas id="cscan" width="288" height="344" role="img" tabindex="0" aria-label="Scan for this case"></canvas><div class="load" id="cload" role="status" hidden></div><span class="tag tl" id="ctag"></span><span class="tag tr" id="ctagLv"></span><span class="tag ml">R</span><span class="tag mr">L</span></div><div class="stack-bar" id="cbar"><button type="button" id="cdown" aria-label="One slice down">&minus;</button><div class="trk"><input type="range" id="cslice" min="0" max="39" step="1" aria-label="Slice, bottom to top of the brain"></div><button type="button" id="cup" aria-label="One slice up">+</button></div><div class="seg" id="cseq" role="group" aria-label="Imaging sequence"></div><div class="seg" id="clev" role="group" aria-label="Jump to a region"></div><p class="fine"><b id="crefN">Simulated lesions on one adult reference MRI.</b> <span id="cAdult" hidden>This patient is a child, so size and myelination will not match.</span></p></div>
+    <div class="ctl"><h2 id="cT"></h2><p class="hx" id="cH"></p><div id="cQ"></div></div>
+  </div></div>
+  <div class="band pink"><div class="in score"><p><b id="scN">0</b> of <span id="scD">42</span> right on the first try</p><button type="button" id="scR">Start over</button><p class="fine">Patients are invented for teaching.</p></div></div>
+</section>
+
+<section id="v-sources" class="view" hidden>
+  <div class="hero"><div class="in"><h2>About this simulator</h2><!-- goals --><div style="margin:14px 0 24px;max-width:68ch"><p style="margin:0"><b>What you practice here</b></p><ul style="margin:6px 0;padding-left:1.2em;list-style:disc"><li style="margin:4px 0">Recognize the clues that point to an inherited disease of the brain&#x27;s vessels</li><li style="margin:4px 0">Choose the most useful genetic or imaging test</li><li style="margin:4px 0">Explain what a result means for the patient and the family</li></ul><p style="margin:0">Takes about 4 minutes per case, 55 minutes in all.</p></div><!-- /goals --><p class="lead">This page is for education. It does not cover treatment, testing of children, family planning or insurance, and it does not replace specialist advice. Literature checked December 2026.</p>
+  <p>This educational resource was developed with AI-assisted content creation and software development. Simulated annotations are educational representations and are not diagnostic ground truth.</p>
+  <h3>How the images were made</h3>
+  <ul class="how">
+    <li><b>Reference scan.</b> One adult volunteer from the open <a href="https://doi.org/10.18112/openneuro.ds000221.v1.0.0" target="_blank" rel="noopener">MPI-Leipzig Mind-Brain-Body dataset</a> (OpenNeuro ds000221, version 1.0.0, subject 010259, CC0). The volunteer was recruited as healthy. Their genotype is not known.</li>
+    <li><b>Processing.</b> FLAIR, T2, T1, susceptibility and diffusion images were aligned to one another, resampled to 40 slices 3 mm apart with 0.67 mm pixels, and rescaled in brightness. Fine detail is lost, and slices do not match a clinical protocol.</li>
+    <li><b>Lesions.</b> All are painted in by code to show typical patterns. Position, size and number are illustrative and do not come from patients.</li>
+    <li><b>Contrast.</b> The volunteer had no contrast. The T1 + contrast images are estimated from the other sequences.</li>
+    <li><b>Angiograms and vessel sections.</b> Drawn entirely by code. The angiogram combines carotid and vertebral injections in one frontal view, which no single real injection shows.</li>
+    <li><b>Children.</b> The same adult brain is used for every age, including the infant case.</li>
+    <li><b>Course charts.</b> Age bands are simplified for teaching.</li>
+  </ul></div></div>
+  <div class="band pink" id="copyright"><div class="in">
+    <h2>Copyright and reuse</h2>
+    <p>© 2026 Shervin Badihian. Open for reuse. The code, text, cases, drawings and simulated lesions are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: share and adapt them, with credit.</p>
+    <h3 style="margin-top:20px">Material from other sources</h3>
+    <ul class="how">
+      <li>Brain MRI: one healthy volunteer from the <a href="https://doi.org/10.18112/openneuro.ds000221.v1.0.0">MPI-Leipzig Mind-Brain-Body dataset, OpenNeuro ds000221</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Aligned, resampled and rescaled in brightness, with simulated lesions added. The T1 + contrast images are estimated.</li>
+      <li>Typefaces: <a href="../../assets/fonts/figtree-LICENSE.txt">Figtree</a> and <a href="../../assets/fonts/rounded-LICENSE.txt">Rounded M+ 1c</a>, SIL Open Font License 1.1. Changed: Rounded M+ 1c keeps Latin letters only.</li>
+    </ul></div></div>
+  <div class="band"><div class="in"><h2>References</h2><ol id="refs"></ol></div></div>
+</section>
+</main>
+<footer><div class="in"><p>For teaching. Simulated disease on one adult volunteer’s MRI, invented patients. Not for clinical decisions.</p><p>© 2026 Shervin Badihian. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>. <a href="#sources">Sources and reuse</a></p></div></footer>
+<script src="scan.js?v=20261227refs3"></script>
+<script src="data.js?v=20261227refs3"></script>
+<script src="lesions.js?v=20261227refs3"></script>
+<script src="wall.js?v=20261227refs3"></script>
+<script src="app.js?v=20261227refs3"></script>
+</body>
+</html>

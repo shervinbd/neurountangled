@@ -1,0 +1,28 @@
+// The debrief of each case. most: what mattered most (for Find the cause, that is why in cases.js). other: what else it could have been. Without it, next (Measure and read) or mind (Find the cause) in cases.js is used.
+// to: where to practice after a missed cause.
+export const DEBRIEFS = {
+  c1: { most: 'The site. A small bleed deep in the thalamus of someone with severe hypertension points to one small deep artery.', other: 'A vessel lesion behind the clot, which CTA can show. The faint spots further forward are a look-alike for blood: calcium, on both sides.' },
+  c2: { most: 'His age. The putamen fits hypertension, but at 31 that is not a reason to stop looking.' },
+  c3: { most: 'The gray part of the clot. It is easy to leave out, which makes the volume too small. Beside the bright part, it is also what forms the blend sign.', other: 'Hypertension is the likeliest cause at this site. The main alternative is a vessel lesion behind the clot, which CTA can show.' },
+  c4: { most: 'The satellite and the deeply notched edge. The clot is only about 10 mL, and these signs are the reason to watch it for growth.', other: 'Hypertension is the likeliest cause at this site. The main alternative is a vessel lesion behind the clot, which CTA can show.' },
+  c5: { most: 'What is absent: a history of hypertension. The site looks typical, but the usual cause cannot be assumed.' },
+  c6: { most: 'The pregnancy. It changes what comes next, because the veins need a look as well as the arteries.' },
+  c7: { most: 'The narrow right ventricle. A clot of about 12 mL is not large, and it still presses on what lies next to it.' },
+  c8: { most: 'The midline, pushed to the right. Of everything on this scan, it is the finding that cannot wait.' },
+  c9: { most: 'The blood in the Sylvian fissure. It is easy to pass over, and it raises the question of an aneurysm.' },
+  c10: { most: 'The gray part at the back of the clot. It is only a little denser than brain, so it is easy to leave out of the measurement.', other: 'At a lobar site the list is long: amyloid angiopathy in an older adult, a vessel lesion, a tumor, a blood thinner or a head injury. The history is unknown, so ask about each of them.' },
+  c11: { most: 'The site. The clot lies above the tentorium, in the temporal and occipital lobes. Calling it cerebellar would change both the likely causes and the plan.', other: 'At a lobar site the list is long: amyloid angiopathy in an older adult, a vessel lesion, a tumor, a blood thinner or a head injury. The history is unknown, so ask about each of them.' },
+  c12: { most: 'The fourth ventricle. It is pushed aside, and the ventricles above it are large, so fluid is already backing up.', other: 'Hypertension is the likeliest cause at this site. The main alternative is a vessel lesion behind the clot, which CTA can show.' },
+  c13: { most: 'The blood in the fourth ventricle. The clot is under 5 mL, but blood there can block the flow of fluid.' },
+  'sim-an': { to: ['aneurysm-avm'] },
+  'sim-caa': { other: 'A metastasis, if there had been wide swelling or an enhancing nodule. A blood thinner can also be behind a lobar bleed, so ask.', to: ['caa'] },
+  'sim-cvt': { other: 'An arterial infarct that bled, if the dark area had fit one artery. Contusions, if she had fallen and the bleeds sat where brain meets rough bone.', to: ['venous-thrombosis'] },
+  'sim-htn': { other: 'A vessel lesion, if CTA had shown an aneurysm, a nidus or an early vein. A blood thinner can add to the bleeding, so ask.', to: ['ich-first-day/deep'] },
+  'sim-met': { other: 'A cavernous malformation, if there had been little swelling and only one lesion. An infarct that bled, if the dark area had reached the cortex and fit one artery.', to: ['stroke-mri'] },
+  'sim-avm': { other: 'A ruptured aneurysm, if CTA had shown a sac on an artery and no early vein. A dural fistula can also fill a vein early, but it has no nidus in the brain.', to: ['aneurysm-avm'] },
+  'sim-cav': { other: 'An arteriovenous malformation, if CTA had shown a large feeding artery and an early vein. A tumor, if the swelling had been wide.', to: ['aneurysm-avm'] },
+  'sim-oac': { other: 'Amyloid angiopathy, which also bleeds in the lobes and is common at his age. It can be present as well.', to: ['ich-first-day/xa'] },
+  'sim-ht': { to: ['malignant-edema'] },
+  'sim-tr': { other: 'A bleed that caused the fall. If the blood had been deep, or beside a large artery, an aneurysm or hypertension would have come first.', to: ['aneurysm-avm'] },
+  'sim-ca': { other: 'Fresh blood, if the two sides had differed or there had been swelling around it.', to: ['stroke-mri'] },
+};

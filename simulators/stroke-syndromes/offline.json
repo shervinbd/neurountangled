@@ -1,0 +1,32 @@
+{
+"size": 10322807,
+"files": {
+"LICENSE": "b688df5dbf87",
+"LICENSE-CONTENT": "d557539df68e",
+"app.js": "f364bceb8b38",
+"body.json": "6f4fcaa21573",
+"body3d.js": "3f5810877951",
+"brain.json": "59a8dc27c049",
+"brain3d.js": "1bca4aa06a82",
+"cord-axial.webp": "a4b5cbab634a",
+"cord-side.webp": "cbb4031f6a9e",
+"cord.js": "df620b5ad950",
+"face.json": "f023279a6cb0",
+"face3d.js": "e8a4071f5bb4",
+"index.html": "047db7bee236",
+"labels.png": "34f696f7c8f7",
+"licences.txt": "2bf8f9c240c8",
+"mri.jpg": "f815ebf3c185",
+"mri.js": "b63958da514d",
+"notes.js": "7f4d63267746",
+"patient.js": "8e618d4d1bc5",
+"patient3d.js": "438a65a2f573",
+"sections.js": "000f494a412b",
+"skin.jpg": "df31a12d60df",
+"skinbump.jpg": "128bd03fd793",
+"speech.js": "bf2da677ba88",
+"syndromes.js": "a18ae1fb3c14",
+"tasks.js": "c6c5657f6c5a",
+"voices.json": "9538f33ace73"
+}
+}

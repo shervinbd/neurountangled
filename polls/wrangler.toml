@@ -1,0 +1,91 @@
+# The poll server. No key or account number belongs in this file: the code is published in the public repository too.
+name = "neurountangled-polls"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "polls.neurountangled.com", custom_domain = true }]
+
+[vars]
+ORIGINS = "https://neurountangled.com https://www.neurountangled.com"
+# The SHA-256 of the key in the private link to the page usage/. The key is 256 random bits, so nobody can work it out from this. To change the link, see "How often it is used" in README.md
+USAGE_KEY_HASH = "5f0e1cc5666d6eff628228e50391f49dda39389d2c6249edcbf024e203c9bb6a"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "PollRoom"
+
+[[durable_objects.bindings]]
+name = "DECKS"
+class_name = "Deck"
+
+[[durable_objects.bindings]]
+name = "RESULTS"
+class_name = "ResultBox"
+
+[[durable_objects.bindings]]
+name = "ROUNDS"
+class_name = "RoundsRoom"
+
+[[durable_objects.bindings]]
+name = "USAGE"
+class_name = "UsageCount"
+
+[[durable_objects.bindings]]
+name = "MOCKS"
+class_name = "MockRoom"
+
+[[durable_objects.bindings]]
+name = "GROUPS"
+class_name = "GroupRoom"
+
+[[durable_objects.bindings]]
+name = "BOARDS"
+class_name = "BoardRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PollRoom", "Deck"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["ResultBox"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["RoundsRoom"]
+
+[[migrations]]
+tag = "v4"
+new_sqlite_classes = ["UsageCount"]
+
+[[migrations]]
+tag = "v5"
+new_sqlite_classes = ["MockRoom"]
+
+[[migrations]]
+tag = "v6"
+new_sqlite_classes = ["GroupRoom"]
+
+[[migrations]]
+tag = "v7"
+new_sqlite_classes = ["BoardRoom"]
+
+[[ratelimits]]
+name = "NEW_ROOMS"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
+
+# a whole class can share one address, so this only stops a flood
+[[ratelimits]]
+name = "RESULT_CALLS"
+namespace_id = "1002"
+simple = { limit = 600, period = 60 }
+
+# counting how often simulators are used. One limit for everyone together, so no address is needed
+[[ratelimits]]
+name = "COUNTS"
+namespace_id = "1003"
+simple = { limit = 600, period = 60 }
+
+[observability]
+enabled = false

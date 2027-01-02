@@ -1,0 +1,10 @@
+// The debrief of each case. most: the finding that mattered most. other: what else it could have been. s: the skill that each question tests, in order.
+window.DEBRIEFS = {
+  "scan-1": { most: 'The lost Sylvian fissure. The midline is in place, so the closed sulci are the only sign of swelling.', other: 'An infarct without edema, if you check only the midline.', s: ['early', 'danger'] },
+  "scan-2": { most: 'The bright patches. They are most likely blood, and blood adds volume to an infarct that has already moved the septum.', other: 'Contrast given before the scan, which can look like the blood. A bleed with edema around it is less likely, because the dark area fills an arterial territory.', s: ['early', 'danger', 'danger'] },
+  "scan-3": { most: 'The room that is left. Wide sulci and large ventricles give the infarct space to swell before the midline moves.', other: 'An early scan, before the swelling has peaked. The picture alone cannot tell you which it is.', s: ['early', 'danger'] },
+  "scan-4": { most: 'Measuring against the falx. The head is turned, so the ventricles look shifted when they are not.', other: 'A true midline shift. It would show as a distance from the line of the falx, not from the middle of the picture.', s: ['danger', 'danger'] },
+  "scan-5": { most: 'Where the infarct lies. It is right against the ventricle, so even a smaller one can move the midline.', other: 'A left frontal horn stretched by old damage. The dark, swollen tissue beside the right horn explains the difference better.', s: ['danger', 'danger'] },
+  "scan-6": { most: 'The ventricle. It has widened toward the dark area, and edema would have pushed it away.', other: 'A fresh infarct with edema, if you look only at how large the dark area is.', s: ['age', 'age'] },
+  "scan-7": { most: 'The fourth ventricle. It is small but still open, and it lies right in front of the infarct.', other: 'Fluid backing up from a block, which would also widen the lateral ventricles. The open sulci speak for shrinkage but do not rule a block out.', s: ['early', 'danger', 'danger'] },
+};

@@ -1,0 +1,23 @@
+{
+"size": 4434296,
+"files": {
+"LICENSE": "b688df5dbf87",
+"LICENSE-CONTENT": "d557539df68e",
+"anatomy.json": "eba32f5fbf0a",
+"app.js": "f9e8bf694293",
+"body.js": "b66fa0e30a4c",
+"body.json": "02d2d347af34",
+"ear.js": "920e667f7335",
+"earview.js": "afecf7cad3c1",
+"face.js": "d67597413b1b",
+"face.json": "84a3981a3d18",
+"ict-facekit-license.txt": "b20a78d8fc51",
+"index.html": "5cfb48ed6104",
+"lesions.js": "42348e76a48e",
+"relief.jpg": "5bc66df02a09",
+"scene.js": "6811144c8bfd",
+"sim.js": "955dac183131",
+"skin.jpg": "2d2d9642f503",
+"style.css": "f50b9f0926bb"
+}
+}

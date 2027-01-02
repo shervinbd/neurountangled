@@ -1,0 +1,15 @@
+Scans and pictures in this simulator
+
+All are under Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+
+scans/
+Neck CT angiogram: TotalSegmentator dataset, version 2.0.1, subject s0527 (https://doi.org/10.5281/zenodo.10047292), CC BY 4.0. Cropped, resampled and converted to WebP. The carotid arteries were removed and redrawn, and the remaining arteries brightened. Please cite Wasserthal J, et al. Radiol Artif Intell 2023, 10.1148/ryai.230024.
+
+real/
+- Johansson E, et al. Eur Radiol 2020, figures 1 and 2 (https://doi.org/10.1007/s00330-019-06636-4), CC BY 4.0. Whole figures, converted to WebP.
+- Jung WS, et al. Sci Rep 2020, figure 1 (https://doi.org/10.1038/s41598-020-59609-9), CC BY 4.0. Panels cut out, some enlarged, converted to WebP. Marks in the pictures are the authors’ own.
+- Kim BK, et al. Diagnostics 2024, figure 1 (https://doi.org/10.3390/diagnostics14141524), CC BY 4.0. Panels cut out, some enlarged, converted to WebP. Marks in the pictures are the authors’ own.
+- Mežvinska P, et al. Diagnostics 2025, figures 1b and 3 (https://doi.org/10.3390/diagnostics15060774), CC BY 4.0. Panels cut out, some enlarged, converted to WebP. Marks in the pictures are the authors’ own.
+
+tair/
+Six head and neck CT angiograms: TAIR, a multimodal imaging dataset for cerebrovascular disease, Kitware, patients 00098, 00265, 00268, 00269, 00336 and 00358 (https://tair.kitware.com/clinical-data), CC BY 4.0. Faces were removed by TAIR. Cropped to the neck and skull base, resampled to 0.6 x 0.6 x 1 mm and converted to WebP. TAIR lists no diagnoses. The answers in the simulator are the site's own readings.

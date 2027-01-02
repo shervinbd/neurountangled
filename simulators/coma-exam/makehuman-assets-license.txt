@@ -1,0 +1,7 @@
+Skin color (skin.jpg, bodyskin.jpg), hair (hair-short02.webp, hair-short04.webp and their shapes in look.json) and eyebrows (eyebrow012.webp and its place in look.json)
+come from MakeHuman, www.makehumancommunity.org: middleage_lightskinned_male_diffuse, short02, short04 and eyebrow012.
+MakeHuman releases its bundled assets, including textures and clothes such as hair, under Creative Commons CC0 1.0 Universal
+(LICENSE.md, section C, and LICENSE.ASSETS.md in github.com/makehumancommunity/makehuman). The skin picture itself carries the mark "CC0 public domain, makehuman.org".
+https://creativecommons.org/publicdomain/zero/1.0/
+Changes: fitted to the ICT-FaceKit head, sharpened, recolored; hair and brows reduced to brightness and cover.
+It is a generic made-up skin, not a named person. pores.webp and cloth.webp were computed for this project and are under the MIT license (license.txt).

@@ -1,0 +1,9 @@
+The files in cases/ are adapted from the ISLES'24 dataset (https://doi.org/10.5281/zenodo.17652035)
+and are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+Changes: scans straightened, resliced and converted to images; volumes measured from the perfusion maps;
+arteries turned into 3D surfaces; ASPECTS regions fitted.
+
+Please cite Riedel EO, et al. arXiv:2408.11142, de la Rosa E, et al. arXiv:2408.10966,
+and, for the Circle of Willis outlines used to build the 3D surfaces, Yang K, et al. arXiv:2312.17670.

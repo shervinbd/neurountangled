@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teach stroke with simulation: cases for your class | Neurountangled</title><meta name="description" content="Free stroke simulation for teaching. Assign cases to medical students, residents or nurses with a link or a QR code, run a live poll in class, and see who has finished. No accounts."><link rel="canonical" href="https://neurountangled.com/teach/">
+<meta name="theme-color" content="#2b0f2e"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=[[v]]"><link rel="stylesheet" href="../assets/teach.css?v=[[v]]">
+<script type="importmap">{"imports":{"assign":"../assets/assign.js?v=[[v]]","report":"../assets/report.js?v=[[v]]","live":"../assets/live.js?v=[[v]]","qr":"../lib/qrcode.mjs?v=[[v]]","board":"../assets/board.js?v=[[v]]","deck":"../assets/deck.js?v=[[v]]","find":"../assets/find.js?v=[[v]]","teach-rounds":"../assets/teach-rounds.js?v=[[v]]","quiz":"../assets/quiz.js?v=[[v]]","missed":"../assets/missed.js?v=[[v]]","teach-morning":"../assets/teach-morning.js?v=[[v]]","reports":"../assets/lecture/morning-reports.js?v=[[v]]"}}</script></head><body>
+<div id="page"><div class="in bar"><a class="logo" href="../"><img src="../assets/logo-light.svg" width="250" height="57" alt="Neurountangled, home"></a><nav aria-label="Main"><a href="../#simulators">Simulators</a><a href="../trials/"><span class="wide">Stroke trials</span><span class="slim">Trials</span></a><a href="../progress/"><span class="wide">My progress</span><span class="slim">Progress</span></a></nav></div>
+<main class="in">
+<h1>For instructors</h1>
+<div class="tabs" role="tablist" aria-label="For instructors"><button type="button" role="tab" id="t-lectures" aria-controls="p-lectures">Lectures</button><button type="button" role="tab" id="t-morning" aria-controls="p-morning">Morning report</button><button type="button" role="tab" id="t-group" aria-controls="p-group" hidden>Activities and games</button><button type="button" role="tab" id="t-mock" aria-controls="p-mock" hidden>Mock code</button><button type="button" role="tab" id="t-poll" aria-controls="p-poll" hidden>Live poll</button><button type="button" role="tab" id="t-rounds" aria-controls="p-rounds" hidden>On rounds</button><button type="button" role="tab" id="t-assign" aria-controls="p-assign">Assign cases</button><button type="button" role="tab" id="t-results" aria-controls="p-results">Results</button></div>
+
+<section id="p-assign" role="tabpanel" aria-labelledby="t-assign" hidden>
+  <div class="split"><div><h2>Pick the cases</h2><p class="soft">Open a simulator and tick its cases. The gray text is for you. Learners do not see it.</p>
+    <div id="paths"></div>
+    <label class="field" for="find">Find a case or a simulator</label><input id="find" type="search" autocomplete="off" placeholder="Try dissection, CT or aphasia"><p id="found" role="status" class="soft"></p>
+    <div id="sims" class="picker"></div><p class="offer">Do you teach with a case that others could learn from? <a href="../library/">Share a stroke case</a></p></div>
+  <aside aria-labelledby="as-h"><h2 id="as-h">Your assignment</h2>
+    <p><label class="field" for="a-title">Title</label><input id="a-title" maxlength="120" placeholder="Week 2: reading the scan" autocomplete="off"></p>
+    <p><label class="field" for="a-due">Due date (optional)</label><input id="a-due" type="date"></p>
+    <p><label class="field" for="a-note">Note to learners (optional)</label><textarea id="a-note" rows="3" maxlength="600"></textarea></p>
+    <div id="chosen"></div>
+    <div id="share"></div></aside></div>
+</section>
+
+<section id="p-results" role="tabpanel" aria-labelledby="t-results" hidden>
+  <div id="guest"></div>
+  <div class="split"><div id="lists"></div>
+  <aside class="note"><h3>What this can and cannot tell you</h3><p>It shows who took part and which cases they finished. It never shows one person’s scores. Learners can agree to be counted in class totals, without a name, so you see which cases were missed most. It is not proof: a learner can change what their own browser says. Please do not grade with it.</p><p>Names are locked before they leave the learner’s browser. We cannot read them. <a href="../privacy/#results">More about privacy</a></p></aside></div>
+  <details id="byhand"><summary>Add a message from a learner</summary><p class="soft">For assignments shared without automatic results. Those learners send you a short message that ends with a link. Paste one message or many at once. This table is kept only in this browser.</p>
+    <label class="field" for="paste">Messages from learners</label><textarea id="paste" rows="7"></textarea>
+    <div class="row"><button type="button" class="btn line" id="add">Add to the table</button><p id="added" role="status"></p></div></details>
+  <div id="tables"></div>
+</section>
+
+<section id="p-poll" role="tabpanel" aria-labelledby="t-poll" hidden>
+  <div class="split"><div><h2>Pick questions from the simulators</h2><p class="soft">Learners answer on their phones with a class code and a nickname, and you see the votes arrive. No one needs an account. At the end you see what the class got wrong.</p>
+    <div id="sets"><p class="field">Start from a ready-made set</p></div>
+    <label class="field" for="q-find" style="margin-top:18px">Find a question</label><input id="q-find" type="search" autocomplete="off" placeholder="Try pregnancy, angiogram or NIHSS"><p id="q-found" role="status" class="soft"></p>
+    <div id="bank" class="picker"></div>
+    <h2 class="more">Add your own</h2><div class="row" id="kinds"></div><div id="qs"></div></div>
+  <aside><h2>Your poll</h2><div id="mine"></div><p><button type="button" class="btn" id="start" disabled>Start the poll</button></p>
+    <p><button type="button" class="btn line" id="q-start" disabled>Ask it before and after</button></p><p class="soft">Asks these questions at the start of your class and again at the end, and shows both side by side. The answers stay hidden until the second round.</p><p class="soft" id="q-many" hidden>For a before-and-after quiz, pick 15 questions or fewer.</p><p id="start-out" role="status"></p><div id="last"></div>
+    <div id="later" hidden><h3>Present later or on another computer</h3><p class="soft">Save this link, for example in an email to yourself. It opens this poll on any computer, ready to start.</p><input class="url" id="run-url" readonly aria-label="Presenter link"><div class="row"><button type="button" class="btn line" id="run-copy">Copy presenter link</button></div><p class="soft">Keep it to yourself. Anyone who has it can run the poll and see the answers. If you change the questions, copy it again.</p>
+      <details id="ppt"><summary>Put it in PowerPoint</summary><p>Each question has its own slide link. Anyone who has it can run the poll, so take it out before you share your slides. Copy it here:</p><ul id="slides"></ul>
+      <h4>With a link, on any computer</h4><p>Nothing to install. In PowerPoint, choose Insert, then Link, and paste the slide link. During the talk, click it. The question opens in your browser and the votes arrive there.</p>
+      <h4>Inside the slide</h4><p>The votes show on the slide itself. This needs our add-in, once on each computer you present from. First <a href="../slide/neurountangled-polls.xml" download>download the add-in file</a>, then follow the steps for your PowerPoint.</p>
+      <details><summary>Windows</summary><ol><li>Make a folder, for example <code>PollAddin</code>, and put the file in it.</li><li>Right-click the folder and choose Properties, Sharing, Share. Add yourself and choose Share. Copy the network path it shows, such as <code>\\YOUR-PC\PollAddin</code>.</li><li>In PowerPoint, choose File, Options, Trust Center, Trust Center Settings, Trusted Add-in Catalogs.</li><li>Paste the path into Catalog Url and choose Add catalog. Tick Show in Menu and choose OK twice.</li><li>Close PowerPoint and open it again. Choose Home, Add-ins, Advanced, then Shared Folder. Pick the add-in and choose Add.</li></ol><p class="soft">A work computer may not let you share a folder or change these settings. Use the link or PowerPoint in a browser there.</p></details>
+      <details><summary>Mac</summary><ol><li>In Finder press Cmd+Shift+G and go to <code>~/Library/Containers/com.microsoft.Powerpoint/Data/Documents</code>.</li><li>Make a folder there called <code>wef</code> and put the file in it.</li><li>Restart PowerPoint. Choose Home, Add-ins, and pick the add-in. If the list shows only Sign In, sign in to PowerPoint first.</li></ol></details>
+      <details><summary>PowerPoint in a browser</summary><ol><li>Choose Home, Add-ins, More Settings, Upload My Add-in.</li><li>Choose the file and then Upload.</li></ol><p class="soft">It stays in that browser only. A work or school account may block it.</p></details>
+      <p>Then get your questions as slides and copy them into your talk. Below each question is a link that opens it in a browser, for a computer without the add-in.</p><p><button type="button" class="btn line" id="p-deck">Download the slides</button></p><p class="soft">We tested these slides in PowerPoint on a Mac. If a question does not load in yours, use the link below it, or add the add-in to a slide yourself and paste the question’s slide link into it.</p></details>
+      <button type="button" class="link" id="p-clear">Clear this poll</button></div>
+    <h3>What is kept</h3><p class="soft">The questions, nicknames and answers are deleted when you end the poll, or 24 hours after it starts. <a href="../privacy/#polls">More about privacy</a></p></aside></div>
+</section>
+
+<section id="p-morning" role="tabpanel" aria-labelledby="t-morning" hidden></section>
+
+<section id="p-rounds" role="tabpanel" aria-labelledby="t-rounds" hidden></section>
+
+<section id="p-group" role="tabpanel" aria-labelledby="t-group" hidden>
+  <div class="cols"><div><h2 style="margin-top:0">Brain Board</h2><p>A Jeopardy-style quiz game for two to eight teams. Pick a square on the board, buzz first and answer. Harder questions are worth more, up to 500 points, and the teams can bet on the last one. The big screen keeps the scores, and you can change them.</p>
+    <p style="margin:20px 0 40px"><a class="btn" href="../board/#new">Start Brain Board</a></p>
+    <h2>Localize it</h2><p>Teams examine the same patient on their phones and mark where the stroke is. The big screen shows every team’s mark on one brain, then the infarct and an MRI. The team with the most points wins.</p>
+    <p style="margin:20px 0 40px"><a class="btn" href="../group/#new-place">Start Localize it</a></p>
+    <h2>Read the scan together</h2><p>Everyone taps what is wrong on a real CT or angiogram. The big screen shows all the taps as a heat map, then the answer. Some scans are normal.</p>
+    <p style="margin:20px 0 40px"><a class="btn" href="../group/#new-scan">Start Read the scan together</a></p>
+    <h2>Spot the error</h2><p>A note, an order set or a scan report has three mistakes in it. Everyone marks three lines on their phone. The big screen shows which lines the class marked, then what they should say.</p>
+    <p style="margin:20px 0 40px"><a class="btn" href="../group/#new-text">Start Spot the error</a> <a class="btn line" href="../simulators/spot-the-error/">Play it alone</a></p>
+    <h2>Clot chase</h2><p>Each learner steers a wire from the groin or wrist to the clot and takes it out. There are 12 patients. Stars reward an open artery, a trip without a wrong turn, and time.</p>
+    <p style="margin:20px 0 34px"><a class="btn" href="../simulators/clot-chase/">Open Clot chase</a></p></div>
+  <aside class="note"><h3>What you need</h3><p>For the first four, a computer or TV that everyone can see, and phones. Brain Board and Localize it work with one phone for each team.</p><p>Brain Board has 30 questions, and you can stop at any time. Localize it and Read the scan together take 5 to 10 minutes, and Spot the error about 4 minutes for each document. There is a set for students and one for residents, or you choose the categories, patients, scans and documents yourself.</p><p>Clot chase is played alone, on a phone or a computer. One patient takes about 2 minutes. You can also give its patients, or the documents of Spot the error, as an assignment.</p><p>No one needs an account. A Brain Board team can type a name for itself. <a href="../privacy/#group">More about privacy</a></p></aside></div>
+</section>
+<section id="p-mock" role="tabpanel" aria-labelledby="t-mock" hidden>
+  <div class="split"><div><h2>Mock code stroke for a team</h2><p class="soft">Your team treats one patient together. A big screen shows the patient, and each phone gets a role with its own work and its own information. They have to talk to each other.</p>
+    <p style="margin:20px 0 34px"><a class="btn" href="../mock/#new">Set up a mock code</a> <a class="btn line" href="../mock/#yours">Make a patient your own</a></p>
+    <h3>What you do</h3><p class="soft">You choose the patient and start the clock from your phone. During the code you can add a surprise: the IV stops working, the scanner is busy, or the family finds a blood thinner. Afterward every screen shows a review to talk about: the times, what was missed, and what one person knew and the others did not.</p></div>
+  <aside class="note"><h3>What you need</h3><p>A computer or TV that everyone can see, and a phone for each person.</p><p>Any number of people works. In a small team, one person does the work of several roles. In a large team, people share a role or observe.</p><p>There are 13 patients. One takes about 10 minutes, and then as long as you want to talk.</p><p>No one needs an account. <a href="../privacy/#mock">More about privacy</a></p></aside></div>
+</section>
+
+<section id="p-lectures" role="tabpanel" aria-labelledby="t-lectures">
+  <h2>Teach a lecture</h2><p class="soft">Each lecture is a simulation that you lead in the classroom.</p>
+  <div class="lec"><img src="../assets/lecture/sudden-weakness.webp?v=[[v]]" width="880" height="428" alt="A screen of the lecture: a brain with one artery territory in yellow, beside a question for the class"><div><h3>Sudden onset weakness</h3><p class="soft">For medical students, 45 minutes</p><p>One patient, from the first signs to the cause of the stroke. You lead it on the big screen. Students examine, localize and vote on their phones. You can draw on it and add your own slides.</p><p><a class="btn" href="../lecture/sudden-weakness/">Open the lecture</a></p></div></div>
+  <div class="lec"><img src="../assets/lecture/build.webp?v=[[v]]" width="880" height="428" alt="The lecture builder: an outline in five steps, with parts to add beside it"><div><h3>Build your own</h3><p class="soft">For any class, 15 to 90 minutes</p><p>Choose patients, scans, simulators and questions from this site, and add your own slides. The outline starts and ends with a patient and counts your minutes. Pass it on by link, or offer it to other instructors here.</p><p><a class="btn" href="../lecture/build/">Build a lecture</a></p></div></div>
+  <div id="shared" hidden><h2>Shared by instructors</h2><p class="soft">Reviewed by a stroke physician before they appear here. Open one to teach it or to make your own version.</p><ul class="shared"></ul></div>
+</section>
+
+<section id="p-run" hidden>
+  <div class="split"><div><h2>Your poll is ready</h2><ol id="run-list"></ol></div>
+  <aside><h2>Start</h2><p>You get a code for this class. Put the page on the big screen.</p><p><button type="button" class="btn" id="run-start">Start the poll</button></p><p><button type="button" class="btn line" id="run-quiz">Ask it before and after</button></p><p id="run-out" role="status"></p><p class="soft">If you started this poll already, this takes you back to it. End the poll when you finish, then close this tab. Your questions are not saved on this computer, but the link can stay in the browser’s history.</p><div id="run-last"></div></aside></div>
+</section>
+</main>
+<footer><div class="in"><a href="../"><img src="../assets/logo-light.svg" width="200" height="46" alt="Neurountangled, home" loading="lazy"></a><a href="../privacy/">Privacy</a><a href="../#simulators">All simulators</a></div></footer>
+</div><div id="stage" hidden></div><script id="data" type="application/json">{{DATA}}</script><script type="module" src="../assets/teach.js?v=[[v]]"></script></body></html>

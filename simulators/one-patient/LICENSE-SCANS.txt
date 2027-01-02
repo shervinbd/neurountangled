@@ -1,0 +1,11 @@
+Files in scans/ are adapted from the ISLES'24 dataset (https://doi.org/10.5281/zenodo.17652035)
+and are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Changes: scans straightened, resliced and converted to images. ADC maps scaled so that normal brain looks alike.
+Please cite Riedel EO, et al. arXiv:2408.11142 and de la Rosa E, et al. arXiv:2408.10966.
+
+Files in runs/ are whole angiogram frames from the AmTICIS dataset (https://doi.org/10.5281/zenodo.17790966)
+and are licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+(https://creativecommons.org/licenses/by-nc-nd/4.0/).
+Changes: file format only.
+Please cite Xu W, et al. Medical Image Analysis. 2025 (https://doi.org/10.1016/j.media.2025.103508).

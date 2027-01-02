@@ -1,0 +1,14 @@
+img/dark.webp and img/normal.webp are adapted from the ISLES'24 dataset (https://doi.org/10.5281/zenodo.17652035) and are licensed under
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Changes: straightened, resliced, cropped and converted to images.
+Please cite Riedel EO, et al. arXiv:2408.11142 and de la Rosa E, et al. arXiv:2408.10966.
+
+img/bleed.webp is adapted from PHE-SICH-CT-IDS (https://doi.org/10.6084/m9.figshare.23957937.v4), licensed under
+Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+Changes: three slices chosen, windowed, cropped and put side by side.
+
+img/ages.webp is adapted from the Stroke Outcome Optimization Project (SOOP), Rorden C, Absher J, Newman-Norlund R,
+OpenNeuro ds004889, https://doi.org/10.18112/openneuro.ds004889.v1.1.2, released under CC0 1.0 (public domain).
+Changes: one slice chosen, FLAIR aligned to DWI, brightness scaled, put side by side.
+
+The notes, orders and reports are made up, and the errors were added on purpose. The age, sex and NIHSS beside a scan can be those in the dataset.

@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use Neurountangled in teaching or research, please cite it as below. If you reuse a scan or figure, cite its original source too."
+type: software
+title: "Neurountangled: interactive simulators for learning stroke"
+abstract: "Free browser simulators for learning to examine, localize and treat stroke. Learners examine 3D patients, read real scans and angiograms, and work through cases with feedback. For education only, not for patient care."
+authors:
+  - family-names: Badihian
+    given-names: Shervin
+    affiliation: "Hospital of the University of Pennsylvania"
+    orcid: "https://orcid.org/0000-0002-9140-3061"
+url: "https://neurountangled.com"
+repository-code: "https://github.com/shervinbd/neurountangled"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - stroke
+  - neurology
+  - medical education
+  - simulation
+  - neuroimaging
+  - open educational resource
+# The year comes from here. Once there is a release, add "version" and "date-released" above and "version" below.
+preferred-citation:
+  type: software
+  title: "Neurountangled: interactive simulators for learning stroke"
+  authors:
+    - family-names: Badihian
+      given-names: Shervin
+      affiliation: "Hospital of the University of Pennsylvania"
+      orcid: "https://orcid.org/0000-0002-9140-3061"
+  year: 2026
+  url: "https://neurountangled.com"
+  repository-code: "https://github.com/shervinbd/neurountangled"

@@ -1,0 +1,22 @@
+{
+"size": 2468753,
+"files": {
+"LICENSE-CONTENT.txt": "4d2c54bd73c1",
+"LICENSE-SCANS.txt": "835f3d4531ad",
+"LICENSE.txt": "b688df5dbf87",
+"app.js": "e7ea62d67819",
+"cases.js": "a0a4a3e167fd",
+"engine.js": "d428c95693b3",
+"index.html": "2b47013e11b5",
+"scans/apl.webp": "4ca2f8e99cae",
+"scans/cereb.webp": "95be08b0706e",
+"scans/deep.webp": "b72b2762e8e1",
+"scans/ivh.webp": "f81ced077fa7",
+"scans/lobar.webp": "2e5437e301d6",
+"scans/vka.webp": "226bbddb36c4",
+"scans/xa.webp": "74abc241e014",
+"style.css": "954bb6e3874e",
+"viewer.js": "2af385a64449",
+"voice.js": "6552fcad2056"
+}
+}

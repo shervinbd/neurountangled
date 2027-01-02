@@ -1,0 +1,31 @@
+/* Opens assigned cases in a real browser and checks that the right one is on the page.
+   Start a local server first (python3 -m http.server 8000), then: node tools/check-open.mjs [simulator ...] [--all]
+   --slow delays every scan and data file by 1.5 seconds, because some pages change once those arrive.
+   Without --all it opens the first, second and last case of each list. Needs Playwright. */
+import { readFileSync } from 'node:fs'; import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
+const C = JSON.parse(readFileSync(new URL('../teach/cases.json', import.meta.url))), args = process.argv.slice(2), every = args.includes('--all'), slow = args.includes('--slow'), only = args.filter(a => a[0] !== '-');
+const nth = (sel, from = () => true) => (i, c, L) => { const k = L.filter(x => from(x, c)).indexOf(c), b = [...document.querySelectorAll(sel)][k]; return b?.getAttribute('aria-pressed') === 'true' || b?.getAttribute('aria-current') === 'true' || b?.classList.contains('on'); };
+const same = "(x, c) => x[0].split('-')[0] === c[0].split('-')[0]", say = '(i, c) => document.body.innerText.includes(c[1])', press = (s, f = '() => true') => `(${nth})('${s}', ${f})`;
+// what must be true on the page once case c, number i of list L, is open
+const RIGHT = {
+  'coma-exam': press('.cases button'), 'stroke-syndromes': '(i, c) => document.querySelector(`#nav [data-id="${c[0]}"]`)?.matches("[aria-current],[aria-pressed=true],.on")', aphasia: press('#cases button'),
+  'vision-loss': '(i, c) => !document.querySelector("#patient").hidden && location.hash === "#" + c[3]', penumbra: '(i) => !!JSON.parse(localStorage["neurountangled-progress"]).sims.penumbra.items[i]',
+  'aneurysm-avm': press('.pick button', same), 'intracranial-atherosclerosis': press('.pick button', same), thrombectomy: '(i, c, L) => { const w = c[0].split("-")[0], q = w === "name" ? ".pick.wide button" : w === "find" ? ".picks .pick button" : ".pick button"; return [...document.querySelectorAll(q)][L.filter(x => x[0].split("-")[0] === w).indexOf(c)]?.getAttribute("aria-pressed") === "true"; }',
+  'arterial-dissection': press('#clist button'),
+  'stroke-disparities': '(i, c) => c[0].startsWith("path") ? document.querySelector(".steps [aria-current]")?.textContent.endsWith(c[2]) : c[0].startsWith("gaps") ? document.querySelector(".tabs [aria-pressed=true]")?.textContent.toLowerCase() === c[1].slice(10).toLowerCase() : document.querySelector(".one h2")?.textContent.toLowerCase() === c[1].slice(13).toLowerCase()',
+  'clot-chase': press('#strip button'), 'spot-the-error': press('#strip button'), 'stroke-ct': press('#strip button'), 'hemorrhage-ct': press('#strip button', "(x, c) => x[0].startsWith('sim') === c[0].startsWith('sim')"), 'stroke-mri': press('#strip button'), 'ct-perfusion': press('#strip button'), 'dual-energy-ct': press('#strip button'), 'small-vessel': press('#strip button'),
+  'carotid-occlusion': `(i, c, L) => (${press('#n-prc button', same)})(i, c, L) && c[0].startsWith("patient") || (${press('#n-real button,#n-still button', same)})(i, c, L) && c[0].startsWith("scan")`,
+  'code-stroke': '(i, c) => /Go to the bedside/.test(document.body.innerText)', thrombolysis: '(i, c) => c[0] === "checklist" ? !document.querySelector("#checklist-p").hidden : document.querySelector(`.steps [data-v="${c[0]}"]`).getAttribute("aria-pressed") === "true"', 'stroke-or-mimic': say, tia: '(i, c) => !!document.querySelector("#panel .chart")?.textContent.includes(c[1])', 'ich-first-day': '() => /Leave this patient/.test(document.body.innerText)', 'subarachnoid-hemorrhage': say, 'malignant-edema': press('#dots button'), 'stroke-cause': press('#strip button'), 'beyond-stenosis': press('#strip button'), 'heart-brain': press('#strip button'), endocarditis: press('#strip button'),
+  'venous-thrombosis': '(i, c, L) => { const s = c[0].startsWith("scan"), k = s ? i : i - L.filter(x => x[0].startsWith("scan")).length, b = document.querySelectorAll(s ? "#rlist button" : "#clist button")[k]; return s ? b.matches("[aria-pressed=true],[aria-current],.on") : document.body.innerText.includes(c[1]); }',
+  caa: '(i) => document.querySelector("#ask").textContent.startsWith(`Case ${i + 1} of`)', genetics: press('#caseList button'), 'young-and-pregnancy': say, 'prevention-clinic': '(i, c) => { const [who, when] = c[2].split(", "); return document.body.innerText.includes(who + "\\n" + when) || document.body.innerText.includes(who) && document.body.innerText.includes(when) && !document.querySelector(".cards button")?.offsetParent; }'
+};
+const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }), jobs = [];
+for (const [sim, k] of Object.entries(C)) if (k.cases && (!only.length || only.includes(sim))) { const L = k.cases, pre = [...new Set(L.map(c => c[0].split('-')[0]))].length < 5 ? [...new Set(L.map(c => c[0].split('-')[0]))].map(p => L.findIndex(c => c[0].startsWith(p))) : []; for (const i of every ? L.keys() : new Set([0, 1, L.length - 1, ...pre])) jobs.push([sim, L, i]); }
+let bad = 0, n = 0;
+await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) {
+  const [sim, L, i] = j, x = await b.newContext({ viewport: { width: 1280, height: 850 } }), p = await x.newPage(), url = `http://localhost:8000/simulators/${sim}/?open=${encodeURIComponent(L[i][0])}`; let ok = false, why = ''; if (slow) await x.route(u => /\.(json|webp|jpg|png|bin|gz)$/.test(u.pathname) && !u.pathname.includes('/teach/'), async r => { await new Promise(f => setTimeout(f, 1500)); await r.continue().catch(() => {}); });
+  try { await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => document.documentElement.dataset.opened, null, { timeout: 40000 }); await p.waitForTimeout(slow ? 5000 : 500); ok = await p.evaluate(`{ const L = ${JSON.stringify(L)}; (${RIGHT[sim]})(${i}, L[${i}], L) }`); } catch (e) { why = e.message.split('\n')[0]; }
+  n++; if (!ok) { bad++; console.log('WRONG', sim, L[i][0], L[i][1], why); if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${sim}-${i}.png` }).catch(() => {}); } await x.close();
+} }));
+console.log(`${n - bad} of ${n} opened on the right case`); await b.close(); process.exit(bad ? 1 : 0);
